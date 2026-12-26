@@ -350,7 +350,21 @@
         }
         #adminLedgerTable th:first-child, #matrixStatementTable th:first-child { z-index: 10; background: #022C22 !important; color: #FDE68A !important; }
         #adminLedgerTable td:first-child, #matrixStatementTable td:first-child { background: #FFFFFF !important; color: #111827 !important; text-align: left; font-weight: 700; }
-        #adminLedgerTable tr:last-child td:first-child, #matrixStatementTable tr:last-child td:first-child { background: #ECFDF5 !important; }
+
+        #adminLedgerTable td.paid-cell,
+        #matrixStatementTable td.paid-cell {
+            background: #ECFDF5 !important;
+            color: #059669 !important;
+        }
+
+        #adminLedgerTable tr:last-child td,
+        #matrixStatementTable tr:last-child td,
+        #adminLedgerTable tr:last-child td:first-child,
+        #matrixStatementTable tr:last-child td:first-child {
+            background: #FEF3C7 !important;
+            color: #92400E !important;
+            font-weight: 800;
+        }
 
         .approval-card { background: var(--bg-soft); border: 1px solid var(--border-color); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
 
@@ -1041,7 +1055,19 @@
                     db.collection("dues").doc(app.username).set({ months: [] });
                     db.collection("metadata").doc("fundSummary").update({ totalBalance: firebase.firestore.FieldValue.increment(amt) });
                     const labels = months.map(m => m.replace("2026"," 2026").replace("2027"," 2027")).join(' & ');
-                    db.collection("transactions").add({ date: new Date().toISOString().split('T')[0], name: app.username, desc: `Paid by app (For ${labels})`, type: "Credit", status: "Paid", amount: amt });
+                    const splitAmt = Math.round(amt / months.length);
+                    months.forEach((mId, idx) => {
+                        const entryAmt = months.length === 1 ? amt : (idx === 0 ? splitAmt : amt - splitAmt);
+                        db.collection("transactions").add({
+                            date: new Date().toISOString().split('T')[0],
+                            name: app.username,
+                            desc: `Paid by app (For ${labels})`,
+                            targetMonth: mId,
+                            type: "Credit",
+                            status: "Paid",
+                            amount: entryAmt
+                        });
+                    });
                     db.collection("approvals").doc(id).delete().then(() => {
                         isProcessingApproval = false; showToast(`Approved ₹${amt} for ${app.username}!`, "success");
                         loadAdminAnnualLedger(); populateAdminMonthDropdown();
@@ -1067,7 +1093,15 @@
             db.collection("trackers").doc(m).set({ paid, pending: allMembersList.filter(n => !paid.includes(n)) }, { merge: true }).then(() => {
                 db.collection("dues").doc(u).set({ months: [] });
                 db.collection("metadata").doc("fundSummary").update({ totalBalance: firebase.firestore.FieldValue.increment(MONTHLY_SUBSCRIPTION_AMOUNT) });
-                db.collection("transactions").add({ date: new Date().toISOString().split('T')[0], name: u, desc, type: "Credit", status: "Paid", amount: MONTHLY_SUBSCRIPTION_AMOUNT });
+                db.collection("transactions").add({
+                    date: new Date().toISOString().split('T')[0],
+                    name: u,
+                    desc,
+                    targetMonth: m,
+                    type: "Credit",
+                    status: "Paid",
+                    amount: MONTHLY_SUBSCRIPTION_AMOUNT
+                });
                 document.getElementById('adminCustomDescInput').value = "";
                 showToast(`Cleared ${displayMonth} for ${u}!`, "success");
                 loadAdminAnnualLedger(); populateAdminMonthDropdown();
@@ -1254,6 +1288,26 @@
 
     function loadAdminAnnualLedger() { renderMatrixTable('ledgerHeader', 'ledgerBody', true); }
 
+    function formatShortDate(isoDate) {
+        if (!isoDate || typeof isoDate !== 'string') return '';
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return '';
+        return `${parts[2]}/${parts[1]}`;
+    }
+
+    function findTransactionForMemberMonth(member, monthId) {
+        const monthLabel = monthId.replace('2026', ' 2026').replace('2027', ' 2027').toLowerCase();
+        const matches = liveTransactionsList.filter(t => {
+            if (t.type !== 'Credit' || t.name !== member) return false;
+            if (t.targetMonth === monthId) return true;
+            const desc = (t.desc || '').toLowerCase();
+            return desc.includes(monthLabel) || desc.includes(monthId.toLowerCase());
+        });
+        if (matches.length === 0) return null;
+        matches.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+        return matches[matches.length - 1];
+    }
+
     function renderMatrixTable(headerId, bodyId, showAllMonths) {
         db.collection("trackers").get().then(snapshot => {
             const trackerData = {}; snapshot.forEach(doc => { trackerData[doc.id] = doc.data(); });
@@ -1265,22 +1319,38 @@
             }
             document.getElementById(headerId).innerHTML = `<th>Members</th>` + displayMonths.map(m => `<th>${m.replace("2026"," '26").replace("2027"," '27")}</th>`).join('');
             const monthlySum = {}; const hasPay = {}; displayMonths.forEach(m => { monthlySum[m] = 0; hasPay[m] = false; });
+
             const tbodyHTML = allMembersList.map(member => {
                 let row = `<tr><td>${member}</td>`;
                 displayMonths.forEach(mId => {
                     const info = trackerData[mId] || { paid: [] };
-                    if (info.paid && info.paid.includes(member)) {
-                        if (mId !== "July2026") { monthlySum[mId] += 600; hasPay[mId] = true; }
-                        row += `<td style="background:#ECFDF5; color:#059669; font-weight:700;">✓ Paid</td>`;
-                    } else row += `<td style="background:#FEF2F2; color:#DC2626;">Pending</td>`;
+                    const isPaid = (mId === "July2026") || (info.paid && info.paid.includes(member));
+                    if (isPaid) {
+                        if (mId === "July2026") {
+                            row += `<td class="paid-cell" style="background:#ECFDF5 !important; color:#059669 !important; font-weight:700;">✓ Paid</td>`;
+                        } else {
+                            const txn = findTransactionForMemberMonth(member, mId);
+                            const amt = txn && txn.amount ? txn.amount : MONTHLY_SUBSCRIPTION_AMOUNT;
+                            const shortDate = txn && txn.date ? `(${formatShortDate(txn.date)})` : '';
+                            monthlySum[mId] += Number(amt) || MONTHLY_SUBSCRIPTION_AMOUNT;
+                            hasPay[mId] = true;
+                            row += `<td class="paid-cell" style="background:#ECFDF5 !important; color:#059669 !important; font-weight:700; line-height:1.25;">✓ Paid<br><span style="font-size:10px; font-weight:700; color:#059669;">₹${amt}</span>${shortDate ? `<br><span style="font-size:9.5px; color:#047857; font-weight:600;">${shortDate}</span>` : ''}</td>`;
+                        }
+                    } else {
+                        row += `<td style="background:#FEF2F2; color:#DC2626; font-weight:600;">Pending</td>`;
+                    }
                 });
                 return row + `</tr>`;
             }).join('');
-            let totalRow = `<tr style="background:#ECFDF5; font-weight:800;"><td>Total Balance</td>`;
+
+            let totalRow = `<tr style="background:#FEF3C7; font-weight:800;"><td>Total Balance</td>`;
             let running = 400;
             displayMonths.forEach(mId => {
-                if (mId === "July2026") totalRow += `<td style="color:#059669;">₹400</td>`;
-                else { running += monthlySum[mId]; totalRow += `<td style="color:#059669;">${hasPay[mId] ? '₹'+running : ''}</td>`; }
+                if (mId === "July2026") totalRow += `<td style="background:#FEF3C7 !important; color:#92400E !important;">₹400</td>`;
+                else {
+                    running += monthlySum[mId];
+                    totalRow += `<td style="background:#FEF3C7 !important; color:#92400E !important;">${hasPay[mId] ? '₹' + running.toLocaleString('en-IN') : ''}</td>`;
+                }
             });
             document.getElementById(bodyId).innerHTML = tbodyHTML + totalRow + `</tr>`;
         });
