@@ -2,265 +2,419 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CJ fund</title>
-    
-    <meta name="theme-color" content="#3b1563">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CJ Fund • Royal Emerald Edition</title>
+
+    <meta name="theme-color" content="#0B0D10">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --bg-gradient: linear-gradient(135deg, #1e0b36 0%, #3b1563 50%, #631975 100%);
-            --card-bg: rgba(255, 255, 255, 0.1);
-            --card-border: rgba(255, 255, 255, 0.15);
-            --text-color: #ffffff;
-            --subtext-color: #ddd;
-            --input-bg: rgba(255, 255, 255, 0.08);
-            --table-header-bg: #3b1563;
-            --table-header-color: #ffd700;
+            --bg-main: #0B0D10;
+            --bg-surface: #13171D;
+            --bg-soft: #1B2028;
+            --border-color: rgba(212, 175, 55, 0.16);
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --accent-brand: #D4AF37;
+            --accent-brand-dark: #B48F22;
+            --accent-emerald: #10B981;
+            --accent-emerald-bg: rgba(16, 185, 129, 0.12);
+            --accent-red: #F87171;
+            --accent-red-bg: rgba(239, 68, 68, 0.12);
+            --accent-amber: #FBBF24;
+            --accent-amber-bg: rgba(245, 158, 11, 0.14);
+            --shadow-soft: 0 18px 40px -15px rgba(0, 0, 0, 0.75);
+            --nav-bg: rgba(19, 23, 29, 0.94);
         }
 
         body.light-mode {
-            --bg-gradient: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
-            --card-bg: #ffffff;
-            --card-border: #d1d5db;
-            --text-color: #1f2937;
-            --subtext-color: #4b5563;
-            --input-bg: #f9fafb;
-            --table-header-bg: #4f46e5;
-            --table-header-color: #ffffff;
+            --bg-main: #F5F4F0;
+            --bg-surface: #FFFFFF;
+            --bg-soft: #ECEAE4;
+            --border-color: rgba(6, 78, 59, 0.14);
+            --text-primary: #111827;
+            --text-secondary: #57534E;
+            --accent-brand: #065F46;
+            --accent-brand-dark: #064E3B;
+            --accent-emerald: #059669;
+            --accent-emerald-bg: #ECFDF5;
+            --accent-red: #DC2626;
+            --accent-red-bg: #FEF2F2;
+            --accent-amber: #B45309;
+            --accent-amber-bg: #FFFBEB;
+            --shadow-soft: 0 12px 30px -12px rgba(6, 78, 59, 0.12);
+            --nav-bg: rgba(6, 78, 59, 0.96);
         }
 
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--bg-gradient);
-            color: var(--text-color);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
             margin: 0;
-            padding: 20px;
+            padding: 0;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            min-height: 100vh;
-            box-sizing: border-box;
-            transition: background 0.3s, color 0.3s;
+            transition: background-color 0.25s, color 0.25s;
         }
 
-        .theme-toggle-btn {
-            position: fixed;
-            top: 15px;
-            right: 15px;
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid var(--card-border);
-            color: var(--text-color);
-            padding: 8px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 12px;
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
-
-        .install-banner {
-            display: none; width: 100%; max-width: 400px;
-            background: linear-gradient(90deg, #ff9f43, #ff5252);
-            padding: 12px; border-radius: 12px; color: white; font-weight: bold;
-            text-align: center; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(255, 82, 82, 0.3);
-            cursor: pointer; border: none; font-size: 15px; animation: fadeIn 0.5s ease-in-out;
-        }
-
-        .login-container {
-            width: 100%; max-width: 400px; background: var(--card-bg);
-            backdrop-filter: blur(10px); padding: 35px 25px; border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid var(--card-border);
-            margin-top: auto; margin-bottom: auto; text-align: center; box-sizing: border-box;
-        }
-
-        .login-container h1 { color: #ffd700; font-size: 36px; margin-bottom: 5px; text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3); letter-spacing: 1px; }
-        .login-container p { color: var(--subtext-color); font-size: 14px; margin-top: 0; margin-bottom: 25px; }
-        .input-group { margin-bottom: 15px; text-align: left; }
-        .input-group label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--text-color); }
-        .input-group input, .input-group select {
-            width: 100%; padding: 12px 15px; border: 1px solid var(--card-border);
-            border-radius: 10px; box-sizing: border-box; background: var(--input-bg);
-            color: #333; font-size: 15px; outline: none;
-        }
-
-        .btn-primary {
-            width: 100%; padding: 14px; background: linear-gradient(90deg, #ff007f, #7f00ff);
-            color: white; border: none; border-radius: 10px; font-size: 17px; font-weight: bold;
-            cursor: pointer; box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3); transition: 0.3s;
-            margin-top: 10px;
-        }
-
-        .forgot-pass-link {
-            display: inline-block;
-            margin-top: 15px;
-            color: #ffd700;
-            font-size: 13px;
-            text-decoration: underline;
-            cursor: pointer;
-            font-weight: 500;
-        }
-
-        .app-content { display: none; width: 100%; max-width: 450px; animation: fadeIn 0.5s ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-        .container {
-            background: var(--card-bg); backdrop-filter: blur(10px);
-            border: 1px solid var(--card-border); padding: 25px; border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2); margin-bottom: 20px; box-sizing: border-box;
-        }
-
-        .user-profile-header { text-align: center; margin-bottom: 15px; position: relative; }
-        .user-profile-header h2 { color: #ffd700; font-size: 26px; text-shadow: 0 2px 10px rgba(255, 215, 0, 0.2); margin: 0; }
-        .user-profile-header p { margin: 5px 0 0 0; color: var(--subtext-color); font-size: 14px; }
-
-        .btn-refresh {
-            position: absolute; left: 0; top: 0; background: rgba(255, 255, 255, 0.15);
-            border: 1px solid var(--card-border); color: #ffd700; padding: 5px 12px;
-            border-radius: 20px; cursor: pointer; font-size: 12px; font-weight: bold;
-            display: flex; align-items: center; gap: 4px; transition: 0.2s;
-        }
-
-        .status-box {
-            background: rgba(255, 255, 255, 0.08); padding: 18px 15px; border-radius: 14px;
-            text-align: center; margin-bottom: 15px; border-left: 6px solid #ccc;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-        }
-        .status-box.due { border-left-color: #ff4d4d; background: rgba(255, 77, 77, 0.15); }
-        .status-box.paid { border-left-color: #2ecc71; background: rgba(46, 204, 113, 0.15); }
-        .status-box.pending-review { border-left-color: #f1c40f; background: rgba(241, 196, 15, 0.15); }
-        
-        .signal { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; }
-        .signal.red { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; }
-        .signal.green { background: #2ecc71; box-shadow: 0 0 10px #2ecc71; }
-        .signal.yellow { background: #f1c40f; box-shadow: 0 0 10px #f1c40f; }
-        
-        .btn-square {
-            display: none; padding: 10px 20px; background: #ff4d4d; color: white; text-align: center;
-            border: 2px solid #ff4d4d; border-radius: 8px; font-size: 15px; cursor: pointer; font-weight: bold;
-        }
-        .btn-square:hover { background: white; color: #ff4d4d; }
-        .btn-square.advance-btn { background: #2ecc71 !important; border-color: #2ecc71 !important; }
-        .btn-square.advance-btn:hover { background: white !important; color: #2ecc71 !important; }
-
-        .balance-box {
-            background: linear-gradient(135deg, #3b1563, #1e0b36); border: 1px solid rgba(255,255,255,0.1);
-            color: white; padding: 15px; border-radius: 12px; text-align: center; margin-bottom: 20px;
-        }
-        .balance-box span { display: block; font-size: 13px; text-transform: uppercase; color: #ddd; }
-        .balance-box h3 { margin: 5px 0 0 0; font-size: 28px; color: #ffd700; text-shadow: 0 2px 10px rgba(255, 215, 0, 0.4); }
-
-        .btn-action {
-            display: block; width: 100%; padding: 14px; background: #3498db; color: white; text-align: center;
-            border: none; border-radius: 10px; font-size: 16px; cursor: pointer; text-decoration: none; box-sizing: border-box; font-weight: bold; margin-top: 15px;
-        }
-
-        .payment-section { display: none; margin-top: 20px; padding: 15px; border: 1px solid var(--card-border); border-radius: 8px; background: rgba(255, 255, 255, 0.05); text-align: center; }
-        .summary-list-title { font-size: 15px; font-weight: bold; color: #ffd700; margin-top: 15px; margin-bottom: 10px; }
-        .member-badge-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
-
-        .badge { font-size: 13px; padding: 6px 12px; border-radius: 20px; font-weight: bold; }
-        .badge.paid { background-color: rgba(46, 204, 113, 0.2); color: #2ecc71; border: 1px solid #2ecc71; }
-        .badge.pending { background-color: rgba(255, 77, 77, 0.2); color: #ff4d4d; border: 1px solid #ff4d4d; }
-
-        .filter-row { display: flex; gap: 10px; margin-bottom: 15px; }
-        .filter-row .input-group { flex: 1; margin-bottom: 0; }
-
-        #printableStatementArea { background: rgba(255,255,255,0.95); padding: 15px; border-radius: 12px; color: #333; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
-        th { background-color: #f2f2f2; color: #333; }
-        .text-green { color: #2ecc71; font-weight: bold; }
-        .text-red { color: #ff4d4d; font-weight: bold; }
-        
-        .approval-card {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 12px;
-        }
-        .approval-details { font-size: 13px; line-height: 1.6; text-align: left; }
-        .approval-details span { color: #ffd700; font-weight: bold; }
-        .approval-buttons { display: flex; gap: 10px; margin-top: 10px; }
+        .num-font { font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif; }
 
         .custom-toast {
-            position: fixed;
-            top: 20px;
-            left: 50%;
+            position: fixed; top: 18px; left: 50%;
             transform: translateX(-50%) translateY(-100px);
-            background: #333;
-            color: #fff;
-            padding: 12px 24px;
+            background: #1B2028; color: #F8FAFC;
+            padding: 12px 22px; border-radius: 99px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            font-size: 13px; font-weight: 600; z-index: 10000;
+            opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease;
+            max-width: 92%; text-align: center;
+        }
+        .custom-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .custom-toast.success { background: #065F46; border-color: #34D399; color: #fff; }
+        .custom-toast.error { background: #991B1B; border-color: #F87171; color: #fff; }
+        .custom-toast.info { background: #1E293B; border-color: #D4AF37; color: #fff; }
+
+        .install-banner {
+            display: none; width: calc(100% - 32px); max-width: 430px; margin-top: 14px;
+            background: linear-gradient(135deg, #D4AF37, #B48F22); color: #0B0D10;
+            border: none; padding: 12px 16px; border-radius: 16px;
+            font-weight: 800; font-size: 13px; cursor: pointer;
+        }
+
+        /* LOGIN VIEW */
+        .login-wrapper { width: 100%; max-width: 420px; padding: 24px 18px; margin: auto; }
+        .login-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
             border-radius: 30px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
-            font-size: 14px;
-            font-weight: bold;
-            z-index: 10000;
-            display: flex;
-            align-items: center;
+            padding: 36px 24px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+        }
+        .brand-logo {
+            width: 64px; height: 64px;
+            background: linear-gradient(145deg, #042F2E 0%, #065F46 100%);
+            border: 1.5px solid #D4AF37;
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 16px; font-size: 24px; font-weight: 800; color: #FDE68A;
+            box-shadow: 0 10px 25px rgba(6, 95, 70, 0.35);
+        }
+        .login-card h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+        .login-card p { color: var(--text-secondary); font-size: 13px; margin: 6px 0 24px; }
+
+        .force-password-card { display: none; width: 100%; max-width: 420px; margin: auto; padding: 24px 18px; }
+
+        .input-group { margin-bottom: 14px; text-align: left; }
+        .input-group label {
+            display: block; font-size: 11px; font-weight: 700;
+            color: var(--text-secondary); margin-bottom: 6px;
+            text-transform: uppercase; letter-spacing: 0.6px;
+        }
+        .input-group input, .input-group select {
+            width: 100%; padding: 12px 14px; background: var(--bg-soft);
+            border: 1px solid rgba(255,255,255,0.06); border-radius: 14px;
+            color: var(--text-primary); font-family: inherit; font-size: 14px; font-weight: 500; outline: none;
+        }
+        body.light-mode .input-group input, body.light-mode .input-group select { border-color: rgba(0,0,0,0.08); }
+        .input-group input:focus, .input-group select:focus { border-color: #D4AF37; background: var(--bg-surface); }
+
+        .btn-primary {
+            width: 100%; padding: 13px;
+            background: linear-gradient(135deg, #D4AF37 0%, #B48F22 100%);
+            color: #0B0D10; border: none; border-radius: 16px;
+            font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+        }
+        .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+
+        .btn-secondary {
+            width: 100%; padding: 12px; background: var(--bg-soft); color: var(--text-primary);
+            border: 1px solid var(--border-color); border-radius: 14px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+        }
+
+        .forgot-link {
+            display: inline-block; margin-top: 16px; font-size: 13px;
+            font-weight: 600; color: var(--accent-brand); text-decoration: none; cursor: pointer;
+        }
+
+        /* APP SHELL */
+        .app-shell { display: none; width: 100%; max-width: 460px; min-height: 100vh; padding-bottom: 104px; }
+
+        .top-bar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 18px 8px; position: sticky; top: 0; background: var(--bg-main); z-index: 50;
             gap: 8px;
-            opacity: 0;
-            transition: transform 0.4s ease, opacity 0.4s ease;
         }
-        .custom-toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
+        .top-brand {
+            font-size: 12px; font-weight: 800; color: var(--accent-brand);
+            letter-spacing: 0.8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
-        .custom-toast.success { background: #27ae60; }
-        .custom-toast.error { background: #e74c3c; }
-        .custom-toast.info { background: #2980b9; }
-
-        .download-toast {
-            display: none; position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%);
-            background: #2ecc71; color: white; padding: 12px 20px; border-radius: 30px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.4); font-size: 14px; font-weight: bold; z-index: 9999;
-            align-items: center; gap: 10px; animation: slideUp 0.3s ease-in-out;
+        .top-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .icon-btn {
+            width: 36px; height: 36px; border-radius: 50%; background: var(--bg-surface);
+            border: 1px solid var(--border-color); color: var(--text-primary);
+            display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
 
-        .download-toast button {
-            background: #ffffff; color: #2ecc71; border: none; padding: 5px 12px; border-radius: 15px;
-            font-weight: bold; cursor: pointer; font-size: 12px;
+        .tab-view { display: none; padding: 6px 16px 16px; animation: fadeIn 0.22s ease; }
+        .tab-view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ROYAL EMERALD & GOLD LUXURY CARD (Member Hero + Total Balance) */
+        .hero-box-emerald {
+            background: linear-gradient(145deg, #022C22 0%, #064E3B 55%, #065F46 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 18px 36px -14px rgba(4, 47, 46, 0.65);
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-box-emerald::after {
+            content: ''; position: absolute; top: -40px; right: -40px;
+            width: 140px; height: 140px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .member-hero-top {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; z-index: 1;
+        }
+        .member-hero-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .avatar-circle {
+            width: 48px; height: 48px; border-radius: 16px;
+            background: rgba(11, 13, 16, 0.45);
+            border: 1.5px solid #D4AF37;
+            color: #FDE68A;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 17px; flex-shrink: 0;
+        }
+        .profile-name { margin: 0; font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: #FFFFFF; }
+        .profile-phone { font-size: 12px; color: rgba(255, 255, 255, 0.78); margin-top: 2px; }
+        .admin-pill {
+            background: rgba(212, 175, 55, 0.22); color: #FDE68A;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            font-size: 9px; padding: 2px 8px; border-radius: 99px; font-weight: 800; letter-spacing: 0.5px;
+        }
+        .member-hero-footer {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(212, 175, 55, 0.22);
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            position: relative; z-index: 1;
+        }
+        .hero-status-line { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+        .hero-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+        .hero-dot.due { background: #FCA5A5; box-shadow: 0 0 10px #EF4444; }
+        .hero-dot.paid { background: #6EE7B7; box-shadow: 0 0 10px #10B981; }
+        .hero-dot.review { background: #FDE047; box-shadow: 0 0 10px #F59E0B; }
+
+        .btn-pay-hero {
+            border: none; border-radius: 14px; padding: 10px 18px;
+            font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap;
+        }
+        .btn-pay-hero.due { background: #FCA5A5; color: #450A0A; }
+        .btn-pay-hero.advance { background: linear-gradient(135deg, #D4AF37, #FDE68A); color: #0B0D10; }
+        .hero-review-badge {
+            font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 12px;
+            background: rgba(253, 224, 71, 0.2); color: #FEF08A; white-space: nowrap;
         }
 
-        @keyframes slideUp { from { transform: translate(-50%, 50px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+        /* BENTO GRID */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .bento-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 18px;
+            box-shadow: var(--shadow-soft);
+        }
+        .bento-card.hero-emerald {
+            background: linear-gradient(145deg, #022C22 0%, #064E3B 55%, #065F46 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+        .bento-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #FDE68A; opacity: 0.9; }
+        .ring-card .bento-label { color: var(--text-secondary); }
+        .bento-balance { font-size: 30px; font-weight: 700; margin: 8px 0 4px; letter-spacing: -0.8px; color: #FFFFFF; }
+        .bento-sub { font-size: 11px; color: rgba(255,255,255,0.78); }
 
-        /* 📌 STICKY FIRST COLUMN (Freeze Pane for Members Name) */
+        /* CIRCULAR PROGRESS CARD */
+        .ring-card {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+        }
+        .ring-wrap { position: relative; width: 78px; height: 78px; margin-bottom: 6px; }
+        .ring-wrap svg { transform: rotate(-90deg); }
+        .ring-center {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            font-size: 15px; font-weight: 800; color: var(--text-primary);
+        }
+
+        /* QUICK ACTIONS */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 14px 0 16px;
+        }
+        .qa-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 12px 6px;
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+            cursor: pointer; color: var(--text-primary);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            font-family: inherit;
+        }
+        .qa-icon {
+            width: 36px; height: 36px; border-radius: 12px;
+            background: var(--bg-soft); display: flex; align-items: center; justify-content: center;
+            font-size: 16px; color: var(--accent-brand);
+        }
+        .qa-btn.pay-due .qa-icon { background: var(--accent-red-bg); color: var(--accent-red); }
+        .qa-btn.pay-adv .qa-icon { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
+        .qa-label { font-size: 11px; font-weight: 700; }
+
+        /* 2-COLUMN MEMBERS BENTO GRID */
+        .members-bento {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .member-tile {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px; border-radius: 16px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-soft);
+        }
+        .member-tile.paid { background: var(--accent-emerald-bg); border-color: rgba(16,185,129,0.28); }
+        .member-tile.pending { background: var(--accent-red-bg); border-color: rgba(239,68,68,0.28); }
+        .tile-dot {
+            width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 800;
+            background: var(--bg-surface);
+        }
+        .member-tile.paid .tile-dot { color: var(--accent-emerald); }
+        .member-tile.pending .tile-dot { color: var(--accent-red); }
+        .tile-name { font-size: 13px; font-weight: 700; line-height: 1.1; }
+        .tile-state { font-size: 10px; font-weight: 700; opacity: 0.85; margin-top: 2px; }
+
+        .section-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-soft);
+        }
+        .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+        .section-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+
+        .txn-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        body.light-mode .txn-item { border-bottom-color: rgba(0,0,0,0.06); }
+        .txn-item:last-child { border-bottom: none; }
+        .txn-name { font-size: 13px; font-weight: 700; margin: 0; }
+        .txn-meta { font-size: 11px; color: var(--text-secondary); margin: 2px 0 0; }
+        .txn-amt { font-size: 14px; font-weight: 800; }
+        .txn-amt.credit { color: var(--accent-emerald); }
+        .txn-amt.debit { color: var(--accent-red); }
+
+        .table-scroll { overflow-x: auto; background: #FFFFFF; border-radius: 14px; padding: 8px; color: #111827; }
+        table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        th, td { border: 1px solid #E5E7EB; padding: 8px 6px; text-align: center; }
+        th { background: #022C22; color: #FDE68A; font-weight: 700; }
+
         #adminLedgerTable th:first-child,
         #adminLedgerTable td:first-child,
         #matrixStatementTable th:first-child,
         #matrixStatementTable td:first-child {
-            position: sticky !important;
-            left: 0 !important;
-            z-index: 5;
-            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.15);
+            position: sticky !important; left: 0 !important; z-index: 5; box-shadow: 2px 0 5px rgba(0,0,0,0.08);
+        }
+        #adminLedgerTable th:first-child, #matrixStatementTable th:first-child { z-index: 10; background: #022C22 !important; color: #FDE68A !important; }
+        #adminLedgerTable td:first-child, #matrixStatementTable td:first-child { background: #FFFFFF !important; color: #111827 !important; text-align: left; font-weight: 700; }
+        #adminLedgerTable tr:last-child td:first-child, #matrixStatementTable tr:last-child td:first-child { background: #ECFDF5 !important; }
+
+        .approval-card { background: var(--bg-soft); border: 1px solid var(--border-color); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+
+        /* BOTTOM SHEET */
+        .sheet-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(5px); z-index: 200; align-items: flex-end; justify-content: center;
+        }
+        .sheet-overlay.open { display: flex; }
+        .bottom-sheet {
+            width: 100%; max-width: 460px; background: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            border-top-left-radius: 28px; border-top-right-radius: 28px;
+            padding: 18px 22px 28px; max-height: 90vh; overflow-y: auto;
+            animation: slideUp 0.28s ease-out;
+        }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .sheet-handle { width: 42px; height: 4px; background: var(--border-color); border-radius: 10px; margin: 0 auto 16px; }
+        .upi-box {
+            display: flex; align-items: center; justify-content: space-between;
+            background: var(--bg-soft); border: 1px solid var(--border-color);
+            padding: 12px 14px; border-radius: 14px; margin-bottom: 12px;
         }
 
-        #adminLedgerTable th:first-child {
-            z-index: 10;
-            background-color: #3b1563 !important;
-            color: #ffd700 !important;
+        /* FLOATING PILL BOTTOM NAVIGATION */
+        .bottom-nav {
+            position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+            width: calc(100% - 32px); max-width: 420px;
+            background: var(--nav-bg); backdrop-filter: blur(18px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 99px; padding: 8px;
+            display: flex; justify-content: space-around; align-items: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); z-index: 100;
+        }
+        .nav-item {
+            flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+            background: none; border: none; color: rgba(255,255,255,0.72);
+            font-family: inherit; font-size: 12px; font-weight: 700;
+            cursor: pointer; padding: 10px 12px; border-radius: 99px; position: relative;
+        }
+        .nav-item.active {
+            background: linear-gradient(135deg, #D4AF37 0%, #B48F22 100%);
+            color: #0B0D10;
+        }
+        .nav-badge {
+            position: absolute; top: 4px; right: 12px; background: #EF4444; color: #fff;
+            font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 10px; display: none;
         }
 
-        #matrixStatementTable th:first-child {
-            z-index: 10;
-            background-color: #f2f2f2 !important;
-            color: #333 !important;
-        }
+        .filter-row { display: flex; gap: 10px; }
+        .filter-row .input-group { flex: 1; }
 
-        #adminLedgerTable td:first-child,
-        #matrixStatementTable td:first-child {
-            background-color: #ffffff !important;
-            color: #333 !important;
+        .download-toast {
+            display: none; position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
+            background: #065F46; color: #fff; padding: 10px 18px; border-radius: 99px;
+            border: 1px solid #D4AF37;
+            font-size: 13px; font-weight: 700; z-index: 9999; align-items: center; gap: 10px;
         }
-
-        #adminLedgerTable tr:last-child td:first-child,
-        #matrixStatementTable tr:last-child td:first-child {
-            background-color: #eaeded !important;
+        .download-toast button {
+            background: #D4AF37; color: #0B0D10; border: none; padding: 4px 10px;
+            border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 11px;
         }
     </style>
 
@@ -274,218 +428,285 @@
 
 <div id="toastNotification" class="custom-toast"></div>
 
-<button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">☀️ Light Mode</button>
+<div class="download-toast" id="downloadToast">
+    <span>✅ PDF ready!</span>
+    <button id="openPdfBtn">Open</button>
+</div>
 
 <button class="install-banner" id="installBtn" onclick="triggerAppInstallation()">
     📲 Install CJ Fund Official App
 </button>
 
-<div class="download-toast" id="downloadToast">
-    <span>✅ PDF downloaded successfully!</span>
-    <button id="openPdfBtn">📄 Open File</button>
-</div>
-
-<!-- 🔑 CLEAN ADAPTIVE LOGIN CONTAINER -->
-<div class="login-container" id="loginPage">
-    <h1>CJ fund</h1>
-    <p>Friends Emergency Fund App</p>
-
-    <div class="input-group">
-        <label for="username">Choose Your Name</label>
-        <select id="username" onchange="onUserSelectionChange()">
-            <option value="">Select Your Name</option>
-            <option value="Haris">Haris</option>
-            <option value="Hasain">Hasain</option>
-            <option value="Ismail">Ismail</option>
-            <option value="Jaisal">Jaisal</option>
-            <option value="Luqman">Luqman</option>
-            <option value="Saloob">Saloob</option>
-            <option value="Sameer">Sameer</option>
-            <option value="Shamsu">Shamsu</option>
-        </select>
-    </div>
-
-    <!-- First-time registration fields (hidden once registered) -->
-    <div class="input-group" id="emailGroup" style="display:none;">
-        <label for="userEmail">Enter Your Email ID (One-Time Setup)</label>
-        <input type="email" id="userEmail" placeholder="Enter your personal email address">
-    </div>
-
-    <div class="input-group">
-        <label for="password">Your CJ Fund Password</label>
-        <input type="password" id="password" placeholder="Enter your password">
-    </div>
-
-    <div class="input-group" id="confirmPasswordGroup" style="display:none;">
-        <label for="confirmPassword">Confirm Password</label>
-        <input type="password" id="confirmPassword" placeholder="Confirm your password">
-    </div>
-
-    <button class="btn-primary" onclick="handleLoginAndAuth()">Login</button>
-    <a class="forgot-pass-link" onclick="triggerDirectEmailPasswordReset()">Forgot Password? Reset via Email</a>
-</div>
-
-<div class="app-content" id="appContent">
-    
-    <div class="container" id="adminControlPanelCard" style="display:none; border: 2px solid #ffd700; background: rgba(255,215,0,0.05);">
-        <h3 style="color: #ffd700; margin-top:0;">👑 Admin Control Panel</h3>
+<!-- LOGIN -->
+<div class="login-wrapper" id="loginPage">
+    <div class="login-card">
+        <div class="brand-logo">CJ</div>
+        <h1>CJ fund</h1>
+        <p>Friends Emergency Fund • 2027</p>
 
         <div class="input-group">
-            <label>Select Target Month:</label>
-            <select id="adminTargetMonth" onchange="updateAdminPendingUsersForMonth()" style="color:#333; background:#fff;">
+            <label for="username">Choose Your Name</label>
+            <select id="username" onchange="onUserSelectionChange()">
+                <option value="">Select Your Name</option>
+                <option value="Haris">Haris</option>
+                <option value="Hasain">Hasain</option>
+                <option value="Ismail">Ismail</option>
+                <option value="Jaisal">Jaisal</option>
+                <option value="Luqman">Luqman</option>
+                <option value="Saloob">Saloob</option>
+                <option value="Sameer">Sameer</option>
+                <option value="Shamsu">Shamsu</option>
             </select>
         </div>
 
-        <div class="input-group">
-            <label>Select Unpaid Member:</label>
-            <select id="adminTargetUser" style="color:#333; background:#fff;"></select>
+        <div class="input-group" id="emailGroup" style="display:none;">
+            <label for="userEmail">Email ID (One-Time Setup)</label>
+            <input type="email" id="userEmail" placeholder="Enter your personal email address">
         </div>
 
         <div class="input-group">
-            <label>Select Entry Description:</label>
-            <select id="adminDescType" onchange="toggleCustomDescInput()" style="color:#333; background:#fff;">
-                <option value="Paid directly">Paid directly (For Selected Month)</option>
-                <option value="Paid by app">Paid by app (For Selected Month)</option>
-                <option value="Adv payment Paid">Adv payment Paid (For Selected Month)</option>
-                <option value="Adv Pay by app">Adv Pay by app (For Selected Month)</option>
-                <option value="CUSTOM">✍️ Custom Note (Type Manually)</option>
-            </select>
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password">
         </div>
 
-        <div class="input-group" id="customDescGroup" style="display:none;">
-            <label style="color:#ffd700;">Enter Custom Description Note:</label>
-            <input type="text" id="adminCustomDescInput" placeholder="e.g. Paid via GPay / Cash given" style="color:#333; background:#fff; font-weight:bold;">
+        <div class="input-group" id="confirmPasswordGroup" style="display:none;">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm your password">
         </div>
 
-        <button class="btn-action" style="background: #2ecc71; margin-top: 10px;" onclick="adminClearUserDue()">Mark as Paid (Clear Due)</button>
-
-        <h4 style="color: #ffd700; border-top: 1px dashed var(--card-border); padding-top:15px; margin-bottom: 10px;">📊 Annual Collection Ledger</h4>
-        <div style="overflow-x: auto; background: rgba(255, 255, 255, 0.95); padding: 10px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
-            <table id="adminLedgerTable" style="width: 100%; font-size: 11px; min-width: 750px; text-align: center; border-collapse: collapse;">
-                <thead>
-                    <tr id="ledgerHeader">
-                        <th style="background: #3b1563; color: #ffd700; text-align: left; padding: 8px; border: 1px solid #ccc;">Members</th>
-                    </tr>
-                </thead>
-                <tbody id="ledgerBody" style="background: #fff; color: #333;"></tbody>
-            </table>
-        </div>
-
-        <h4 style="color: #ffd700; border-top: 1px dashed var(--card-border); padding-top:15px; margin-bottom: 10px;">📸 Pending Verification Pipeline</h4>
-        <div id="screenshotApprovalsContainer" style="font-size: 13px; max-height:400px; overflow-y:auto;">
-            <p style="color:#bbb; font-style:italic;">No active verification items in stream pipeline.</p>
-        </div>
+        <button class="btn-primary" id="loginSubmitBtn" onclick="handleLoginAndAuth()">Login</button>
+        <a class="forgot-link" onclick="triggerDirectEmailPasswordReset()">Forgot Password? Reset via Email</a>
     </div>
+</div>
 
-    <div class="container">
-        <div class="user-profile-header">
-            <button class="btn-refresh" onclick="location.reload()">🔄 Refresh</button>
-            <h2 id="userWelcome">Name</h2>
-            <p id="userPhone">📞 +91 00000 00000</p>
-            <span id="adminBadge" style="display:none; background:#ffd700; color:#333; font-size:11px; padding:3px 8px; border-radius:10px; font-weight:bold; margin-top:5px;">ADMIN ACCESS</span>
+<!-- FORCE PASSWORD CHANGE -->
+<div class="force-password-card" id="passwordChangePage">
+    <div class="login-card">
+        <h2 style="margin:0 0 8px; color:#DC2626;">Security Update</h2>
+        <p>Set your personal password before accessing the dashboard.</p>
+        <div class="input-group"><label for="newPassword">New Password</label><input type="password" id="newPassword"></div>
+        <div class="input-group"><label for="confirmNewPassword">Confirm New Password</label><input type="password" id="confirmNewPassword"></div>
+        <button class="btn-primary" onclick="updatePassword()">Update Password</button>
+    </div>
+</div>
+
+<!-- APP SHELL -->
+<div class="app-shell" id="appContent">
+    <header class="top-bar">
+        <div class="top-brand">WELCOME TO CJ FUND MANAGER</div>
+        <div class="top-actions">
+            <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme">☀️</button>
+            <button class="icon-btn" onclick="location.reload()" title="Refresh">🔄</button>
+            <button class="icon-btn" onclick="logout()" title="Logout" style="color:#F87171;">⎋</button>
         </div>
+    </header>
 
-        <div id="statusBox" class="status-box due">
-            <div style="font-size: 16px; font-weight: bold; margin: 0; line-height: 1.5; text-align: center; display: flex; flex-direction: column; gap: 4px; align-items: center;">
-                <div><span id="statusSignal" class="signal red"></span><span id="statusText">Loading Status...</span></div>
-                <div id="statusSubText" style="font-size: 13px; font-weight: 500;"></div>
-            </div>
-            <button id="payNowBtn" class="btn-square" onclick="showPaymentForm()">Pay Now</button>
-        </div>
-
-        <div class="balance-box">
-            <span>Total Fund Balance</span>
-            <h3 id="totalBalanceView">₹2800</h3>
-        </div>
-
-        <div id="paymentForm" class="payment-section">
-            
-            <div style="background: rgba(255, 215, 0, 0.1); border: 1px solid #ffd700; padding: 10px; border-radius: 10px; margin-bottom: 12px;">
-                <span style="font-size: 12px; color: #ddd; text-transform: uppercase;">Your Due Amount:</span>
-                <h3 id="paymentDueAmountText" style="margin: 3px 0 0 0; color: #ffd700; font-size: 24px;">₹600</h3>
-            </div>
-
-            <div style="background: rgba(255, 215, 0, 0.12); border: 1px dashed #ffd700; padding: 12px; border-radius: 12px; margin-bottom: 15px; text-align: left;">
-                <p id="paymentFormInstructionText" style="margin: 0; font-size: 13px; color: #ffd700; font-weight: bold; line-height: 1.5;">
-                    📌 <b>How to Pay & Get Approval:</b><br>
-                    1. Copy the UPI ID below & pay using Google Pay / PhonePe.<br>
-                    2. Take a screenshot of the successful receipt.<br>
-                    3. Attach the screenshot below & click <b>Confirm Payment</b>.
-                </p>
-            </div>
-
-            <div class="input-group">
-                <label id="payAmountLabel" style="color:#ffd700; font-size:13px; font-weight:bold;">Enter Amount to Pay (₹):</label>
-                <input type="number" id="userPayAmountInput" placeholder="Enter amount (e.g. 600)" style="color:#333; background:#fff; font-weight:bold; font-size:16px;">
-            </div>
-
-            <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius:10px; margin-top: 15px; margin-bottom: 12px; border: 1px solid rgba(255,215,0,0.3); display: flex; align-items: center; justify-content: space-between;">
-                <div style="text-align: left;">
-                    <span style="display:block; font-size:11px; color:#aaa;">Official UPI ID:</span>
-                    <strong style="color:#ffd700; font-size:16px;">9895076221@sbi</strong>
+    <!-- HOME TAB -->
+    <section class="tab-view active" id="tabHome">
+        <!-- Large Member Hero Box -->
+        <div class="hero-box-emerald">
+            <div class="member-hero-top">
+                <div class="member-hero-left">
+                    <div class="avatar-circle" id="userAvatar">CJ</div>
+                    <div style="min-width:0;">
+                        <h2 class="profile-name">
+                            <span id="userWelcome">Name</span>
+                            <span id="adminBadge" class="admin-pill" style="display:none;">ADMIN</span>
+                        </h2>
+                        <div class="profile-phone" id="userPhone">+91 00000 00000</div>
+                    </div>
                 </div>
-                <button onclick="copyUpiId()" style="background:#ffd700; color:#333; border:none; padding:8px 14px; border-radius:6px; font-size:13px; font-weight:bold; cursor:pointer;">📋 Copy ID</button>
             </div>
-
-            <button onclick="openUpiAppDirectly()" class="btn-action" style="background: #00b4d8; margin-top:0; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0, 180, 216, 0.2);">Launch UPI App</button>
-            
-            <div class="input-group" style="margin-top:15px;">
-                <label style="font-weight:bold; color:#ffd700;">Attach Payment Screenshot (Mandatory):</label>
-                <input type="file" id="screenshotFile" accept="image/*" style="background:#fff; color:#333; padding:5px;">
+            <div class="member-hero-footer">
+                <div class="hero-status-line">
+                    <span class="hero-dot due" id="statusSignal"></span>
+                    <span id="statusText">Checking status...</span>
+                    <span id="statusSubText" style="opacity:0.8; font-weight:500;"></span>
+                </div>
+                <button id="payNowBtn" class="btn-pay-hero due" style="display:none;" onclick="openPaymentSheet()">Pay Due</button>
+                <span id="reviewPill" class="hero-review-badge" style="display:none;">⏳ Reviewing</span>
             </div>
-
-            <button class="btn-action" style="margin-top: 15px; background: #2ec4b6; box-shadow: 0 4px 10px rgba(46, 196, 182, 0.2);" onclick="submitTransaction()">Confirm Payment</button>
-            <button class="btn-action" style="margin-top: 10px; background: rgba(255, 77, 77, 0.8); border: 1px solid #ff4d4d; box-shadow: none;" onclick="hidePaymentForm()">✖ Cancel / Back</button>
-        </div>
-    </div>
-
-    <div class="container">
-        <h3 style="color:#ffd700; margin-bottom: 5px;">📈 Current Month Status</h3>
-        <p id="monthTrackerTitle" style="margin: 0 0 15px 0; font-size: 14px; font-weight: bold;"></p>
-        <div class="summary-list-title" id="paidCountText">Paid (0)</div><div class="member-badge-list" id="paidBadgeList"></div>
-        <div class="summary-list-title" id="pendingCountText">Pending (0)</div><div class="member-badge-list" id="pendingBadgeList"></div>
-    </div>
-
-    <div class="container">
-        <h3 style="color:#ffd700;">📊 Fund Statement</h3>
-        
-        <div class="input-group">
-            <label>Select Month / Filter:</label>
-            <select id="monthFilter" onchange="filterByMonth()" style="color:#333; background:#fff; font-weight:bold;">
-            </select>
         </div>
 
-        <div class="filter-row">
-            <div class="input-group"><label>From:</label><input type="date" id="fromDate" style="color:#333; background:#fff;"></div>
-            <div class="input-group"><label>To:</label><input type="date" id="toDate" style="color:#333; background:#fff;"></div>
+        <!-- BENTO GRID: Balance + Circular Progress Ring -->
+        <div class="bento-grid">
+            <div class="bento-card hero-emerald">
+                <div class="bento-label">Total Balance</div>
+                <div class="bento-balance num-font" id="totalBalanceView">₹2,800</div>
+                <div class="bento-sub">₹600 / Month Plan</div>
+            </div>
+            <div class="bento-card ring-card">
+                <div class="ring-wrap">
+                    <svg width="78" height="78" viewBox="0 0 78 78">
+                        <circle cx="39" cy="39" r="32" fill="none" stroke="var(--bg-soft)" stroke-width="8"></circle>
+                        <circle id="progressRingCircle" cx="39" cy="39" r="32" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" style="transition: stroke-dashoffset 0.5s ease;"></circle>
+                    </svg>
+                    <div class="ring-center num-font" id="progressRatioText">0/8</div>
+                </div>
+                <div class="bento-label" id="monthTrackerTitle">This Month</div>
+            </div>
         </div>
-        <button class="btn-action" style="background: #555; margin-top: 5px; margin-bottom: 20px;" onclick="filterByCustomDate()">Filter Statement</button>
 
-        <div id="printableStatementArea">
-            <h4 id="pdfReportTitle" style="margin: 5px 0 10px 0; color: #3b1563; text-align: center; border-bottom: 2px solid #ffd700; padding-bottom: 5px; font-size: 15px;">
-                📋 Last 30 Days Transactions
-            </h4>
-            
-            <table id="statementTable">
-                <thead><tr><th>Date</th><th>Name</th><th>Description</th><th>Amount</th></tr></thead>
-                <tbody id="statementBody"></tbody>
-            </table>
+        <!-- Quick Actions Row -->
+        <div class="quick-actions">
+            <button class="qa-btn pay-due" id="qaPayBtn" onclick="openPaymentSheet()">
+                <span class="qa-icon">₹</span>
+                <span class="qa-label" id="qaPayLabel">Pay</span>
+            </button>
+            <button class="qa-btn" onclick="copyUpiId()">
+                <span class="qa-icon">📋</span>
+                <span class="qa-label">Copy UPI</span>
+            </button>
+            <button class="qa-btn" onclick="openUpiAppDirectly()">
+                <span class="qa-icon">🚀</span>
+                <span class="qa-label">UPI App</span>
+            </button>
+            <button class="qa-btn" onclick="switchTab('tabStatement')">
+                <span class="qa-icon">📄</span>
+                <span class="qa-label">Ledger</span>
+            </button>
+        </div>
 
-            <div id="matrixStatementWrapper" style="display:none; overflow-x: auto;">
-                <table id="matrixStatementTable" style="width: 100%; font-size: 11px; min-width: 650px; text-align: center; border-collapse: collapse;">
-                    <thead>
-                        <tr id="matrixHeaderRow">
-                            <th style="background: #3b1563; color: #ffd700; text-align: left; padding: 8px; border: 1px solid #ccc;">Members</th>
-                        </tr>
-                    </thead>
-                    <tbody id="matrixBodyRow" style="color: #333;"></tbody>
+        <!-- 2-Column Current Month Status Bento -->
+        <div class="section-card">
+            <div class="section-head">
+                <h3 id="currentMonthStatusTitle">Current Month Status</h3>
+                <span style="font-size:11px; color:var(--text-secondary); font-weight:700;">
+                    <span id="paidCountText">Paid 0</span> • <span id="pendingCountText">Pending 8</span>
+                </span>
+            </div>
+            <div class="members-bento" id="homeMemberBadges"></div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="section-card">
+            <div class="section-head">
+                <h3>Recent Activity</h3>
+                <button onclick="switchTab('tabStatement')" style="background:none; border:none; color:var(--accent-brand); font-size:12px; font-weight:700; cursor:pointer;">See all</button>
+            </div>
+            <div id="recentTxnList">
+                <p style="font-size:12px; color:var(--text-secondary); margin:0;">Loading...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATEMENT TAB -->
+    <section class="tab-view" id="tabStatement">
+        <div class="section-card">
+            <div class="section-head"><h3>Fund Statement</h3></div>
+            <div class="input-group">
+                <label for="monthFilter">Select Month / Filter</label>
+                <select id="monthFilter" onchange="filterByMonth()"></select>
+            </div>
+            <div class="filter-row">
+                <div class="input-group"><label for="fromDate">From</label><input type="date" id="fromDate"></div>
+                <div class="input-group"><label for="toDate">To</label><input type="date" id="toDate"></div>
+            </div>
+            <div style="display:flex; gap:10px; margin-bottom:14px;">
+                <button class="btn-secondary" style="flex:1;" onclick="filterByCustomDate()">Apply</button>
+                <button class="btn-primary" style="flex:1;" onclick="downloadPDFStatement()">📥 PDF</button>
+            </div>
+            <div id="printableStatementArea" class="table-scroll">
+                <h4 id="pdfReportTitle" style="margin:4px 0 10px; color:#111827; text-align:center; font-size:13px;">Last 30 Days Transactions</h4>
+                <table id="statementTable">
+                    <thead><tr><th>Date</th><th>Name</th><th>Description</th><th>Amount</th></tr></thead>
+                    <tbody id="statementBody"></tbody>
+                </table>
+                <div id="matrixStatementWrapper" style="display:none; overflow-x:auto;">
+                    <table id="matrixStatementTable" style="min-width:650px;">
+                        <thead><tr id="matrixHeaderRow"><th>Members</th></tr></thead>
+                        <tbody id="matrixBodyRow"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMIN TAB -->
+    <section class="tab-view" id="tabAdmin">
+        <div class="section-card">
+            <div class="section-head"><h3>Verification Pipeline</h3></div>
+            <div id="screenshotApprovalsContainer">
+                <p style="font-size:13px; color:var(--text-secondary);">No pending verifications.</p>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-head"><h3>Mark Member Paid</h3></div>
+            <div class="input-group">
+                <label for="adminTargetMonth">Select Target Month</label>
+                <select id="adminTargetMonth" onchange="updateAdminPendingUsersForMonth()"></select>
+            </div>
+            <div class="input-group">
+                <label for="adminTargetUser">Select Unpaid Member</label>
+                <select id="adminTargetUser"></select>
+            </div>
+            <div class="input-group">
+                <label for="adminDescType">Select Entry Description</label>
+                <select id="adminDescType" onchange="toggleCustomDescInput()">
+                    <option value="Paid directly">Paid directly (For Selected Month)</option>
+                    <option value="Paid by app">Paid by app (For Selected Month)</option>
+                    <option value="Adv payment Paid">Adv payment Paid (For Selected Month)</option>
+                    <option value="Adv Pay by app">Adv Pay by app (For Selected Month)</option>
+                    <option value="CUSTOM">✍️ Custom Note</option>
+                </select>
+            </div>
+            <div class="input-group" id="customDescGroup" style="display:none;">
+                <label for="adminCustomDescInput">Custom Description Note</label>
+                <input type="text" id="adminCustomDescInput" placeholder="e.g. Paid via GPay / Cash">
+            </div>
+            <button class="btn-primary" onclick="adminClearUserDue()">Mark as Paid (₹600)</button>
+        </div>
+
+        <div class="section-card">
+            <div class="section-head"><h3>Annual Collection Ledger</h3></div>
+            <div class="table-scroll">
+                <table id="adminLedgerTable" style="min-width:750px;">
+                    <thead><tr id="ledgerHeader"><th>Members</th></tr></thead>
+                    <tbody id="ledgerBody"></tbody>
                 </table>
             </div>
         </div>
+    </section>
 
-        <button class="btn-action" style="background: #27ae60; color: white; margin-top: 15px; margin-bottom: 5px;" onclick="downloadPDFStatement()">📥 Download PDF</button>
+    <!-- FLOATING PILL NAV -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="tabHome" onclick="switchTab('tabHome')">🏠 Home</button>
+        <button class="nav-item" data-tab="tabStatement" onclick="switchTab('tabStatement')">📊 Statement</button>
+        <button class="nav-item" id="adminNavBtn" data-tab="tabAdmin" style="display:none;" onclick="switchTab('tabAdmin')">
+            👑 Admin
+            <span class="nav-badge" id="adminApprovalBadge">0</span>
+        </button>
+    </nav>
+</div>
 
-        <button onclick="logout()" style="background:#ef4444; width:100%; border:none; padding:12px; border-radius:10px; color:white; font-weight:bold; font-size:16px; margin-top:15px; cursor:pointer;">Logout</button>
+<!-- PAYMENT SHEET -->
+<div class="sheet-overlay" id="paymentSheet" onclick="if(event.target === this) closePaymentSheet()">
+    <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <h3 style="margin:0 0 4px; font-size:18px;">Submit Payment</h3>
+        <p id="paymentDueAmountText" style="margin:0 0 12px; font-size:13px; font-weight:700; color:var(--accent-brand);">Due: ₹600</p>
+
+        <div class="upi-box">
+            <div>
+                <div style="font-size:10px; color:var(--text-secondary); text-transform:uppercase; font-weight:700;">Official UPI ID</div>
+                <strong style="font-size:14px;">9895076221@sbi</strong>
+            </div>
+            <button onclick="copyUpiId()" style="background:var(--accent-brand); color:#0B0D10; border:none; padding:8px 12px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer;">Copy</button>
+        </div>
+
+        <button class="btn-secondary" style="margin-bottom:14px;" onclick="openUpiAppDirectly()">🚀 Open UPI App</button>
+
+        <div class="input-group">
+            <label id="payAmountLabel" for="userPayAmountInput">Amount (₹)</label>
+            <input type="number" id="userPayAmountInput" placeholder="600">
+        </div>
+        <div class="input-group">
+            <label for="screenshotFile">Payment Screenshot (Mandatory)</label>
+            <input type="file" id="screenshotFile" accept="image/*" style="padding:10px;">
+        </div>
+        <button class="btn-primary" id="submitPayBtn" onclick="submitTransaction()">Confirm Payment</button>
+        <button class="btn-secondary" style="margin-top:10px;" onclick="closePaymentSheet()">Cancel</button>
     </div>
 </div>
 
@@ -494,43 +715,45 @@
         navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
-    const firebaseConfig = { 
-        apiKey: "AIzaSyDZfoY6oM19uTEwYy0MYq1CcbdylevLkiQ", 
-        authDomain: "cj-fund-manager.firebaseapp.com", 
-        projectId: "cj-fund-manager", 
-        storageBucket: "cj-fund-manager.firebasestorage.app", 
-        messagingSenderId: "786565291388", 
-        appId: "1:786565291388:web:e06abab3ce51a8d2b198f9" 
+    const firebaseConfig = {
+        apiKey: "AIzaSyDZfoY6oM19uTEwYy0MYq1CcbdylevLkiQ",
+        authDomain: "cj-fund-manager.firebaseapp.com",
+        projectId: "cj-fund-manager",
+        storageBucket: "cj-fund-manager.firebasestorage.app",
+        messagingSenderId: "786565291388",
+        appId: "1:786565291388:web:e06abab3ce51a8d2b198f9"
     };
-    
+
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
+    const auth = firebase.auth();
 
-    const userPhones = { "Jaisal": "+91 96337 13902", "Hasain": "+91 95629 62147", "Shamsu": "+91 90374 99954", "Sameer": "+91 96330 66667", "Ismail": "+91 95620 66667", "Haris": "+91 98950 76221", "Luqman": "+91 97479 23762", "Saloob": "+91 96057 15674" };
+    const userPhones = {
+        "Jaisal": "+91 96337 13902", "Hasain": "+91 95629 62147", "Shamsu": "+91 90374 99954",
+        "Sameer": "+91 96330 66667", "Ismail": "+91 95620 66667", "Haris": "+91 98950 76221",
+        "Luqman": "+91 97479 23762", "Saloob": "+91 96057 15674"
+    };
     const SYSTEM_ADMIN_USER = "Jaisal";
-    let currentLoggedInUser = "";
-    let liveTransactionsList = [];
-    let currentMonthTrackerData = { paid: [], pending: ["Haris", "Hasain", "Ismail", "Jaisal", "Luqman", "Saloob", "Sameer", "Shamsu"] };
+    const ADMIN_EMAIL = "cjfundcollection@gmail.com";
     const allMembersList = ["Haris", "Hasain", "Ismail", "Jaisal", "Luqman", "Saloob", "Sameer", "Shamsu"];
     const MONTHLY_SUBSCRIPTION_AMOUNT = 600;
-    let initialApprovalCount = null;
-    let isProcessingApproval = false;
-
-    let cachedUserEmail = "";
-
     const orderedTimelineMonths = [
         "July2026", "August2026", "September2026", "October2026", "November2026", "December2026",
         "January2027", "February2027", "March2027", "April2027", "May2027", "June2027"
     ];
 
+    let currentLoggedInUser = "";
+    let liveTransactionsList = [];
+    let currentMonthTrackerData = { paid: [], pending: [...allMembersList] };
+    let initialApprovalCount = null;
+    let isProcessingApproval = false;
+    let cachedUserEmail = "";
+    let dashboardInitialized = false;
+
     function maskEmail(email) {
         if (!email || !email.includes('@')) return "";
-        const parts = email.split('@');
-        const name = parts[0];
-        const domain = parts[1];
-        if (name.length <= 3) {
-            return name.charAt(0) + '***@' + domain;
-        }
+        const [name, domain] = email.split('@');
+        if (name.length <= 3) return name.charAt(0) + '***@' + domain;
         return name.slice(0, 2) + '***' + name.slice(-2) + '@' + domain;
     }
 
@@ -538,361 +761,274 @@
         const toast = document.getElementById('toastNotification');
         toast.className = `custom-toast ${type} show`;
         toast.innerText = message;
+        setTimeout(() => { toast.className = 'custom-toast'; }, 4000);
+    }
 
-        setTimeout(() => {
-            toast.className = 'custom-toast';
-        }, 4000);
+    function setLoginLoading(isLoading, label = "Login") {
+        const btn = document.getElementById('loginSubmitBtn');
+        btn.disabled = isLoading; btn.innerText = label;
     }
 
     function toggleTheme() {
-        const body = document.body;
-        const btn = document.getElementById('themeToggleBtn');
-        body.classList.toggle('light-mode');
-        
-        if (body.classList.contains('light-mode')) {
-            btn.innerText = "🌙 Dark Mode";
-            localStorage.setItem("cj_theme", "light");
-        } else {
-            btn.innerText = "☀️ Light Mode";
-            localStorage.setItem("cj_theme", "dark");
-        }
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        document.getElementById('themeToggleBtn').innerText = isLight ? "🌙" : "☀️";
+        localStorage.setItem("cj_theme_emerald", isLight ? "light" : "dark");
     }
 
-    function onUserSelectionChange() {
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        const btn = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
+        if (btn) btn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPaymentSheet() { document.getElementById('paymentSheet').classList.add('open'); }
+    function closePaymentSheet() { document.getElementById('paymentSheet').classList.remove('open'); }
+
+    async function fetchMemberEmail(selectedUser) {
+        if (selectedUser === SYSTEM_ADMIN_USER) return ADMIN_EMAIL;
+        if (!selectedUser) return "";
+        try {
+            const doc = await db.collection("users").doc(selectedUser).get();
+            if (doc.exists && doc.data().email) return String(doc.data().email).trim();
+            return "";
+        } catch (err) { return ""; }
+    }
+
+    async function onUserSelectionChange() {
         const selectedUser = document.getElementById('username').value;
         const emailGroup = document.getElementById('emailGroup');
         const confirmGroup = document.getElementById('confirmPasswordGroup');
-
         cachedUserEmail = "";
 
-        if (selectedUser === SYSTEM_ADMIN_USER) {
-            cachedUserEmail = "cjfundcollection@gmail.com";
-            emailGroup.style.display = "none";
-            confirmGroup.style.display = "none";
-            return;
+        if (!selectedUser || selectedUser === SYSTEM_ADMIN_USER) {
+            cachedUserEmail = selectedUser === SYSTEM_ADMIN_USER ? ADMIN_EMAIL : "";
+            emailGroup.style.display = "none"; confirmGroup.style.display = "none"; return;
         }
-
-        if (!selectedUser) {
-            emailGroup.style.display = "none";
-            confirmGroup.style.display = "none";
-            return;
-        }
-
-        db.collection("users").doc(selectedUser).get().then(doc => {
-            if (doc.exists && doc.data().email) {
-                cachedUserEmail = doc.data().email;
-                emailGroup.style.display = "none";
-                confirmGroup.style.display = "none";
-            } else {
-                emailGroup.style.display = "block";
-                confirmGroup.style.display = "block";
-            }
-        }).catch(() => {
-            emailGroup.style.display = "block";
-            confirmGroup.style.display = "block";
-        });
+        const email = await fetchMemberEmail(selectedUser);
+        if (email) { cachedUserEmail = email; emailGroup.style.display = "none"; confirmGroup.style.display = "none"; }
+        else { emailGroup.style.display = "block"; confirmGroup.style.display = "block"; }
     }
 
     async function handleLoginAndAuth() {
         const selectedUser = document.getElementById('username').value;
         const pass = document.getElementById('password').value.trim();
+        if (!selectedUser || !pass) return showToast("Please select your name and enter password!", "error");
+        setLoginLoading(true, "Logging in...");
 
-        if (!selectedUser || !pass) {
-            showToast("Please select your name and enter password!", "error");
-            return;
-        }
-
-        // 🛡️ ADMIN LOGIN
-        if (selectedUser === SYSTEM_ADMIN_USER) {
-            firebase.auth().signInWithEmailAndPassword("cjfundcollection@gmail.com", pass)
-                .then(() => {
-                    localStorage.setItem("cj_active_user", selectedUser);
-                    loginToDashboard(selectedUser);
-                })
-                .catch(() => showToast("Wrong Admin Password!", "error"));
-            return;
-        }
-
-        // 👤 REGULAR USER LOGIN
-        if (cachedUserEmail) {
-            firebase.auth().signInWithEmailAndPassword(cachedUserEmail, pass)
-                .then(() => {
-                    localStorage.setItem("cj_active_user", selectedUser);
-                    loginToDashboard(selectedUser);
-                })
-                .catch(() => {
-                    showToast("Wrong Password! Please try again or reset via Email.", "error");
-                });
-        } else {
+        try {
+            if (selectedUser === SYSTEM_ADMIN_USER) {
+                await auth.signInWithEmailAndPassword(ADMIN_EMAIL, pass);
+                localStorage.setItem("cj_active_user", selectedUser);
+                loginToDashboard(selectedUser); return;
+            }
+            const emailFromDb = cachedUserEmail || await fetchMemberEmail(selectedUser);
+            if (emailFromDb) {
+                cachedUserEmail = emailFromDb;
+                await auth.signInWithEmailAndPassword(emailFromDb, pass);
+                localStorage.setItem("cj_active_user", selectedUser);
+                loginToDashboard(selectedUser); return;
+            }
             const email = document.getElementById('userEmail').value.trim();
             const confirmPass = document.getElementById('confirmPassword').value.trim();
-
             if (!email) {
-                showToast("Please enter your Email ID for one-time setup!", "error");
-                return;
+                document.getElementById('emailGroup').style.display = "block";
+                document.getElementById('confirmPasswordGroup').style.display = "block";
+                return showToast("Enter your Email ID for one-time setup!", "error");
             }
-            if (pass !== confirmPass) {
-                showToast("Passwords do not match!", "error");
-                return;
-            }
-            if (pass.length < 6) {
-                showToast("Password must be at least 6 characters!", "error");
-                return;
-            }
+            if (pass.length < 6) return showToast("Password must be at least 6 characters!", "error");
+            if (pass !== confirmPass) return showToast("Passwords do not match!", "error");
 
-            firebase.auth().createUserWithEmailAndPassword(email, pass)
-                .then(() => {
-                    db.collection("users").doc(selectedUser).set({ email: email }, { merge: true });
-                    showToast("Account setup & secured successfully! ✅", "success");
-                    localStorage.setItem("cj_active_user", selectedUser);
-                    loginToDashboard(selectedUser);
-                })
-                .catch((error) => {
-                    if (error.code === 'auth/email-already-in-use') {
-                        firebase.auth().signInWithEmailAndPassword(email, pass)
-                            .then(() => {
-                                db.collection("users").doc(selectedUser).set({ email: email }, { merge: true });
-                                localStorage.setItem("cj_active_user", selectedUser);
-                                loginToDashboard(selectedUser);
-                            })
-                            .catch(() => showToast("Email is in use. Check your credentials or reset password.", "error"));
-                    } else {
-                        showToast(error.message, "error");
-                    }
-                });
-        }
+            try { await auth.createUserWithEmailAndPassword(email, pass); }
+            catch (e) {
+                if (e.code === 'auth/email-already-in-use') await auth.signInWithEmailAndPassword(email, pass);
+                else throw e;
+            }
+            await db.collection("users").doc(selectedUser).set({ email }, { merge: true }).catch(() => {});
+            localStorage.setItem("cj_active_user", selectedUser);
+            showToast("Account secured successfully! ✅", "success");
+            loginToDashboard(selectedUser);
+        } catch (err) {
+            const code = err && err.code ? err.code : "";
+            let msg = "Login failed. Check credentials.";
+            if (code === "auth/wrong-password" || code === "auth/invalid-credential") msg = "Wrong password or email.";
+            else if (code === "auth/operation-not-allowed") msg = "Enable Email/Password in Firebase Auth.";
+            else if (err && err.message) msg = err.message;
+            showToast(msg, "error");
+        } finally { setLoginLoading(false, "Login"); }
     }
 
-    function triggerDirectEmailPasswordReset() {
+    async function updatePassword() {
+        const newPass = document.getElementById('newPassword').value.trim();
+        const confirmPass = document.getElementById('confirmNewPassword').value.trim();
+        if (newPass.length < 6) return showToast("Password must be at least 6 characters!", "error");
+        if (newPass !== confirmPass) return showToast("Passwords do not match!", "error");
+        try {
+            await db.collection("users").doc(currentLoggedInUser).set({ password: newPass }, { merge: true });
+            showToast("Password updated!", "success");
+            document.getElementById('passwordChangePage').style.display = 'none';
+            loginToDashboard(currentLoggedInUser);
+        } catch (err) { showToast(err.message, "error"); }
+    }
+
+    async function triggerDirectEmailPasswordReset() {
         const selectedUser = document.getElementById('username').value;
-
-        if (!selectedUser) {
-            showToast("Please choose your name from the dropdown first!", "error");
-            return;
-        }
-
-        if (selectedUser === SYSTEM_ADMIN_USER) {
-            sendResetLink("cjfundcollection@gmail.com");
-            return;
-        }
-
-        if (cachedUserEmail) {
-            sendResetLink(cachedUserEmail);
-        } else {
-            db.collection("users").doc(selectedUser).get().then(doc => {
-                if (doc.exists && doc.data().email) {
-                    sendResetLink(doc.data().email);
-                } else {
-                    const promptEmail = prompt(`No email linked for ${selectedUser}. Please enter your registered Email ID:`);
-                    if (promptEmail && promptEmail.trim()) {
-                        sendResetLink(promptEmail.trim());
-                    }
-                }
-            });
+        if (!selectedUser) return showToast("Choose your name first!", "error");
+        if (selectedUser === SYSTEM_ADMIN_USER) return sendResetLink(ADMIN_EMAIL);
+        const email = cachedUserEmail || await fetchMemberEmail(selectedUser);
+        if (email) sendResetLink(email);
+        else {
+            const promptEmail = prompt(`No email linked for ${selectedUser}. Enter registered Email ID:`);
+            if (promptEmail && promptEmail.trim()) sendResetLink(promptEmail.trim());
         }
     }
 
     function sendResetLink(email) {
-        firebase.auth().sendPasswordResetEmail(email)
-            .then(() => {
-                const masked = maskEmail(email);
-                showToast(`Password reset link sent to your email ID (${masked})!`, "success");
-            })
-            .catch((error) => {
-                showToast(error.message, "error");
-            });
+        auth.sendPasswordResetEmail(email)
+            .then(() => showToast(`Reset link sent to ${maskEmail(email)}!`, "success"))
+            .catch(err => showToast(err.message, "error"));
     }
 
     function sendPushNotification(title, message) {
         if ("Notification" in window && Notification.permission === "granted") {
-            new Notification(title, {
-                body: message,
-                icon: "https://cdn-icons-png.flaticon.com/512/2489/2489756.png"
-            });
-        }
-    }
-
-    function requestNotificationPermission() {
-        if ("Notification" in window && Notification.permission !== "granted") {
-            Notification.requestPermission();
+            new Notification(title, { body: message, icon: "https://cdn-icons-png.flaticon.com/512/2489/2489756.png" });
         }
     }
 
     function copyUpiId() {
-        navigator.clipboard.writeText("9895076221@sbi").then(() => {
-            showToast("UPI ID (9895076221@sbi) copied to clipboard!", "success");
-        });
+        navigator.clipboard.writeText("9895076221@sbi").then(() => showToast("UPI ID (9895076221@sbi) copied!", "success"));
     }
 
     function openUpiAppDirectly() {
         copyUpiId();
-        const amtInput = document.getElementById('userPayAmountInput');
-        let amount = amtInput ? parseInt(amtInput.value) : 600;
-        if (!amount || amount <= 0) amount = 600;
-
-        const upiId = "9895076221@sbi";
-        const payeeName = "CJ Fund";
+        const amount = parseInt(document.getElementById('userPayAmountInput').value) || 600;
         const note = `CJ Fund Payment - ${currentLoggedInUser || 'Member'}`;
-        
-        window.location.href = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
+        window.location.href = `upi://pay?pa=9895076221@sbi&pn=${encodeURIComponent("CJ Fund")}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
     }
 
     function logUserActivity(user) {
-        if(!user) return;
+        if (!user) return;
         db.collection("user_logs").doc(user).set({
-            username: user,
-            lastSeen: firebase.firestore.FieldValue.serverTimestamp(),
+            username: user, lastSeen: firebase.firestore.FieldValue.serverTimestamp(),
             lastSeenFormatted: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
         }, { merge: true }).catch(() => {});
     }
 
     window.addEventListener('DOMContentLoaded', () => {
         setupStatementFilters();
-        
-        if (localStorage.getItem("cj_theme") === "light") {
+        if (localStorage.getItem("cj_theme_emerald") === "light") {
             document.body.classList.add('light-mode');
-            document.getElementById('themeToggleBtn').innerText = "🌙 Dark Mode";
+            document.getElementById('themeToggleBtn').innerText = "🌙";
         }
+        if ("Notification" in window && Notification.permission !== "granted") Notification.requestPermission();
 
-        requestNotificationPermission();
-
-        const sessionUsername = localStorage.getItem("cj_active_user");
-        if(sessionUsername) { 
-            currentLoggedInUser = sessionUsername; 
-            loginToDashboard(sessionUsername); 
-        }
+        auth.onAuthStateChanged((fbUser) => {
+            const savedUser = localStorage.getItem("cj_active_user");
+            if (fbUser && savedUser && !dashboardInitialized) {
+                const user = (fbUser.email && fbUser.email.toLowerCase() === ADMIN_EMAIL) ? SYSTEM_ADMIN_USER : savedUser;
+                localStorage.setItem("cj_active_user", user);
+                loginToDashboard(user);
+            }
+        });
     });
 
     function loginToDashboard(user) {
+        dashboardInitialized = true;
+        currentLoggedInUser = user;
         document.getElementById('loginPage').style.display = 'none';
         document.getElementById('appContent').style.display = 'block';
         document.getElementById('userWelcome').innerText = user;
-        document.getElementById('userPhone').innerText = `📞 ${userPhones[user] || '+91 00000 00000'}`;
-        
+        document.getElementById('userAvatar').innerText = user.slice(0, 2).toUpperCase();
+        document.getElementById('userPhone').innerText = userPhones[user] || '+91 00000 00000';
         logUserActivity(user);
 
-        if(user === SYSTEM_ADMIN_USER) {
+        if (user === SYSTEM_ADMIN_USER) {
             document.getElementById('adminBadge').style.display = 'inline-block';
-            document.getElementById('adminControlPanelCard').style.display = 'block';
-            
-            populateAdminMonthDropdown();
-            listenForPendingApprovals();
-            loadAdminAnnualLedger();
+            document.getElementById('adminNavBtn').style.display = 'flex';
+            populateAdminMonthDropdown(); listenForPendingApprovals(); loadAdminAnnualLedger();
         } else {
             document.getElementById('adminBadge').style.display = 'none';
-            document.getElementById('adminControlPanelCard').style.display = 'none';
+            document.getElementById('adminNavBtn').style.display = 'none';
         }
-        
         fetchLiveDatabaseContent(user);
     }
 
     function populateAdminMonthDropdown() {
         const monthDropdown = document.getElementById('adminTargetMonth');
-        if(!monthDropdown) return;
-
-        // Auto detect current month dynamically
+        if (!monthDropdown) return;
         const currentMonthId = new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "");
+        const prev = monthDropdown.value;
 
-        let optionsHTML = orderedTimelineMonths.filter(m => m !== "July2026").map(mId => {
-            let disp = mId.replace("2026", " 2026").replace("2027", " 2027");
-            let isSelected = (mId === currentMonthId) ? "selected" : "";
-            return `<option value="${mId}" ${isSelected}>${disp}</option>`;
-        }).join('');
+        db.collection("trackers").get().then(snapshot => {
+            const trackerMap = {};
+            snapshot.forEach(doc => { trackerMap[doc.id] = doc.data(); });
+            const candidateMonths = orderedTimelineMonths.filter(mId => {
+                if (mId === "July2026") return false;
+                const paidList = (trackerMap[mId] && Array.isArray(trackerMap[mId].paid)) ? trackerMap[mId].paid : [];
+                return !allMembersList.every(m => paidList.includes(m));
+            });
 
-        monthDropdown.innerHTML = optionsHTML;
-
-        if (orderedTimelineMonths.includes(currentMonthId) && currentMonthId !== "July2026") {
-            monthDropdown.value = currentMonthId;
-        }
-
-        updateAdminPendingUsersForMonth();
+            if (candidateMonths.length === 0) {
+                monthDropdown.innerHTML = `<option value="">🎉 All months cleared</option>`;
+                document.getElementById('adminTargetUser').innerHTML = `<option value="">No pending members</option>`;
+                return;
+            }
+            monthDropdown.innerHTML = candidateMonths.map(mId => `<option value="${mId}">${mId.replace("2026"," 2026").replace("2027"," 2027")}</option>`).join('');
+            if (prev && candidateMonths.includes(prev)) monthDropdown.value = prev;
+            else if (candidateMonths.includes(currentMonthId)) monthDropdown.value = currentMonthId;
+            else monthDropdown.value = candidateMonths[0];
+            updateAdminPendingUsersForMonth();
+        });
     }
 
     function updateAdminPendingUsersForMonth() {
-        const selectedMonth = document.getElementById('adminTargetMonth').value;
-        const userDropdown = document.getElementById('adminTargetUser');
-        if(!selectedMonth || !userDropdown) return;
-
-        db.collection("trackers").doc(selectedMonth).get().then((doc) => {
-            let paidUsers = doc.exists ? (doc.data().paid || []) : [];
-            let pendingUsers = allMembersList.filter(u => !paidUsers.includes(u));
-
-            if (pendingUsers.length === 0) {
-                let dispMonth = selectedMonth.replace("2026", " 2026").replace("2027", " 2027");
-                userDropdown.innerHTML = `<option value="">🎉 Everyone Paid for ${dispMonth}!</option>`;
-            } else {
-                userDropdown.innerHTML = pendingUsers.map(u => `<option value="${u}">${u}</option>`).join('');
-            }
+        const m = document.getElementById('adminTargetMonth').value;
+        const dd = document.getElementById('adminTargetUser');
+        if (!dd) return;
+        if (!m) { dd.innerHTML = `<option value="">No pending members</option>`; return; }
+        db.collection("trackers").doc(m).get().then(doc => {
+            const paid = doc.exists ? (doc.data().paid || []) : [];
+            const pending = allMembersList.filter(u => !paid.includes(u));
+            if (pending.length === 0) populateAdminMonthDropdown();
+            else dd.innerHTML = pending.map(u => `<option value="${u}">${u}</option>`).join('');
         });
     }
 
     function toggleCustomDescInput() {
-        const descVal = document.getElementById('adminDescType').value;
-        const customGroup = document.getElementById('customDescGroup');
-        if (descVal === 'CUSTOM') {
-            customGroup.style.display = 'block';
-        } else {
-            customGroup.style.display = 'none';
-        }
+        document.getElementById('customDescGroup').style.display =
+            document.getElementById('adminDescType').value === 'CUSTOM' ? 'block' : 'none';
     }
 
     function listenForPendingApprovals() {
-        db.collection("approvals").orderBy("timestamp", "asc").onSnapshot((snapshot) => {
+        db.collection("approvals").orderBy("timestamp", "asc").onSnapshot(snapshot => {
             const container = document.getElementById("screenshotApprovalsContainer");
-            if(!container) return; container.innerHTML = "";
-            
-            if(snapshot.empty) { 
-                container.innerHTML = `<p style="color:#bbb; font-style:italic;">No active verification items in stream pipeline.</p>`; 
-                initialApprovalCount = 0;
-                return; 
-            }
-
-            if(initialApprovalCount !== null && snapshot.docs.length > initialApprovalCount) {
-                const latestDoc = snapshot.docs[snapshot.docs.length - 1].data();
-                sendPushNotification("💰 CJ Fund: Payment Request!", `${latestDoc.username} submitted ₹${latestDoc.amount}. Tap to review!`);
+            const badge = document.getElementById("adminApprovalBadge");
+            if (!container) return;
+            if (badge) { badge.innerText = snapshot.docs.length; badge.style.display = snapshot.docs.length > 0 ? 'inline-block' : 'none'; }
+            if (snapshot.empty) { container.innerHTML = `<p style="font-size:13px; color:var(--text-secondary);">No pending verifications.</p>`; initialApprovalCount = 0; return; }
+            if (initialApprovalCount !== null && snapshot.docs.length > initialApprovalCount) {
+                const latest = snapshot.docs[snapshot.docs.length - 1].data();
+                sendPushNotification("CJ Fund: Payment Request", `${latest.username} submitted ₹${latest.amount}.`);
             }
             initialApprovalCount = snapshot.docs.length;
-
-            snapshot.forEach((doc) => {
+            const monthOpts = orderedTimelineMonths.filter(m => m !== "July2026").map(mId => `<option value="${mId}">${mId.replace("2026"," 2026").replace("2027"," 2027")}</option>`).join('');
+            container.innerHTML = "";
+            snapshot.forEach(doc => {
                 const data = doc.data();
-                let imgTag = data.screenshot ? `<img src="${data.screenshot}" style="max-width:140px; border-radius:8px; margin-top:8px; cursor:pointer; border:1px solid #ffd700;" onclick="window.open('${data.screenshot}')"/>` : `<span style="color:#aaa; font-style:italic;">No Screenshot Attached</span>`;
-
-                let monthSelectOptions = orderedTimelineMonths.filter(m => m !== "July2026").map(mId => {
-                    let disp = mId.replace("2026", " 2026").replace("2027", " 2027");
-                    return `<option value="${mId}">${disp}</option>`;
-                }).join('');
-
+                const imgTag = data.screenshot ? `<img src="${data.screenshot}" style="width:100%; max-height:180px; object-fit:cover; border-radius:12px; margin-top:8px; cursor:pointer;" onclick="window.open('${data.screenshot}')"/>` : "";
                 container.innerHTML += `
                 <div class="approval-card">
-                    <div class="approval-details">
-                        <div>👤 <b>Member:</b> <span>${data.username}</span></div>
-                        
-                        <div style="margin-top:6px;">
-                            <label style="font-size:11px; color:#ffd700; display:block;"><b>💰 Claimed Amount (Verify & Edit):</b></label>
-                            <input type="number" id="amtInput_${doc.id}" value="${data.amount}" style="width:100%; padding:6px; border-radius:5px; font-weight:bold; color:#333; background:#fff; margin-top:3px; border:1px solid #ccc; box-sizing:border-box;">
-                        </div>
-
-                        <div style="margin-top:6px;">
-                            <label style="font-size:11px; color:#ffd700; display:block;">Target Month 1 (Primary):</label>
-                            <select id="monthSelect1_${doc.id}" style="width:100%; padding:6px; border-radius:5px; font-weight:bold; color:#333; background:#fff; margin-top:3px;">
-                                ${monthSelectOptions}
-                            </select>
-                        </div>
-
-                        <div style="margin-top:6px;">
-                            <label style="font-size:11px; color:#aaa; display:block;">Target Month 2 (Optional - If paying 1200+):</label>
-                            <select id="monthSelect2_${doc.id}" style="width:100%; padding:6px; border-radius:5px; font-weight:bold; color:#333; background:#fff; margin-top:3px;">
-                                <option value="">-- None (Single Month Payment) --</option>
-                                ${monthSelectOptions}
-                            </select>
-                        </div>
-
-                        <div style="margin-top:8px;">🖼️ <b>Proof Screenshot:</b></div>
-                        <div>${imgTag}</div>
-                    </div>
-                    <div class="approval-buttons">
-                        <button class="btn-action" style="background:#2ecc71; padding:8px; font-size:13px; margin-top:5px;" onclick="processApproval('${doc.id}', true)">Approve ✅</button>
-                        <button class="btn-action" style="background:#ff4d4d; padding:8px; font-size:13px; margin-top:5px;" onclick="processApproval('${doc.id}', false)">Reject ✖</button>
+                    <div style="font-size:14px; font-weight:700; margin-bottom:8px;">👤 ${data.username}</div>
+                    <div class="input-group"><label>Amount (₹)</label><input type="number" id="amtInput_${doc.id}" value="${data.amount}"></div>
+                    <div class="input-group"><label>Target Month 1</label><select id="monthSelect1_${doc.id}">${monthOpts}</select></div>
+                    <div class="input-group"><label>Target Month 2 (Optional)</label><select id="monthSelect2_${doc.id}"><option value="">-- None --</option>${monthOpts}</select></div>
+                    ${imgTag}
+                    <div style="display:flex; gap:10px; margin-top:12px;">
+                        <button class="btn-primary" style="flex:1; background:#059669; color:#fff;" onclick="processApproval('${doc.id}', true)">Approve</button>
+                        <button class="btn-primary" style="flex:1; background:#DC2626; color:#fff;" onclick="processApproval('${doc.id}', false)">Reject</button>
                     </div>
                 </div>`;
             });
@@ -901,343 +1037,199 @@
 
     function processApproval(id, isApprove) {
         if (isProcessingApproval) return;
-
-        if(!isApprove) { 
-            if(confirm("Do you want to reject this request?")) { 
-                db.collection("approvals").doc(id).delete(); 
-            }
-            return; 
-        }
-
-        const m1 = document.getElementById(`monthSelect1_${id}`) ? document.getElementById(`monthSelect1_${id}`).value : "";
-        const m2 = document.getElementById(`monthSelect2_${id}`) ? document.getElementById(`monthSelect2_${id}`).value : "";
-        
-        if(!m1) { showToast("Please select Target Month 1!", "error"); return; }
-
-        const amtInputElem = document.getElementById(`amtInput_${id}`);
-        let verifiedAmount = amtInputElem ? parseInt(amtInputElem.value) : 600;
-
-        if (!verifiedAmount || verifiedAmount <= 0) {
-            showToast("Please enter a valid verified amount!", "error");
-            return;
-        }
-
+        if (!isApprove) { if (confirm("Reject this request?")) db.collection("approvals").doc(id).delete(); return; }
+        const m1 = document.getElementById(`monthSelect1_${id}`).value;
+        const m2 = document.getElementById(`monthSelect2_${id}`).value;
+        const amt = parseInt(document.getElementById(`amtInput_${id}`).value);
+        if (!m1 || !amt || amt <= 0) return showToast("Check month and amount!", "error");
         isProcessingApproval = true;
-
         db.collection("approvals").doc(id).get().then(doc => {
-            if(!doc.exists) { isProcessingApproval = false; return; }
+            if (!doc.exists) { isProcessingApproval = false; return; }
             const app = doc.data();
-
-            let monthsToUpdate = [m1];
-            if(m2 && m2 !== "" && m2 !== m1) { monthsToUpdate.push(m2); }
-
-            let batch = db.batch();
-
-            Promise.all(monthsToUpdate.map(mId => db.collection("trackers").doc(mId).get())).then(snapshots => {
-                snapshots.forEach((monthDoc, index) => {
-                    let mId = monthsToUpdate[index];
-                    let docData = monthDoc.exists ? monthDoc.data() : { paid: [], pending: [...allMembersList] };
-
-                    let updatedPaid = docData.paid || [];
-                    if(!updatedPaid.includes(app.username)) { updatedPaid.push(app.username); }
-                    
-                    let currentPending = docData.pending || [...allMembersList];
-                    let updatedPending = currentPending.filter(name => name !== app.username);
-
-                    batch.set(db.collection("trackers").doc(mId), {
-                        paid: updatedPaid,
-                        pending: updatedPending
-                    }, { merge: true });
+            const months = (m2 && m2 !== m1) ? [m1, m2] : [m1];
+            const batch = db.batch();
+            Promise.all(months.map(mId => db.collection("trackers").doc(mId).get())).then(snaps => {
+                snaps.forEach((mDoc, i) => {
+                    const mId = months[i];
+                    const d = mDoc.exists ? mDoc.data() : { paid: [], pending: [...allMembersList] };
+                    const paid = allMembersList.filter(n => (d.paid || []).includes(n) || n === app.username);
+                    batch.set(db.collection("trackers").doc(mId), { paid, pending: allMembersList.filter(n => !paid.includes(n)) }, { merge: true });
                 });
-
                 batch.commit().then(() => {
                     db.collection("dues").doc(app.username).set({ months: [] });
-                    db.collection("metadata").doc("fundSummary").update({ 
-                        totalBalance: firebase.firestore.FieldValue.increment(verifiedAmount) 
-                    });
-
-                    let monthLabels = monthsToUpdate.map(m => m.replace("2026", " 2026").replace("2027", " 2027")).join(' & ');
-
-                    db.collection("transactions").add({ 
-                        date: new Date().toISOString().split('T')[0], 
-                        name: app.username, 
-                        desc: `Paid by app (For ${monthLabels})`, 
-                        type: "Credit", 
-                        status: "Paid", 
-                        amount: verifiedAmount 
-                    });
-
+                    db.collection("metadata").doc("fundSummary").update({ totalBalance: firebase.firestore.FieldValue.increment(amt) });
+                    const labels = months.map(m => m.replace("2026"," 2026").replace("2027"," 2027")).join(' & ');
+                    db.collection("transactions").add({ date: new Date().toISOString().split('T')[0], name: app.username, desc: `Paid by app (For ${labels})`, type: "Credit", status: "Paid", amount: amt });
                     db.collection("approvals").doc(id).delete().then(() => {
-                        isProcessingApproval = false;
-                        sendPushNotification("Payment Approved! ✅", `${app.username}'s payment of ₹${verifiedAmount} recorded.`);
-                        showToast(`Approved successfully for ${app.username}!`, "success");
-                        
-                        loadAdminAnnualLedger();
-                        updateAdminPendingUsersForMonth();
+                        isProcessingApproval = false; showToast(`Approved ₹${amt} for ${app.username}!`, "success");
+                        loadAdminAnnualLedger(); populateAdminMonthDropdown();
                     });
                 });
             });
-        }).catch(err => {
-            isProcessingApproval = false;
-            showToast("Error approving: " + err.message, "error");
-        });
+        }).catch(err => { isProcessingApproval = false; showToast(err.message, "error"); });
     }
 
     function adminClearUserDue() {
         const u = document.getElementById('adminTargetUser').value;
-        const m = document.getElementById('adminTargetMonth').value; 
-        const descSelectVal = document.getElementById('adminDescType').value;
-        
-        if(!m) { showToast("Select a month first!", "error"); return; }
-        if(!u) { showToast("Select a member or everyone is already paid!", "error"); return; }
+        const m = document.getElementById('adminTargetMonth').value;
+        const descType = document.getElementById('adminDescType').value;
+        if (!m || !u) return showToast("Select month and unpaid member!", "error");
+        const displayMonth = m.replace("2026"," 2026").replace("2027"," 2027");
+        let desc = descType === 'CUSTOM' ? document.getElementById('adminCustomDescInput').value.trim() : `${descType} (For ${displayMonth})`;
+        if (!desc) return showToast("Enter custom note!", "error");
 
-        let targetDocId = m;
-        let displayMonth = m.replace("2026", " 2026").replace("2027", " 2027");
-        let finalDescription = "";
-
-        if (descSelectVal === 'CUSTOM') {
-            const customVal = document.getElementById('adminCustomDescInput').value.trim();
-            if (!customVal) {
-                showToast("Please type a custom description note!", "error");
-                return;
-            }
-            finalDescription = customVal;
-        } else {
-            finalDescription = `${descSelectVal} (For ${displayMonth})`;
-        }
-
-        db.collection("trackers").doc(targetDocId).get().then((doc) => {
-            let docData = doc.exists ? doc.data() : { paid: [], pending: [...allMembersList] };
-
-            if (docData.paid && docData.paid.includes(u)) {
-                showToast(`${u} is already marked as PAID for ${displayMonth}!`, "info");
-                return;
-            }
-
-            let updatedPaid = docData.paid || [];
-            if(!updatedPaid.includes(u)) { updatedPaid.push(u); }
-            
-            let currentPending = docData.pending || [...allMembersList];
-            let updatedPending = currentPending.filter(name => name !== u);
-
-            db.collection("trackers").doc(targetDocId).set({
-                paid: updatedPaid,
-                pending: updatedPending
-            }, { merge: true }).then(() => {
+        db.collection("trackers").doc(m).get().then(doc => {
+            const existingPaid = doc.exists ? (doc.data().paid || []) : [];
+            if (existingPaid.includes(u)) return showToast(`${u} already paid!`, "info");
+            const paid = allMembersList.filter(n => existingPaid.includes(n) || n === u);
+            db.collection("trackers").doc(m).set({ paid, pending: allMembersList.filter(n => !paid.includes(n)) }, { merge: true }).then(() => {
                 db.collection("dues").doc(u).set({ months: [] });
                 db.collection("metadata").doc("fundSummary").update({ totalBalance: firebase.firestore.FieldValue.increment(MONTHLY_SUBSCRIPTION_AMOUNT) });
-                
-                db.collection("transactions").add({ 
-                    date: new Date().toISOString().split('T')[0], 
-                    name: u, 
-                    desc: finalDescription, 
-                    type: "Credit", 
-                    status: "Paid", 
-                    amount: MONTHLY_SUBSCRIPTION_AMOUNT 
-                });
-
-                showToast(`Cleared ${displayMonth} successfully for ${u}!`, "success");
+                db.collection("transactions").add({ date: new Date().toISOString().split('T')[0], name: u, desc, type: "Credit", status: "Paid", amount: MONTHLY_SUBSCRIPTION_AMOUNT });
                 document.getElementById('adminCustomDescInput').value = "";
-                loadAdminAnnualLedger();
-                updateAdminPendingUsersForMonth();
+                showToast(`Cleared ${displayMonth} for ${u}!`, "success");
+                loadAdminAnnualLedger(); populateAdminMonthDropdown();
             });
         });
     }
 
     function fetchLiveDatabaseContent(user) {
         db.collection("metadata").doc("fundSummary").onSnapshot(doc => {
-            document.getElementById('totalBalanceView').innerText = `₹${doc.exists ? doc.data().totalBalance : 2800}`;
+            const bal = doc.exists ? doc.data().totalBalance : 2800;
+            document.getElementById('totalBalanceView').innerText = `₹${Number(bal).toLocaleString('en-IN')}`;
         });
-
         db.collection("transactions").orderBy("date", "desc").onSnapshot(snap => {
-            liveTransactionsList = []; 
-            snap.forEach(doc => liveTransactionsList.push(doc.data()));
-            
-            filterByMonth();
-            if(currentLoggedInUser === SYSTEM_ADMIN_USER) { 
-                loadAdminAnnualLedger();
-                updateAdminPendingUsersForMonth();
-            }
+            liveTransactionsList = []; snap.forEach(doc => liveTransactionsList.push(doc.data()));
+            renderRecentTransactions(); filterByMonth();
+            if (currentLoggedInUser === SYSTEM_ADMIN_USER) { loadAdminAnnualLedger(); populateAdminMonthDropdown(); }
         });
-
         const currentMonthId = new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "");
-
         db.collection("trackers").onSnapshot(snapshot => {
-            let trackerMap = {};
-            snapshot.forEach(doc => { trackerMap[doc.id] = doc.data(); });
-
-            let data = trackerMap[currentMonthId] || { paid: [], pending: [...allMembersList] };
-            
-            let paidList = data.paid || [];
-            let pendingList = allMembersList.filter(m => !paidList.includes(m));
-
-            if (currentMonthId === "July2026") {
-                paidList = allMembersList;
-                pendingList = [];
-            }
-
+            const map = {}; snapshot.forEach(doc => { map[doc.id] = doc.data(); });
+            const rawPaid = (map[currentMonthId] && Array.isArray(map[currentMonthId].paid)) ? map[currentMonthId].paid : [];
+            const paidList = currentMonthId === "July2026" ? [...allMembersList] : allMembersList.filter(m => rawPaid.includes(m));
+            const pendingList = allMembersList.filter(m => !paidList.includes(m));
             currentMonthTrackerData = { paid: paidList, pending: pendingList };
             renderPaidPendingTrackers(paidList, pendingList);
             updatePaymentStatusPanel(currentLoggedInUser);
-
-            if(currentLoggedInUser === SYSTEM_ADMIN_USER) { 
-                loadAdminAnnualLedger();
-                updateAdminPendingUsersForMonth();
-            }
+            if (currentLoggedInUser === SYSTEM_ADMIN_USER) { loadAdminAnnualLedger(); populateAdminMonthDropdown(); }
         });
+        db.collection("approvals").onSnapshot(() => updatePaymentStatusPanel(currentLoggedInUser));
+    }
 
-        db.collection("approvals").onSnapshot(() => {
-            updatePaymentStatusPanel(currentLoggedInUser);
-        });
+    function renderRecentTransactions() {
+        const container = document.getElementById('recentTxnList');
+        const recent = liveTransactionsList.slice(0, 5);
+        if (recent.length === 0) { container.innerHTML = `<p style="font-size:12px; color:var(--text-secondary);">No transactions yet.</p>`; return; }
+        container.innerHTML = recent.map(item => {
+            const isCredit = item.type === 'Credit';
+            return `<div class="txn-item"><div><p class="txn-name">${item.name}</p><p class="txn-meta">${item.desc} • ${item.date.split('-').reverse().join('-')}</p></div><span class="txn-amt num-font ${isCredit ? 'credit' : 'debit'}">${isCredit ? '+' : '-'}₹${item.amount}</span></div>`;
+        }).join('');
+    }
+
+    function renderPaidPendingTrackers(paid) {
+        const total = allMembersList.length;
+        const validPaid = allMembersList.filter(m => paid.includes(m));
+        const validPending = allMembersList.filter(m => !validPaid.includes(m));
+
+        document.getElementById('progressRatioText').innerText = `${validPaid.length}/${total}`;
+        document.getElementById('paidCountText').innerText = `Paid ${validPaid.length}`;
+        document.getElementById('pendingCountText').innerText = `Pending ${validPending.length}`;
+
+        const circumference = 201;
+        const offset = circumference - (validPaid.length / total) * circumference;
+        document.getElementById('progressRingCircle').style.strokeDashoffset = offset;
+
+        document.getElementById('homeMemberBadges').innerHTML = allMembersList.map(member => {
+            const isPaid = validPaid.includes(member);
+            return `<div class="member-tile ${isPaid ? 'paid' : 'pending'}">
+                <div class="tile-dot">${member.slice(0,2).toUpperCase()}</div>
+                <div>
+                    <div class="tile-name">${member}</div>
+                    <div class="tile-state">${isPaid ? '✓ Paid' : '⏳ Pending'}</div>
+                </div>
+            </div>`;
+        }).join('');
     }
 
     function updatePaymentStatusPanel(user) {
-        const box = document.getElementById('statusBox');
-        const sig = document.getElementById('statusSignal');
+        const dot = document.getElementById('statusSignal');
         const txt = document.getElementById('statusText');
         const sub = document.getElementById('statusSubText');
         const btn = document.getElementById('payNowBtn');
+        const rev = document.getElementById('reviewPill');
+        const qaBtn = document.getElementById('qaPayBtn');
+        const qaLabel = document.getElementById('qaPayLabel');
         const dueText = document.getElementById('paymentDueAmountText');
         const amtInput = document.getElementById('userPayAmountInput');
         const payLabel = document.getElementById('payAmountLabel');
-        const instructionBox = document.getElementById('paymentFormInstructionText');
 
         const dObj = new Date();
         const thisMonth = dObj.toLocaleString('default', { month: 'long' });
+        document.getElementById('monthTrackerTitle').innerText = thisMonth;
+        document.getElementById('currentMonthStatusTitle').innerText = `${thisMonth} Status`;
 
-        document.getElementById('monthTrackerTitle').innerText = `${thisMonth} ${dObj.getFullYear()} Tracker`;
+        db.collection("approvals").where("username", "==", user).get().then(snapshot => {
+            const isPending = !snapshot.empty;
+            const isPaid = currentMonthTrackerData.paid.includes(user);
 
-        db.collection("approvals").where("username", "==", user).get().then((snapshot) => {
-            let isPendingApproval = !snapshot.empty;
-            let isPaidThisMonth = currentMonthTrackerData.paid && currentMonthTrackerData.paid.includes(user);
-
-            if (isPendingApproval) {
-                box.className = "status-box pending-review"; sig.className = "signal yellow";
-                
-                if (isPaidThisMonth) {
-                    txt.innerHTML = `<span style="color:#f1c40f; font-size:20px; font-weight:800; text-shadow: 0 1px 3px rgba(0,0,0,0.5);">Advance Payment Under Review</span>`;
-                } else {
-                    txt.innerHTML = `<span style="color:#f1c40f; font-size:20px; font-weight:800; text-shadow: 0 1px 3px rgba(0,0,0,0.5);">${thisMonth} Payment Under Review</span>`;
-                }
-
-                sub.innerHTML = `⏳ Verification in progress...`; 
-                sub.style.display = "block";
-                btn.style.display = "none";
-            } 
-            else if (isPaidThisMonth) {
-                box.className = "status-box paid"; sig.className = "signal green";
-                txt.innerHTML = `<span style="color:#2ecc71; font-size:20px; font-weight:800; text-shadow: 0 1px 3px rgba(0,0,0,0.5);">${thisMonth} Payment Done</span>`;
-                
-                sub.innerHTML = `🎉 All Dues Cleared! Pay Advance for Next Month`; 
-                sub.style.display = "block";
-                
-                btn.innerText = "Pay Advance"; btn.className = "btn-square advance-btn"; btn.style.display = "inline-block";
-                
-                if(dueText) dueText.innerText = "₹0 (Fully Paid)";
-                if(payLabel) payLabel.innerText = "Enter Advance Amount (₹):";
-                if(amtInput) {
-                    amtInput.value = 600;
-                    amtInput.placeholder = "Enter advance amount (e.g. 600)";
-                }
-
-                if(instructionBox) {
-                    instructionBox.innerHTML = `
-                        📌 <b>Advance Payment Guide:</b><br>
-                        1. You have zero pending dues! Pay advance for upcoming months.<br>
-                        2. Copy UPI ID below & transfer the advance amount.<br>
-                        3. Attach receipt screenshot & click <b>Confirm Payment</b>.
-                    `;
-                }
-            } 
-            else {
-                box.className = "status-box due"; sig.className = "signal red";
-                txt.innerHTML = `<span style="color:#ff6b6b; font-size: 21px; font-weight: 800; letter-spacing: 0.5px; text-shadow: 0 1px 5px rgba(0,0,0,0.6);">${thisMonth} Payment Due: <span style="color:#ff4d4d; font-size:23px; text-decoration: underline;">₹600</span></span>`;
-                sub.style.display = "none";
-                btn.innerText = "Pay Now"; btn.className = "btn-square"; btn.style.display = "inline-block";
-                
-                if(dueText) dueText.innerText = "₹600";
-                if(payLabel) payLabel.innerText = "Enter Amount to Pay (₹):";
-                if(amtInput) {
-                    amtInput.value = 600;
-                    amtInput.placeholder = "Enter amount (e.g. 600)";
-                }
-
-                if(instructionBox) {
-                    instructionBox.innerHTML = `
-                        📌 <b>How to Pay & Get Approval:</b><br>
-                        1. Copy the UPI ID below & pay using Google Pay / PhonePe.<br>
-                        2. Take a screenshot of the successful receipt.<br>
-                        3. Attach the screenshot below & click <b>Confirm Payment</b>.
-                    `;
-                }
+            if (isPending) {
+                dot.className = "hero-dot review";
+                txt.innerText = isPaid ? "Advance Review" : `${thisMonth} Review`;
+                sub.innerText = "";
+                btn.style.display = "none"; rev.style.display = "inline-block";
+                qaBtn.className = "qa-btn"; qaLabel.innerText = "Review";
+            } else if (isPaid) {
+                dot.className = "hero-dot paid";
+                txt.innerText = `${thisMonth} Paid`;
+                sub.innerText = "• Next ready";
+                btn.innerText = "Pay Advance"; btn.className = "btn-pay-hero advance"; btn.style.display = "inline-block";
+                rev.style.display = "none";
+                qaBtn.className = "qa-btn pay-adv"; qaLabel.innerText = "Advance";
+                dueText.innerText = "Due: ₹0 (Advance)"; payLabel.innerText = "Advance Amount (₹)";
+                if (!amtInput.value) amtInput.value = 600;
+            } else {
+                dot.className = "hero-dot due";
+                txt.innerText = `${thisMonth} Due`;
+                sub.innerText = "• ₹600";
+                btn.innerText = "Pay Due"; btn.className = "btn-pay-hero due"; btn.style.display = "inline-block";
+                rev.style.display = "none";
+                qaBtn.className = "qa-btn pay-due"; qaLabel.innerText = "Pay Due";
+                dueText.innerText = "Due: ₹600"; payLabel.innerText = "Amount (₹)";
+                if (!amtInput.value) amtInput.value = 600;
             }
         });
     }
 
-    function renderPaidPendingTrackers(paid, rawPending) {
-        let filteredPending = allMembersList.filter(member => !paid.includes(member));
-        
-        document.getElementById('paidCountText').innerText = `Paid (${paid.length})`;
-        document.getElementById('pendingCountText').innerText = `Pending (${filteredPending.length})`;
-        document.getElementById('paidBadgeList').innerHTML = paid.map(n => `<span class="badge paid">✓ ${n}</span>`).join('');
-        document.getElementById('pendingBadgeList').innerHTML = filteredPending.map(n => `<span class="badge pending">⏳ ${n}</span>`).join('');
-    }
-
-    function showPaymentForm() { 
-        document.getElementById('paymentForm').style.display = 'block'; 
-        document.getElementById('payNowBtn').style.display = 'none'; 
-    }
-
-    function hidePaymentForm() {
-        document.getElementById('paymentForm').style.display = 'none';
-        document.getElementById('payNowBtn').style.display = 'inline-block';
+    function compressImage(file, callback) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const scale = Math.min(1, 800 / img.width);
+                canvas.width = img.width * scale; canvas.height = img.height * scale;
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                callback(canvas.toDataURL('image/jpeg', 0.65));
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
     }
 
     function submitTransaction() {
-        const fileInput = document.getElementById('screenshotFile');
-        const file = fileInput.files[0];
-        const selectedAmt = parseInt(document.getElementById('userPayAmountInput').value);
-
-        if(!selectedAmt || selectedAmt <= 0) { 
-            showToast("Please enter a valid amount!", "error"); 
-            return; 
-        }
-
-        if (!file) {
-            showToast("Please attach the payment screenshot before submitting!", "error");
-            return;
-        }
-
+        const file = document.getElementById('screenshotFile').files[0];
+        const amt = parseInt(document.getElementById('userPayAmountInput').value);
+        const btn = document.getElementById('submitPayBtn');
+        if (!amt || amt <= 0) return showToast("Enter a valid amount!", "error");
+        if (!file) return showToast("Attach payment screenshot!", "error");
+        btn.disabled = true; btn.innerText = "Uploading...";
         const currentMonthId = new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "");
-
-        const send = (base64) => {
-            db.collection("approvals").add({
-                username: currentLoggedInUser,
-                amount: selectedAmt, 
-                targetMonth: currentMonthId,
-                screenshot: base64,
-                timestamp: firebase.firestore.FieldValue.serverTimestamp()
-            }).then(() => {
-                showToast("Payment Proof submitted successfully! ✅", "success");
-                hidePaymentForm();
-                document.getElementById('screenshotFile').value = "";
-                updatePaymentStatusPanel(currentLoggedInUser);
-            }).catch((err) => {
-                showToast("Failed to submit proof: " + err.message, "error");
-            });
-        };
-
-        const r = new FileReader(); 
-        r.onloadend = () => send(r.result); 
-        r.readAsDataURL(file);
-    }
-
-    function renderTable(data) {
-        const tbody = document.getElementById('statementBody'); tbody.innerHTML = "";
-        data.forEach(item => {
-            const sign = item.type === 'Credit' ? `+₹${item.amount}` : `-₹${item.amount}`;
-            const cls = item.type === 'Credit' ? 'text-green' : 'text-red';
-            tbody.innerHTML += `<tr><td>${item.date.split('-').reverse().join('-')}</td><td><b>${item.name}</b></td><td>${item.desc}</td><td><span class="${cls}">${sign}</span></td></tr>`;
+        compressImage(file, (base64) => {
+            db.collection("approvals").add({ username: currentLoggedInUser, amount: amt, targetMonth: currentMonthId, screenshot: base64, timestamp: firebase.firestore.FieldValue.serverTimestamp() })
+                .then(() => { showToast("Proof submitted! ✅", "success"); document.getElementById('screenshotFile').value = ""; closePaymentSheet(); updatePaymentStatusPanel(currentLoggedInUser); })
+                .catch(err => showToast(err.message, "error"))
+                .finally(() => { btn.disabled = false; btn.innerText = "Confirm Payment"; });
         });
     }
 
@@ -1245,352 +1237,95 @@
         document.getElementById('monthFilter').innerHTML = `
             <option value="last30" selected>Last 30 Days Statement</option>
             <option value="all">All Statements</option>
-            <option value="matrix_chart" style="font-weight:bold; color:#3b1563;">📋 Monthly Collection Ledger</option>
-        ` + ["July 2026", "August 2026", "September 2026", "October 2026", "November 2026", "December 2026"].map(m=>`<option value="${m}">${m}</option>`).join('');
+            <option value="matrix_chart">📋 Monthly Collection Ledger</option>
+        ` + ["July 2026", "August 2026", "September 2026", "October 2026", "November 2026", "December 2026"].map(m => `<option value="${m}">${m}</option>`).join('');
+    }
+
+    function renderTable(data) {
+        document.getElementById('statementBody').innerHTML = data.map(item => {
+            const isCredit = item.type === 'Credit';
+            return `<tr><td>${item.date.split('-').reverse().join('-')}</td><td><b>${item.name}</b></td><td>${item.desc}</td><td style="color:${isCredit ? '#059669' : '#DC2626'}; font-weight:700;">${isCredit ? '+' : '-'}₹${item.amount}</td></tr>`;
+        }).join('');
     }
 
     function filterByMonth() {
         const s = document.getElementById('monthFilter').value;
         const mainTable = document.getElementById('statementTable');
-        const matrixWrapper = document.getElementById('matrixStatementWrapper');
-        const titleHeader = document.getElementById('pdfReportTitle');
-
-        if (s === 'matrix_chart') {
-            titleHeader.innerText = "📋 Monthly Collection Ledger";
-            mainTable.style.display = 'none';
-            matrixWrapper.style.display = 'block';
-            renderMatrixChartInStatement();
-            return;
-        } else {
-            mainTable.style.display = 'table';
-            matrixWrapper.style.display = 'none';
-        }
-
-        if (s === 'last30') {
-            titleHeader.innerText = "📋 Last 30 Days Transactions";
-            const dObj = new Date();
-            dObj.setDate(dObj.getDate() - 30);
-            const thirtyDaysAgoStr = dObj.toISOString().split('T')[0];
-            const f = liveTransactionsList.filter(item => item.date >= thirtyDaysAgoStr);
-            renderTable(f);
-            return;
-        }
-
-        if(s === 'all') { 
-            titleHeader.innerText = "📋 All Transactions Statement";
-            renderTable(liveTransactionsList); 
-            return; 
-        }
-        
-        titleHeader.innerText = `📋 ${s} Statement`;
-        const f = liveTransactionsList.filter(item => {
-            const d = new Date(item.date);
-            return (d.toLocaleString('default', { month: 'long' }) + " " + d.getFullYear()).toLowerCase() === s.toLowerCase();
-        });
-        renderTable(f);
+        const matrixWrap = document.getElementById('matrixStatementWrapper');
+        const title = document.getElementById('pdfReportTitle');
+        if (s === 'matrix_chart') { title.innerText = "Monthly Collection Ledger"; mainTable.style.display = 'none'; matrixWrap.style.display = 'block'; renderMatrixTable('matrixHeaderRow', 'matrixBodyRow', false); return; }
+        mainTable.style.display = 'table'; matrixWrap.style.display = 'none';
+        if (s === 'last30') { title.innerText = "Last 30 Days Transactions"; const d = new Date(); d.setDate(d.getDate() - 30); renderTable(liveTransactionsList.filter(i => i.date >= d.toISOString().split('T')[0])); }
+        else if (s === 'all') { title.innerText = "All Transactions"; renderTable(liveTransactionsList); }
+        else { title.innerText = `${s} Statement`; renderTable(liveTransactionsList.filter(i => { const dt = new Date(i.date); return (dt.toLocaleString('default', { month: 'long' }) + " " + dt.getFullYear()).toLowerCase() === s.toLowerCase(); })); }
     }
 
     function filterByCustomDate() {
         const f = document.getElementById('fromDate').value;
         const t = document.getElementById('toDate').value;
-        if(!f || !t) return;
+        if (!f || !t) return showToast("Select both dates!", "error");
+        document.getElementById('statementTable').style.display = 'table';
+        document.getElementById('matrixStatementWrapper').style.display = 'none';
+        document.getElementById('pdfReportTitle').innerText = `Statement (${f.split('-').reverse().join('-')} to ${t.split('-').reverse().join('-')})`;
+        renderTable(liveTransactionsList.filter(i => i.date >= f && i.date <= t));
+    }
 
-        const mainTable = document.getElementById('statementTable');
-        const matrixWrapper = document.getElementById('matrixStatementWrapper');
-        const titleHeader = document.getElementById('pdfReportTitle');
+    function loadAdminAnnualLedger() { renderMatrixTable('ledgerHeader', 'ledgerBody', true); }
 
-        mainTable.style.display = 'table';
-        matrixWrapper.style.display = 'none';
-
-        const formattedFrom = f.split('-').reverse().join('-');
-        const formattedTo = t.split('-').reverse().join('-');
-        titleHeader.innerText = `📋 Statement (${formattedFrom} to ${formattedTo})`;
-
-        renderTable(liveTransactionsList.filter(item => item.date >= f && item.date <= t));
+    function renderMatrixTable(headerId, bodyId, showAllMonths) {
+        db.collection("trackers").get().then(snapshot => {
+            const trackerData = {}; snapshot.forEach(doc => { trackerData[doc.id] = doc.data(); });
+            let displayMonths = orderedTimelineMonths;
+            if (!showAllMonths) {
+                let maxIdx = Math.max(0, orderedTimelineMonths.indexOf(new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "")));
+                orderedTimelineMonths.forEach((m, i) => { if (trackerData[m] && trackerData[m].paid && trackerData[m].paid.length > 0 && i > maxIdx) maxIdx = i; });
+                displayMonths = orderedTimelineMonths.slice(0, maxIdx + 1);
+            }
+            document.getElementById(headerId).innerHTML = `<th>Members</th>` + displayMonths.map(m => `<th>${m.replace("2026"," '26").replace("2027"," '27")}</th>`).join('');
+            const monthlySum = {}; const hasPay = {}; displayMonths.forEach(m => { monthlySum[m] = 0; hasPay[m] = false; });
+            const tbodyHTML = allMembersList.map(member => {
+                let row = `<tr><td>${member}</td>`;
+                displayMonths.forEach(mId => {
+                    const info = trackerData[mId] || { paid: [] };
+                    if (info.paid && info.paid.includes(member)) {
+                        if (mId !== "July2026") { monthlySum[mId] += 600; hasPay[mId] = true; }
+                        row += `<td style="background:#ECFDF5; color:#059669; font-weight:700;">✓ Paid</td>`;
+                    } else row += `<td style="background:#FEF2F2; color:#DC2626;">Pending</td>`;
+                });
+                return row + `</tr>`;
+            }).join('');
+            let totalRow = `<tr style="background:#ECFDF5; font-weight:800;"><td>Total Balance</td>`;
+            let running = 400;
+            displayMonths.forEach(mId => {
+                if (mId === "July2026") totalRow += `<td style="color:#059669;">₹400</td>`;
+                else { running += monthlySum[mId]; totalRow += `<td style="color:#059669;">${hasPay[mId] ? '₹'+running : ''}</td>`; }
+            });
+            document.getElementById(bodyId).innerHTML = tbodyHTML + totalRow + `</tr>`;
+        });
     }
 
     function downloadPDFStatement() {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
-
-        const currentFilter = document.getElementById('monthFilter').value;
-        const reportTitle = document.getElementById('pdfReportTitle').innerText;
-
-        doc.setFontSize(16);
-        doc.setTextColor(59, 21, 99);
+        const isMatrix = document.getElementById('monthFilter').value === 'matrix_chart';
+        doc.setFontSize(16); doc.setTextColor(2, 44, 34);
         doc.text("CJ FUND OFFICIAL REPORT", 14, 15);
-        
-        doc.setFontSize(11);
-        doc.setTextColor(100);
-        doc.text(reportTitle, 14, 23);
-
-        if (currentFilter === 'matrix_chart') {
-            doc.autoTable({
-                html: '#matrixStatementTable',
-                startY: 28,
-                theme: 'grid',
-                styles: { fontSize: 8, cellPadding: 2, halign: 'center' },
-                headStyles: { fillColor: [59, 21, 99], textColor: [255, 215, 0] }
-            });
-        } else {
-            doc.autoTable({
-                html: '#statementTable',
-                startY: 28,
-                theme: 'striped',
-                styles: { fontSize: 9 },
-                headStyles: { fillColor: [59, 21, 99], textColor: [255, 255, 255] }
-            });
-        }
-
-        const fileName = currentFilter === 'matrix_chart' ? 'CJ_Fund_Monthly_Collection_Ledger.pdf' : 'CJ_Fund_Statement.pdf';
-        
-        const pdfBlob = doc.output('blob');
-        const blobUrl = URL.createObjectURL(pdfBlob);
-
-        const downloadLink = document.createElement('a');
-        downloadLink.href = blobUrl;
-        downloadLink.download = fileName;
-        document.body.appendChild(downloadLink);
-        downloadLink.click();
-        document.body.removeChild(downloadLink);
-
-        const toast = document.getElementById('downloadToast');
-        const openBtn = document.getElementById('openPdfBtn');
-
-        toast.style.display = 'flex';
-
-        openBtn.onclick = function() { window.open(blobUrl, '_blank'); };
-
+        doc.setFontSize(10); doc.setTextColor(100);
+        doc.text(document.getElementById('pdfReportTitle').innerText, 14, 22);
+        doc.autoTable({ html: isMatrix ? '#matrixStatementTable' : '#statementTable', startY: 28, theme: isMatrix ? 'grid' : 'striped', styles: { fontSize: isMatrix ? 7.5 : 9 }, headStyles: { fillColor: [2, 44, 34], textColor: [253, 230, 138] } });
+        const blobUrl = URL.createObjectURL(doc.output('blob'));
+        const a = document.createElement('a'); a.href = blobUrl; a.download = isMatrix ? 'CJ_Fund_Monthly_Collection_Ledger.pdf' : 'CJ_Fund_Statement.pdf'; a.click();
+        const toast = document.getElementById('downloadToast'); toast.style.display = 'flex';
+        document.getElementById('openPdfBtn').onclick = () => window.open(blobUrl, '_blank');
         setTimeout(() => { toast.style.display = 'none'; }, 6000);
     }
 
-    function loadAdminAnnualLedger() {
-        const headerRow = document.getElementById('ledgerHeader');
-        headerRow.innerHTML = `<th style="background: #3b1563; color: #ffd700; text-align: left; padding: 8px; border: 1px solid #ccc;">Members</th>`;
-        
-        orderedTimelineMonths.forEach(m => {
-            let formattedMonth = m.replace("2026", " '26").replace("2027", " '27");
-            headerRow.innerHTML += `<th style="background: #3b1563; color: #ffd700; padding: 8px; border: 1px solid #ccc;">${formattedMonth}</th>`;
-        });
-
-        db.collection("trackers").get().then((snapshot) => {
-            let trackerData = {};
-            snapshot.forEach(doc => { trackerData[doc.id] = doc.data(); });
-
-            let monthlyCollectionSum = {};
-            let monthHasPayments = {}; 
-            
-            orderedTimelineMonths.forEach(m => {
-                monthlyCollectionSum[m] = 0;
-                monthHasPayments[m] = false;
-            });
-
-            let userCreditTxns = {};
-            allMembersList.forEach(m => userCreditTxns[m] = liveTransactionsList.filter(t => t.name === m && t.type === 'Credit' && !t.desc.includes("Closing Balance")));
-
-            const tbody = document.getElementById('ledgerBody');
-            tbody.innerHTML = "";
-
-            allMembersList.forEach(member => {
-                let rowHTML = `<tr><td style="text-align: left; font-weight: bold; padding: 8px; border: 1px solid #ccc; background: #f9f9f9; color:#333;">${member}</td>`;
-                
-                let txnsList = [...(userCreditTxns[member] || [])].reverse(); 
-                let txnIndex = 0;
-
-                orderedTimelineMonths.forEach(monthId => {
-                    let monthInfo = trackerData[monthId] || { paid: [], pending: [] };
-                    
-                    if (monthInfo.paid && monthInfo.paid.includes(member)) {
-                        if (monthId === "July2026") {
-                            rowHTML += `<td style="color: #27ae60; font-weight: bold; background: #e8f8f5; border: 1px solid #ccc; padding: 6px;">✓ Paid</td>`;
-                        } else {
-                            let matchedTxn = txnsList[txnIndex];
-                            let amt = 600; 
-                            let dateStr = "";
-
-                            if(matchedTxn) {
-                                dateStr = matchedTxn.date.split('-').reverse().slice(0,2).join('/');
-                                monthlyCollectionSum[monthId] += 600;
-                            } else {
-                                monthlyCollectionSum[monthId] += 600;
-                            }
-                            
-                            if(matchedTxn && matchedTxn.amount > 600) {
-                                matchedTxn.amount -= 600; 
-                            } else {
-                                txnIndex++;
-                            }
-
-                            monthHasPayments[monthId] = true; 
-
-                            let displayDetails = dateStr ? `<br><span style="font-size:9px; color:#555; font-weight:normal;">₹${amt} (${dateStr})</span>` : `<br><span style="font-size:9px; color:#555; font-weight:normal;">₹${amt}</span>`;
-                            rowHTML += `<td style="color: #27ae60; font-weight: bold; background: #e8f8f5; border: 1px solid #ccc; padding: 6px; line-height:1.2;">✓ Paid${displayDetails}</td>`;
-                        }
-                    } else {
-                        rowHTML += `<td style="color: #e74c3c; background: #fadbd8; border: 1px solid #ccc; padding: 6px; font-size: 11px;">⏳ Pending</td>`;
-                    }
-                });
-                
-                rowHTML += `</tr>`;
-                tbody.innerHTML += rowHTML;
-            });
-
-            let totalRowHTML = `<tr style="background: #eaeded; font-weight: bold; border-top: 2px solid #333;">
-                <td style="text-align: left; padding: 10px; color: #333; border: 1px solid #ccc;">Total Balance</td>`;
-            
-            let runningBalance = 400; 
-
-            orderedTimelineMonths.forEach(monthId => {
-                if (monthId === "July2026") {
-                    totalRowHTML += `<td style="color: #27ae60; font-size: 12px; padding: 10px; border: 1px solid #ccc;">₹400</td>`;
-                } else {
-                    runningBalance += monthlyCollectionSum[monthId];
-                    if (monthHasPayments[monthId] === true) {
-                        totalRowHTML += `<td style="color: #27ae60; font-size: 12px; padding: 10px; border: 1px solid #ccc;">₹${runningBalance}</td>`;
-                    } else {
-                        totalRowHTML += `<td style="border: 1px solid #ccc;"></td>`;
-                    }
-                }
-            });
-            totalRowHTML += `</tr>`;
-            tbody.innerHTML += totalRowHTML;
-        });
-    }
-
-    function renderMatrixChartInStatement() {
-        db.collection("trackers").get().then((snapshot) => {
-            let trackerData = {};
-            snapshot.forEach(doc => { trackerData[doc.id] = doc.data(); });
-
-            let maxActiveMonthIndex = 0; 
-            const currentMonthId = new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "");
-            let currentMonthIdx = orderedTimelineMonths.indexOf(currentMonthId);
-            if(currentMonthIdx !== -1) maxActiveMonthIndex = currentMonthIdx;
-
-            orderedTimelineMonths.forEach((mId, index) => {
-                let mInfo = trackerData[mId];
-                if(mInfo && mInfo.paid && mInfo.paid.length > 0) {
-                    if(index > maxActiveMonthIndex) maxActiveMonthIndex = index;
-                }
-            });
-
-            let displayMonths = orderedTimelineMonths.slice(0, maxActiveMonthIndex + 1);
-
-            const headerRow = document.getElementById('matrixHeaderRow');
-            headerRow.innerHTML = `<th style="background: #f2f2f2; color: #333; text-align: left; padding: 8px; border: 1px solid #ccc;">Members</th>`;
-            
-            displayMonths.forEach(m => {
-                let formattedMonth = m.replace("2026", " '26").replace("2027", " '27");
-                headerRow.innerHTML += `<th style="background: #f2f2f2; color: #333; padding: 8px; border: 1px solid #ccc;">${formattedMonth}</th>`;
-            });
-
-            let monthlyCollectionSum = {};
-            let monthHasPayments = {}; 
-            
-            displayMonths.forEach(m => {
-                monthlyCollectionSum[m] = 0;
-                monthHasPayments[m] = false;
-            });
-
-            let userCreditTxns = {};
-            allMembersList.forEach(m => userCreditTxns[m] = liveTransactionsList.filter(t => t.name === m && t.type === 'Credit' && !t.desc.includes("Closing Balance")));
-
-            const tbody = document.getElementById('matrixBodyRow');
-            tbody.innerHTML = "";
-
-            allMembersList.forEach(member => {
-                let rowHTML = `<tr><td style="text-align: left; font-weight: bold; padding: 8px; border: 1px solid #ccc; background: #f9f9f9; color:#333;">${member}</td>`;
-                
-                let txnsList = [...(userCreditTxns[member] || [])].reverse(); 
-                let txnIndex = 0;
-
-                displayMonths.forEach(monthId => {
-                    let monthInfo = trackerData[monthId] || { paid: [], pending: [] };
-                    
-                    if (monthInfo.paid && monthInfo.paid.includes(member)) {
-                        if (monthId === "July2026") {
-                            rowHTML += `<td style="color: #27ae60; font-weight: bold; background: #e8f8f5; border: 1px solid #ccc; padding: 6px;">✓ Paid</td>`;
-                        } else {
-                            let matchedTxn = txnsList[txnIndex];
-                            let amt = 600; 
-                            let dateStr = "";
-
-                            if(matchedTxn) {
-                                dateStr = matchedTxn.date.split('-').reverse().slice(0,2).join('/');
-                                monthlyCollectionSum[monthId] += 600;
-                            } else {
-                                monthlyCollectionSum[monthId] += 600;
-                            }
-                            
-                            if(matchedTxn && matchedTxn.amount > 600) {
-                                matchedTxn.amount -= 600; 
-                            } else {
-                                txnIndex++;
-                            }
-
-                            monthHasPayments[monthId] = true; 
-
-                            let displayDetails = dateStr ? `<br><span style="font-size:9px; color:#666; font-weight:normal;">₹${amt} (${dateStr})</span>` : `<br><span style="font-size:9px; color:#666; font-weight:normal;">₹${amt}</span>`;
-                            rowHTML += `<td style="color: #27ae60; font-weight: bold; background: #e8f8f5; border: 1px solid #ccc; padding: 6px; line-height:1.2;">✓ Paid${displayDetails}</td>`;
-                        }
-                    } else {
-                        rowHTML += `<td style="color: #e74c3c; background: #fadbd8; border: 1px solid #ccc; padding: 6px; font-size: 11px;">⏳ Pending</td>`;
-                    }
-                });
-                
-                rowHTML += `</tr>`;
-                tbody.innerHTML += rowHTML;
-            });
-
-            let totalRowHTML = `<tr style="background: #eaeded; font-weight: bold; border-top: 2px solid #333;">
-                <td style="text-align: left; padding: 10px; color: #333; border: 1px solid #ccc;">Total Balance</td>`;
-            
-            let runningBalance = 400; 
-
-            displayMonths.forEach(monthId => {
-                if (monthId === "July2026") {
-                    totalRowHTML += `<td style="color: #27ae60; font-size: 12px; padding: 10px; border: 1px solid #ccc;">₹400</td>`;
-                } else {
-                    runningBalance += monthlyCollectionSum[monthId];
-                    if (monthHasPayments[monthId] === true) {
-                        totalRowHTML += `<td style="color: #27ae60; font-size: 12px; padding: 10px; border: 1px solid #ccc;">₹${runningBalance}</td>`;
-                    } else {
-                        totalRowHTML += `<td style="border: 1px solid #ccc;"></td>`;
-                    }
-                }
-            });
-            totalRowHTML += `</tr>`;
-            tbody.innerHTML += totalRowHTML;
-        });
-    }
-
-    function logout() { localStorage.clear(); location.reload(); }
+    function logout() { dashboardInitialized = false; localStorage.clear(); auth.signOut().finally(() => location.reload()); }
 
     let deferredPrompt;
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        const installBtn = document.getElementById('installBtn');
-        if (installBtn) installBtn.style.display = 'block';
-    });
-
-    function triggerAppInstallation() {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choiceResult) => {
-            if (choiceResult.outcome === 'accepted') {
-                const installBtn = document.getElementById('installBtn');
-                if (installBtn) installBtn.style.display = 'none';
-            }
-            deferredPrompt = null;
-        });
-    }
-
-    window.addEventListener('appinstalled', () => {
-        const installBtn = document.getElementById('installBtn');
-        if (installBtn) installBtn.style.display = 'none';
-        deferredPrompt = null;
-    });
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').style.display = 'block'; });
+    function triggerAppInstallation() { if (!deferredPrompt) return; deferredPrompt.prompt(); deferredPrompt.userChoice.then(() => { document.getElementById('installBtn').style.display = 'none'; deferredPrompt = null; }); }
+    window.addEventListener('appinstalled', () => { document.getElementById('installBtn').style.display = 'none'; });
 </script>
 </body>
 </html>
