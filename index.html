@@ -9,6 +9,10 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
+
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
@@ -90,7 +94,6 @@
             font-weight: 800; font-size: 13px; cursor: pointer;
         }
 
-        /* LOGIN VIEW */
         .login-wrapper { width: 100%; max-width: 420px; padding: 24px 18px; margin: auto; }
         .login-card {
             background: var(--bg-surface);
@@ -147,7 +150,6 @@
             font-weight: 600; color: var(--accent-brand); text-decoration: none; cursor: pointer;
         }
 
-        /* APP SHELL */
         .app-shell { display: none; width: 100%; max-width: 460px; min-height: 100vh; padding-bottom: 104px; }
 
         .top-bar {
@@ -171,7 +173,6 @@
         .tab-view.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* ROYAL EMERALD & GOLD LUXURY CARD (Member Hero + Total Balance) */
         .hero-box-emerald {
             background: linear-gradient(145deg, #022C22 0%, #064E3B 55%, #065F46 100%);
             color: #FFFFFF;
@@ -232,7 +233,6 @@
             background: rgba(253, 224, 71, 0.2); color: #FEF08A; white-space: nowrap;
         }
 
-        /* BENTO GRID */
         .bento-grid {
             display: grid;
             grid-template-columns: 1.25fr 1fr;
@@ -258,7 +258,6 @@
         .bento-balance { font-size: 30px; font-weight: 700; margin: 8px 0 4px; letter-spacing: -0.8px; color: #FFFFFF; }
         .bento-sub { font-size: 11px; color: rgba(255,255,255,0.78); }
 
-        /* CIRCULAR PROGRESS CARD */
         .ring-card {
             display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
         }
@@ -269,7 +268,6 @@
             font-size: 15px; font-weight: 800; color: var(--text-primary);
         }
 
-        /* QUICK ACTIONS */
         .quick-actions {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -295,7 +293,6 @@
         .qa-btn.pay-adv .qa-icon { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
         .qa-label { font-size: 11px; font-weight: 700; }
 
-        /* 2-COLUMN MEMBERS BENTO GRID */
         .members-bento {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -357,7 +354,6 @@
 
         .approval-card { background: var(--bg-soft); border: 1px solid var(--border-color); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
 
-        /* BOTTOM SHEET */
         .sheet-overlay {
             display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
             backdrop-filter: blur(5px); z-index: 200; align-items: flex-end; justify-content: center;
@@ -378,7 +374,6 @@
             padding: 12px 14px; border-radius: 14px; margin-bottom: 12px;
         }
 
-        /* FLOATING PILL BOTTOM NAVIGATION */
         .bottom-nav {
             position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
             width: calc(100% - 32px); max-width: 420px;
@@ -437,7 +432,6 @@
     📲 Install CJ Fund Official App
 </button>
 
-<!-- LOGIN -->
 <div class="login-wrapper" id="loginPage">
     <div class="login-card">
         <div class="brand-logo">CJ</div>
@@ -479,7 +473,6 @@
     </div>
 </div>
 
-<!-- FORCE PASSWORD CHANGE -->
 <div class="force-password-card" id="passwordChangePage">
     <div class="login-card">
         <h2 style="margin:0 0 8px; color:#DC2626;">Security Update</h2>
@@ -490,7 +483,6 @@
     </div>
 </div>
 
-<!-- APP SHELL -->
 <div class="app-shell" id="appContent">
     <header class="top-bar">
         <div class="top-brand">WELCOME TO CJ FUND MANAGER</div>
@@ -501,9 +493,7 @@
         </div>
     </header>
 
-    <!-- HOME TAB -->
     <section class="tab-view active" id="tabHome">
-        <!-- Large Member Hero Box -->
         <div class="hero-box-emerald">
             <div class="member-hero-top">
                 <div class="member-hero-left">
@@ -528,7 +518,6 @@
             </div>
         </div>
 
-        <!-- BENTO GRID: Balance + Circular Progress Ring -->
         <div class="bento-grid">
             <div class="bento-card hero-emerald">
                 <div class="bento-label">Total Balance</div>
@@ -547,7 +536,6 @@
             </div>
         </div>
 
-        <!-- Quick Actions Row -->
         <div class="quick-actions">
             <button class="qa-btn pay-due" id="qaPayBtn" onclick="openPaymentSheet()">
                 <span class="qa-icon">₹</span>
@@ -567,7 +555,6 @@
             </button>
         </div>
 
-        <!-- 2-Column Current Month Status Bento -->
         <div class="section-card">
             <div class="section-head">
                 <h3 id="currentMonthStatusTitle">Current Month Status</h3>
@@ -578,7 +565,6 @@
             <div class="members-bento" id="homeMemberBadges"></div>
         </div>
 
-        <!-- Recent Activity -->
         <div class="section-card">
             <div class="section-head">
                 <h3>Recent Activity</h3>
@@ -590,7 +576,6 @@
         </div>
     </section>
 
-    <!-- STATEMENT TAB -->
     <section class="tab-view" id="tabStatement">
         <div class="section-card">
             <div class="section-head"><h3>Fund Statement</h3></div>
@@ -622,7 +607,6 @@
         </div>
     </section>
 
-    <!-- ADMIN TAB -->
     <section class="tab-view" id="tabAdmin">
         <div class="section-card">
             <div class="section-head"><h3>Verification Pipeline</h3></div>
@@ -669,7 +653,6 @@
         </div>
     </section>
 
-    <!-- FLOATING PILL NAV -->
     <nav class="bottom-nav">
         <button class="nav-item active" data-tab="tabHome" onclick="switchTab('tabHome')">🏠 Home</button>
         <button class="nav-item" data-tab="tabStatement" onclick="switchTab('tabStatement')">📊 Statement</button>
@@ -680,7 +663,6 @@
     </nav>
 </div>
 
-<!-- PAYMENT SHEET -->
 <div class="sheet-overlay" id="paymentSheet" onclick="if(event.target === this) closePaymentSheet()">
     <div class="bottom-sheet">
         <div class="sheet-handle"></div>
@@ -894,7 +876,7 @@
 
     function sendPushNotification(title, message) {
         if ("Notification" in window && Notification.permission === "granted") {
-            new Notification(title, { body: message, icon: "https://cdn-icons-png.flaticon.com/512/2489/2489756.png" });
+            new Notification(title, { body: message, icon: "./icon-512.png" });
         }
     }
 
