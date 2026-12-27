@@ -29,8 +29,6 @@
             --accent-emerald-bg: rgba(16, 185, 129, 0.12);
             --accent-red: #F87171;
             --accent-red-bg: rgba(239, 68, 68, 0.12);
-            --accent-amber: #FBBF24;
-            --accent-amber-bg: rgba(245, 158, 11, 0.14);
             --shadow-soft: 0 18px 40px -15px rgba(0, 0, 0, 0.75);
             --nav-bg: rgba(19, 23, 29, 0.94);
         }
@@ -48,8 +46,6 @@
             --accent-emerald-bg: #ECFDF5;
             --accent-red: #DC2626;
             --accent-red-bg: #FEF2F2;
-            --accent-amber: #B45309;
-            --accent-amber-bg: #FFFBEB;
             --shadow-soft: 0 12px 30px -12px rgba(6, 78, 59, 0.12);
             --nav-bg: rgba(6, 78, 59, 0.96);
         }
@@ -60,12 +56,8 @@
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-main);
             color: var(--text-primary);
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            margin: 0; padding: 0; min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
             transition: background-color 0.25s, color 0.25s;
         }
 
@@ -96,26 +88,18 @@
 
         .login-wrapper { width: 100%; max-width: 420px; padding: 24px 18px; margin: auto; }
         .login-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 30px;
-            padding: 36px 24px;
-            box-shadow: var(--shadow-soft);
-            text-align: center;
+            background: var(--bg-surface); border: 1px solid var(--border-color);
+            border-radius: 30px; padding: 36px 24px; box-shadow: var(--shadow-soft); text-align: center;
         }
         .brand-logo {
             width: 64px; height: 64px;
             background: linear-gradient(145deg, #042F2E 0%, #065F46 100%);
-            border: 1.5px solid #D4AF37;
-            border-radius: 20px;
+            border: 1.5px solid #D4AF37; border-radius: 20px;
             display: flex; align-items: center; justify-content: center;
             margin: 0 auto 16px; font-size: 24px; font-weight: 800; color: #FDE68A;
-            box-shadow: 0 10px 25px rgba(6, 95, 70, 0.35);
         }
         .login-card h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
         .login-card p { color: var(--text-secondary); font-size: 13px; margin: 6px 0 24px; }
-
-        .force-password-card { display: none; width: 100%; max-width: 420px; margin: auto; padding: 24px 18px; }
 
         .input-group { margin-bottom: 14px; text-align: left; }
         .input-group label {
@@ -136,37 +120,28 @@
             background: linear-gradient(135deg, #D4AF37 0%, #B48F22 100%);
             color: #0B0D10; border: none; border-radius: 16px;
             font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
         }
         .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
-
         .btn-secondary {
             width: 100%; padding: 12px; background: var(--bg-soft); color: var(--text-primary);
             border: 1px solid var(--border-color); border-radius: 14px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
         }
-
         .forgot-link {
             display: inline-block; margin-top: 16px; font-size: 13px;
             font-weight: 600; color: var(--accent-brand); text-decoration: none; cursor: pointer;
         }
 
         .app-shell { display: none; width: 100%; max-width: 460px; min-height: 100vh; padding-bottom: 104px; }
-
         .top-bar {
             display: flex; align-items: center; justify-content: space-between;
-            padding: 16px 18px 8px; position: sticky; top: 0; background: var(--bg-main); z-index: 50;
-            gap: 8px;
+            padding: 16px 18px 8px; position: sticky; top: 0; background: var(--bg-main); z-index: 50; gap: 8px;
         }
-        .top-brand {
-            font-size: 12px; font-weight: 800; color: var(--accent-brand);
-            letter-spacing: 0.8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
+        .top-brand { font-size: 12px; font-weight: 800; color: var(--accent-brand); letter-spacing: 0.8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .top-actions { display: flex; gap: 6px; flex-shrink: 0; }
         .icon-btn {
             width: 36px; height: 36px; border-radius: 50%; background: var(--bg-surface);
             border: 1px solid var(--border-color); color: var(--text-primary);
             display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
 
         .tab-view { display: none; padding: 6px 16px 16px; animation: fadeIn 0.22s ease; }
@@ -175,46 +150,41 @@
 
         .hero-box-emerald {
             background: linear-gradient(145deg, #022C22 0%, #064E3B 55%, #065F46 100%);
-            color: #FFFFFF;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            border-radius: 24px;
-            padding: 20px;
-            box-shadow: 0 18px 36px -14px rgba(4, 47, 46, 0.65);
-            margin-bottom: 12px;
-            position: relative;
-            overflow: hidden;
+            color: #FFFFFF; border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 24px; padding: 20px; box-shadow: 0 18px 36px -14px rgba(4, 47, 46, 0.65);
+            margin-bottom: 12px; position: relative; overflow: hidden;
         }
-        .hero-box-emerald::after {
-            content: ''; position: absolute; top: -40px; right: -40px;
-            width: 140px; height: 140px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .member-hero-top {
-            display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; z-index: 1;
-        }
+        .member-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
         .member-hero-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
         .avatar-circle {
             width: 48px; height: 48px; border-radius: 16px;
-            background: rgba(11, 13, 16, 0.45);
-            border: 1.5px solid #D4AF37;
-            color: #FDE68A;
-            display: flex; align-items: center; justify-content: center;
+            background: rgba(11, 13, 16, 0.45); border: 1.5px solid #D4AF37;
+            color: #FDE68A; display: flex; align-items: center; justify-content: center;
             font-weight: 800; font-size: 17px; flex-shrink: 0;
         }
         .profile-name { margin: 0; font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: #FFFFFF; }
         .profile-phone { font-size: 12px; color: rgba(255, 255, 255, 0.78); margin-top: 2px; }
+        .profile-email-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 3px; }
+        .profile-email-sub { font-size: 11px; color: #FDE68A; opacity: 0.92; }
+        .email-inline-btn {
+            background: rgba(212, 175, 55, 0.22);
+            color: #FDE68A;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 99px;
+            padding: 2px 9px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+        }
         .admin-pill {
             background: rgba(212, 175, 55, 0.22); color: #FDE68A;
             border: 1px solid rgba(212, 175, 55, 0.5);
-            font-size: 9px; padding: 2px 8px; border-radius: 99px; font-weight: 800; letter-spacing: 0.5px;
+            font-size: 9px; padding: 2px 8px; border-radius: 99px; font-weight: 800;
         }
         .member-hero-footer {
-            margin-top: 16px;
-            padding-top: 14px;
-            border-top: 1px solid rgba(212, 175, 55, 0.22);
+            margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(212, 175, 55, 0.22);
             display: flex; align-items: center; justify-content: space-between; gap: 10px;
-            position: relative; z-index: 1;
         }
         .hero-status-line { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
         .hero-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
@@ -222,114 +192,49 @@
         .hero-dot.paid { background: #6EE7B7; box-shadow: 0 0 10px #10B981; }
         .hero-dot.review { background: #FDE047; box-shadow: 0 0 10px #F59E0B; }
 
-        .btn-pay-hero {
-            border: none; border-radius: 14px; padding: 10px 18px;
-            font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap;
-        }
+        .btn-pay-hero { border: none; border-radius: 14px; padding: 10px 18px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; }
         .btn-pay-hero.due { background: #FCA5A5; color: #450A0A; }
         .btn-pay-hero.advance { background: linear-gradient(135deg, #D4AF37, #FDE68A); color: #0B0D10; }
-        .hero-review-badge {
-            font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 12px;
-            background: rgba(253, 224, 71, 0.2); color: #FEF08A; white-space: nowrap;
-        }
+        .hero-review-badge { font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 12px; background: rgba(253, 224, 71, 0.2); color: #FEF08A; white-space: nowrap; }
 
-        .bento-grid {
-            display: grid;
-            grid-template-columns: 1.25fr 1fr;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-        .bento-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            padding: 18px;
-            box-shadow: var(--shadow-soft);
-        }
-        .bento-card.hero-emerald {
-            background: linear-gradient(145deg, #022C22 0%, #064E3B 55%, #065F46 100%);
-            color: #FFFFFF;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            position: relative;
-            overflow: hidden;
-        }
+        .bento-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; margin-bottom: 12px; }
+        .bento-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 24px; padding: 18px; box-shadow: var(--shadow-soft); }
+        .bento-card.hero-emerald { background: linear-gradient(145deg, #022C22 0%, #064E3B 55%, #065F46 100%); color: #FFFFFF; border: 1px solid rgba(212, 175, 55, 0.35); }
         .bento-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #FDE68A; opacity: 0.9; }
         .ring-card .bento-label { color: var(--text-secondary); }
         .bento-balance { font-size: 30px; font-weight: 700; margin: 8px 0 4px; letter-spacing: -0.8px; color: #FFFFFF; }
         .bento-sub { font-size: 11px; color: rgba(255,255,255,0.78); }
-
-        .ring-card {
-            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-        }
+        .ring-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
         .ring-wrap { position: relative; width: 78px; height: 78px; margin-bottom: 6px; }
         .ring-wrap svg { transform: rotate(-90deg); }
-        .ring-center {
-            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-            font-size: 15px; font-weight: 800; color: var(--text-primary);
-        }
+        .ring-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: var(--text-primary); }
 
-        .quick-actions {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin: 14px 0 16px;
-        }
+        .quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 16px; }
         .qa-btn {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 12px 6px;
-            display: flex; flex-direction: column; align-items: center; gap: 6px;
-            cursor: pointer; color: var(--text-primary);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-            font-family: inherit;
+            background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 20px;
+            padding: 12px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+            cursor: pointer; color: var(--text-primary); font-family: inherit;
         }
-        .qa-icon {
-            width: 36px; height: 36px; border-radius: 12px;
-            background: var(--bg-soft); display: flex; align-items: center; justify-content: center;
-            font-size: 16px; color: var(--accent-brand);
-        }
+        .qa-icon { width: 36px; height: 36px; border-radius: 12px; background: var(--bg-soft); display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--accent-brand); }
         .qa-btn.pay-due .qa-icon { background: var(--accent-red-bg); color: var(--accent-red); }
         .qa-btn.pay-adv .qa-icon { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
         .qa-label { font-size: 11px; font-weight: 700; }
 
-        .members-bento {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-        .member-tile {
-            display: flex; align-items: center; gap: 10px;
-            padding: 10px 12px; border-radius: 16px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-soft);
-        }
+        .members-bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .member-tile { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-soft); }
         .member-tile.paid { background: var(--accent-emerald-bg); border-color: rgba(16,185,129,0.28); }
         .member-tile.pending { background: var(--accent-red-bg); border-color: rgba(239,68,68,0.28); }
-        .tile-dot {
-            width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 11px; font-weight: 800;
-            background: var(--bg-surface);
-        }
+        .tile-dot { width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; background: var(--bg-surface); }
         .member-tile.paid .tile-dot { color: var(--accent-emerald); }
         .member-tile.pending .tile-dot { color: var(--accent-red); }
         .tile-name { font-size: 13px; font-weight: 700; line-height: 1.1; }
         .tile-state { font-size: 10px; font-weight: 700; opacity: 0.85; margin-top: 2px; }
 
-        .section-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            padding: 18px;
-            margin-bottom: 14px;
-            box-shadow: var(--shadow-soft);
-        }
+        .section-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 24px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow-soft); }
         .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
         .section-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
 
         .txn-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
-        body.light-mode .txn-item { border-bottom-color: rgba(0,0,0,0.06); }
         .txn-item:last-child { border-bottom: none; }
         .txn-name { font-size: 13px; font-weight: 700; margin: 0; }
         .txn-meta { font-size: 11px; color: var(--text-secondary); margin: 2px 0 0; }
@@ -341,31 +246,6 @@
         table { width: 100%; border-collapse: collapse; font-size: 11px; }
         th, td { border: 1px solid #E5E7EB; padding: 8px 6px; text-align: center; }
         th { background: #022C22; color: #FDE68A; font-weight: 700; }
-
-        #adminLedgerTable th:first-child,
-        #adminLedgerTable td:first-child,
-        #matrixStatementTable th:first-child,
-        #matrixStatementTable td:first-child {
-            position: sticky !important; left: 0 !important; z-index: 5; box-shadow: 2px 0 5px rgba(0,0,0,0.08);
-        }
-        #adminLedgerTable th:first-child, #matrixStatementTable th:first-child { z-index: 10; background: #022C22 !important; color: #FDE68A !important; }
-        #adminLedgerTable td:first-child, #matrixStatementTable td:first-child { background: #FFFFFF !important; color: #111827 !important; text-align: left; font-weight: 700; }
-
-        #adminLedgerTable td.paid-cell,
-        #matrixStatementTable td.paid-cell {
-            background: #ECFDF5 !important;
-            color: #059669 !important;
-        }
-
-        #adminLedgerTable tr:last-child td,
-        #matrixStatementTable tr:last-child td,
-        #adminLedgerTable tr:last-child td:first-child,
-        #matrixStatementTable tr:last-child td:first-child {
-            background: #FEF3C7 !important;
-            color: #92400E !important;
-            font-weight: 800;
-        }
-
         .approval-card { background: var(--bg-soft); border: 1px solid var(--border-color); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
 
         .sheet-overlay {
@@ -375,56 +255,25 @@
         .sheet-overlay.open { display: flex; }
         .bottom-sheet {
             width: 100%; max-width: 460px; background: var(--bg-surface);
-            border-top: 1px solid var(--border-color);
-            border-top-left-radius: 28px; border-top-right-radius: 28px;
+            border-top: 1px solid var(--border-color); border-top-left-radius: 28px; border-top-right-radius: 28px;
             padding: 18px 22px 28px; max-height: 90vh; overflow-y: auto;
-            animation: slideUp 0.28s ease-out;
         }
-        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
         .sheet-handle { width: 42px; height: 4px; background: var(--border-color); border-radius: 10px; margin: 0 auto 16px; }
-        .upi-box {
-            display: flex; align-items: center; justify-content: space-between;
-            background: var(--bg-soft); border: 1px solid var(--border-color);
-            padding: 12px 14px; border-radius: 14px; margin-bottom: 12px;
-        }
+        .upi-box { display: flex; align-items: center; justify-content: space-between; background: var(--bg-soft); border: 1px solid var(--border-color); padding: 12px 14px; border-radius: 14px; margin-bottom: 12px; }
 
         .bottom-nav {
             position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
-            width: calc(100% - 32px); max-width: 420px;
-            background: var(--nav-bg); backdrop-filter: blur(18px);
-            border: 1px solid rgba(212, 175, 55, 0.28);
-            border-radius: 99px; padding: 8px;
-            display: flex; justify-content: space-around; align-items: center;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); z-index: 100;
+            width: calc(100% - 32px); max-width: 420px; background: var(--nav-bg); backdrop-filter: blur(18px);
+            border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 99px; padding: 8px;
+            display: flex; justify-content: space-around; align-items: center; z-index: 100;
         }
-        .nav-item {
-            flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
-            background: none; border: none; color: rgba(255,255,255,0.72);
-            font-family: inherit; font-size: 12px; font-weight: 700;
-            cursor: pointer; padding: 10px 12px; border-radius: 99px; position: relative;
-        }
-        .nav-item.active {
-            background: linear-gradient(135deg, #D4AF37 0%, #B48F22 100%);
-            color: #0B0D10;
-        }
-        .nav-badge {
-            position: absolute; top: 4px; right: 12px; background: #EF4444; color: #fff;
-            font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 10px; display: none;
-        }
-
+        .nav-item { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: none; border: none; color: rgba(255,255,255,0.72); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; padding: 10px 12px; border-radius: 99px; position: relative; }
+        .nav-item.active { background: linear-gradient(135deg, #D4AF37 0%, #B48F22 100%); color: #0B0D10; }
+        .nav-badge { position: absolute; top: 4px; right: 12px; background: #EF4444; color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 10px; display: none; }
         .filter-row { display: flex; gap: 10px; }
         .filter-row .input-group { flex: 1; }
-
-        .download-toast {
-            display: none; position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
-            background: #065F46; color: #fff; padding: 10px 18px; border-radius: 99px;
-            border: 1px solid #D4AF37;
-            font-size: 13px; font-weight: 700; z-index: 9999; align-items: center; gap: 10px;
-        }
-        .download-toast button {
-            background: #D4AF37; color: #0B0D10; border: none; padding: 4px 10px;
-            border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 11px;
-        }
+        .download-toast { display: none; position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%); background: #065F46; color: #fff; padding: 10px 18px; border-radius: 99px; border: 1px solid #D4AF37; font-size: 13px; font-weight: 700; z-index: 9999; align-items: center; gap: 10px; }
+        .download-toast button { background: #D4AF37; color: #0B0D10; border: none; padding: 4px 10px; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 11px; }
     </style>
 
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
@@ -436,15 +285,11 @@
 <body>
 
 <div id="toastNotification" class="custom-toast"></div>
-
 <div class="download-toast" id="downloadToast">
     <span>✅ PDF ready!</span>
     <button id="openPdfBtn">Open</button>
 </div>
-
-<button class="install-banner" id="installBtn" onclick="triggerAppInstallation()">
-    📲 Install CJ Fund Official App
-</button>
+<button class="install-banner" id="installBtn" onclick="triggerAppInstallation()">📲 Install CJ Fund Official App</button>
 
 <div class="login-wrapper" id="loginPage">
     <div class="login-card">
@@ -467,33 +312,13 @@
             </select>
         </div>
 
-        <div class="input-group" id="emailGroup" style="display:none;">
-            <label for="userEmail">Email ID (Admin Only)</label>
-            <input type="email" id="userEmail" placeholder="Enter admin email address">
-        </div>
-
         <div class="input-group">
             <label for="password">Password</label>
             <input type="password" id="password" placeholder="Enter your password">
         </div>
 
-        <div class="input-group" id="confirmPasswordGroup" style="display:none;">
-            <label for="confirmPassword">Confirm Password</label>
-            <input type="password" id="confirmPassword" placeholder="Confirm your password">
-        </div>
-
         <button class="btn-primary" id="loginSubmitBtn" onclick="handleLoginAndAuth()">Login</button>
-        <a class="forgot-link" id="forgotAdminLink" style="display:none;" onclick="triggerDirectEmailPasswordReset()">Forgot Password? Reset via Email</a>
-    </div>
-</div>
-
-<div class="force-password-card" id="passwordChangePage">
-    <div class="login-card">
-        <h2 style="margin:0 0 8px; color:#DC2626;">Security Update</h2>
-        <p>Set your personal password before accessing the dashboard.</p>
-        <div class="input-group"><label for="newPassword">New Password</label><input type="password" id="newPassword"></div>
-        <div class="input-group"><label for="confirmNewPassword">Confirm New Password</label><input type="password" id="confirmNewPassword"></div>
-        <button class="btn-primary" onclick="updatePassword()">Update Password</button>
+        <a class="forgot-link" id="forgotAdminLink" onclick="triggerForgotPassword()">Forgot Password?</a>
     </div>
 </div>
 
@@ -508,7 +333,7 @@
     </header>
 
     <section class="tab-view active" id="tabHome">
-        <div id="newYearBanner" style="display:none; margin-bottom:12px; border-radius:20px; overflow:hidden; border:1px solid rgba(212,175,55,0.45); box-shadow:0 12px 24px rgba(0,0,0,0.28); position:relative;">
+        <div id="newYearBanner" style="display:none; margin-bottom:12px; border-radius:20px; overflow:hidden; border:1px solid rgba(212,175,55,0.45); position:relative;">
             <img src="./newyear-2027.png" alt="Happy New Year 2027 - CJ Fund App" style="width:100%; max-height:220px; object-fit:cover; display:block;">
             <button onclick="document.getElementById('newYearBanner').style.display='none'" style="position:absolute; top:8px; right:8px; background:rgba(11,13,16,0.72); color:#FDE68A; border:none; border-radius:99px; width:28px; height:28px; font-weight:800; cursor:pointer;">✕</button>
         </div>
@@ -523,6 +348,10 @@
                             <span id="adminBadge" class="admin-pill" style="display:none;">ADMIN</span>
                         </h2>
                         <div class="profile-phone" id="userPhone">+91 00000 00000</div>
+                        <div class="profile-email-row">
+                            <span class="profile-email-sub" id="userEmailDisplay">Email: Not set (Optional)</span>
+                            <button type="button" class="email-inline-btn" id="emailInlineBtn" onclick="openEmailSheet()">+ Add</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -589,9 +418,7 @@
                 <h3>Recent Activity</h3>
                 <button onclick="switchTab('tabStatement')" style="background:none; border:none; color:var(--accent-brand); font-size:12px; font-weight:700; cursor:pointer;">See all</button>
             </div>
-            <div id="recentTxnList">
-                <p style="font-size:12px; color:var(--text-secondary); margin:0;">Loading...</p>
-            </div>
+            <div id="recentTxnList"><p style="font-size:12px; color:var(--text-secondary); margin:0;">Loading...</p></div>
         </div>
     </section>
 
@@ -599,8 +426,12 @@
         <div class="section-card">
             <div class="section-head"><h3>Fund Statement</h3></div>
             <div class="input-group">
-                <label for="monthFilter">Select Month / Filter</label>
-                <select id="monthFilter" onchange="filterByMonth()"></select>
+                <label for="monthFilter">Select Statement Type</label>
+                <select id="monthFilter" onchange="onStatementFilterChange()"></select>
+            </div>
+            <div class="input-group" id="monthlyDropdownGroup" style="display:none;">
+                <label for="specificMonthSelect">Select Month</label>
+                <select id="specificMonthSelect" onchange="renderSelectedSpecificMonth()"></select>
             </div>
             <div class="filter-row">
                 <div class="input-group"><label for="fromDate">From</label><input type="date" id="fromDate"></div>
@@ -629,21 +460,13 @@
     <section class="tab-view" id="tabAdmin">
         <div class="section-card">
             <div class="section-head"><h3>Verification Pipeline</h3></div>
-            <div id="screenshotApprovalsContainer">
-                <p style="font-size:13px; color:var(--text-secondary);">No pending verifications.</p>
-            </div>
+            <div id="screenshotApprovalsContainer"><p style="font-size:13px; color:var(--text-secondary);">No pending verifications.</p></div>
         </div>
 
         <div class="section-card">
             <div class="section-head"><h3>Mark Member Paid</h3></div>
-            <div class="input-group">
-                <label for="adminTargetMonth">Select Target Month</label>
-                <select id="adminTargetMonth" onchange="updateAdminPendingUsersForMonth()"></select>
-            </div>
-            <div class="input-group">
-                <label for="adminTargetUser">Select Unpaid Member</label>
-                <select id="adminTargetUser"></select>
-            </div>
+            <div class="input-group"><label for="adminTargetMonth">Select Target Month</label><select id="adminTargetMonth" onchange="updateAdminPendingUsersForMonth()"></select></div>
+            <div class="input-group"><label for="adminTargetUser">Select Unpaid Member</label><select id="adminTargetUser"></select></div>
             <div class="input-group">
                 <label for="adminDescType">Select Entry Description</label>
                 <select id="adminDescType" onchange="toggleCustomDescInput()">
@@ -676,10 +499,36 @@
         <button class="nav-item active" data-tab="tabHome" onclick="switchTab('tabHome')">🏠 Home</button>
         <button class="nav-item" data-tab="tabStatement" onclick="switchTab('tabStatement')">📊 Statement</button>
         <button class="nav-item" id="adminNavBtn" data-tab="tabAdmin" style="display:none;" onclick="switchTab('tabAdmin')">
-            👑 Admin
-            <span class="nav-badge" id="adminApprovalBadge">0</span>
+            👑 Admin <span class="nav-badge" id="adminApprovalBadge">0</span>
         </button>
     </nav>
+</div>
+
+<div class="sheet-overlay" id="emailSheet" onclick="if(event.target === this) closeEmailSheet()">
+    <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <h3 style="margin:0 0 4px; font-size:18px;">Verify & Save Email</h3>
+        <p style="margin:0 0 14px; font-size:12px; color:var(--text-secondary);">ഇമെയിൽ വെരിഫൈ ചെയ്താൽ മാത്രമേ ആഡ് ആകൂ (Optional).</p>
+
+        <div class="input-group">
+            <label for="memberEmailInput">Your Email Address</label>
+            <input type="email" id="memberEmailInput" placeholder="name@example.com">
+        </div>
+        <button class="btn-primary" id="sendOtpBtn" onclick="sendEmailOtp()">Send OTP</button>
+
+        <div id="otpVerifyBox" style="display:none; margin-top:14px;">
+            <div style="font-size:12px; font-weight:700; color:#10B981; margin-bottom:8px;" id="otpSentMsg">
+                A code sent to your email ID
+            </div>
+            <div class="input-group">
+                <label for="emailOtpInput">Enter 6-Digit OTP</label>
+                <input type="text" id="emailOtpInput" maxlength="6" inputmode="numeric" placeholder="123456">
+            </div>
+            <button class="btn-primary" id="verifyOtpBtn" onclick="verifyAndSaveEmailOtp()">Confirm & Add Email</button>
+        </div>
+
+        <button class="btn-secondary" style="margin-top:10px;" onclick="closeEmailSheet()">Close</button>
+    </div>
 </div>
 
 <div class="sheet-overlay" id="paymentSheet" onclick="if(event.target === this) closePaymentSheet()">
@@ -687,25 +536,18 @@
         <div class="sheet-handle"></div>
         <h3 style="margin:0 0 4px; font-size:18px;">Submit Payment</h3>
         <p id="paymentDueAmountText" style="margin:0 0 12px; font-size:13px; font-weight:700; color:var(--accent-brand);">Due: ₹600</p>
-
         <div class="upi-box">
             <div>
                 <div style="font-size:10px; color:var(--text-secondary); text-transform:uppercase; font-weight:700;">Official UPI ID</div>
                 <strong style="font-size:14px;">9895076221@sbi</strong>
             </div>
-            <button onclick="copyUpiId()" style="background:var(--accent-brand); color:#0B0D10; border:none; padding:8px 12px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer;">Copy</button>
+            <div style="display:flex; gap:6px;">
+                <button onclick="copyUpiId()" style="background:var(--accent-brand); color:#0B0D10; border:none; padding:8px 10px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer;">Copy</button>
+                <button onclick="openUpiAppDirectly()" style="background:#059669; color:#fff; border:none; padding:8px 10px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer;">App</button>
+            </div>
         </div>
-
-        <button class="btn-secondary" style="margin-bottom:14px;" onclick="openUpiAppDirectly()">🚀 Open UPI App</button>
-
-        <div class="input-group">
-            <label id="payAmountLabel" for="userPayAmountInput">Amount (₹)</label>
-            <input type="number" id="userPayAmountInput" placeholder="600">
-        </div>
-        <div class="input-group">
-            <label for="screenshotFile">Payment Screenshot (Mandatory)</label>
-            <input type="file" id="screenshotFile" accept="image/*" style="padding:10px;">
-        </div>
+        <div class="input-group"><label id="payAmountLabel" for="userPayAmountInput">Amount (₹)</label><input type="number" id="userPayAmountInput" placeholder="600"></div>
+        <div class="input-group"><label for="screenshotFile">Payment Screenshot (Mandatory)</label><input type="file" id="screenshotFile" accept="image/*" style="padding:10px;"></div>
         <button class="btn-primary" id="submitPayBtn" onclick="submitTransaction()">Confirm Payment</button>
         <button class="btn-secondary" style="margin-top:10px;" onclick="closePaymentSheet()">Cancel</button>
     </div>
@@ -729,6 +571,8 @@
     const db = firebase.firestore();
     const auth = firebase.auth();
 
+    const GAS_EMAIL_OTP_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+
     const userPhones = {
         "Jaisal": "+91 96337 13902", "Hasain": "+91 95629 62147", "Shamsu": "+91 90374 99954",
         "Sameer": "+91 96330 66667", "Ismail": "+91 95620 66667", "Haris": "+91 98950 76221",
@@ -749,6 +593,10 @@
     let initialApprovalCount = null;
     let isProcessingApproval = false;
     let dashboardInitialized = false;
+
+    let pendingEmailCode = "";
+    let pendingEmailTarget = "";
+    let pendingEmailExpiry = 0;
 
     function maskEmail(email) {
         if (!email || !email.includes('@')) return "";
@@ -788,13 +636,25 @@
     function openPaymentSheet() { document.getElementById('paymentSheet').classList.add('open'); }
     function closePaymentSheet() { document.getElementById('paymentSheet').classList.remove('open'); }
 
-    function onUserSelectionChange() {
-        const selectedUser = document.getElementById('username').value;
-        const isAdmin = selectedUser === SYSTEM_ADMIN_USER;
-        document.getElementById('emailGroup').style.display = "none";
-        document.getElementById('confirmPasswordGroup').style.display = "none";
-        document.getElementById('forgotAdminLink').style.display = isAdmin ? "inline-block" : "none";
+    function resetEmailSheetState() {
+        pendingEmailCode = "";
+        pendingEmailTarget = "";
+        pendingEmailExpiry = 0;
+        const box = document.getElementById('otpVerifyBox');
+        const otpInput = document.getElementById('emailOtpInput');
+        const sendBtn = document.getElementById('sendOtpBtn');
+        if (box) box.style.display = 'none';
+        if (otpInput) otpInput.value = '';
+        if (sendBtn) { sendBtn.disabled = false; sendBtn.innerText = 'Send OTP'; }
     }
+
+    function openEmailSheet() {
+        resetEmailSheetState();
+        document.getElementById('emailSheet').classList.add('open');
+    }
+    function closeEmailSheet() { document.getElementById('emailSheet').classList.remove('open'); }
+
+    function onUserSelectionChange() {}
 
     async function handleLoginAndAuth() {
         const selectedUser = document.getElementById('username').value;
@@ -809,15 +669,9 @@
                 loginToDashboard(selectedUser);
                 return;
             }
-
             const doc = await db.collection("users").doc(selectedUser).get();
-            if (!doc.exists || !doc.data().password) {
-                return showToast("User password record not found. Contact Admin.", "error");
-            }
-            if (String(doc.data().password).trim() !== pass) {
-                return showToast("Wrong password!", "error");
-            }
-
+            if (!doc.exists || !doc.data().password) return showToast("User password record not found. Contact Admin.", "error");
+            if (String(doc.data().password).trim() !== pass) return showToast("Wrong password!", "error");
             localStorage.setItem("cj_active_user", selectedUser);
             loginToDashboard(selectedUser);
         } catch (err) {
@@ -831,25 +685,114 @@
         }
     }
 
-    async function updatePassword() {
-        const newPass = document.getElementById('newPassword').value.trim();
-        const confirmPass = document.getElementById('confirmNewPassword').value.trim();
-        if (newPass.length < 6) return showToast("Password must be at least 6 characters!", "error");
-        if (newPass !== confirmPass) return showToast("Passwords do not match!", "error");
+    async function loadUserEmailProfile(user) {
+        const displayEl = document.getElementById('userEmailDisplay');
+        const inlineBtn = document.getElementById('emailInlineBtn');
+        const inputEl = document.getElementById('memberEmailInput');
+
+        if (user === SYSTEM_ADMIN_USER) {
+            displayEl.innerText = `Email: ${ADMIN_EMAIL}`;
+            if (inlineBtn) inlineBtn.innerText = "Edit";
+            if (inputEl) inputEl.value = ADMIN_EMAIL;
+            return;
+        }
         try {
-            await db.collection("users").doc(currentLoggedInUser).set({ password: newPass }, { merge: true });
-            showToast("Password updated!", "success");
-            document.getElementById('passwordChangePage').style.display = 'none';
-            loginToDashboard(currentLoggedInUser);
-        } catch (err) { showToast(err.message, "error"); }
+            const doc = await db.collection("users").doc(user).get();
+            const email = doc.exists && doc.data().email ? String(doc.data().email).trim() : "";
+            displayEl.innerText = email ? `Email: ${email}` : "Email: Not set (Optional)";
+            if (inlineBtn) inlineBtn.innerText = email ? "Edit" : "+ Add";
+            if (inputEl) inputEl.value = email;
+        } catch (_) {}
     }
 
-    function triggerDirectEmailPasswordReset() {
+    async function sendEmailOtp() {
+        const email = (document.getElementById('memberEmailInput').value || "").trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return showToast("Enter a valid email address!", "error");
+        }
+        if (!GAS_EMAIL_OTP_URL || GAS_EMAIL_OTP_URL.includes("YOUR_APPS_SCRIPT_WEB_APP_URL")) {
+            return showToast("Configure GAS_EMAIL_OTP_URL first to send OTP.", "error");
+        }
+
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        pendingEmailCode = code;
+        pendingEmailTarget = email;
+        pendingEmailExpiry = Date.now() + 5 * 60 * 1000;
+
+        const btn = document.getElementById('sendOtpBtn');
+        btn.disabled = true; btn.innerText = "Sending...";
+
+        try {
+            const res = await fetch(GAS_EMAIL_OTP_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ to: email, code, user: currentLoggedInUser })
+            });
+            if (!res.ok) throw new Error("OTP send failed");
+            document.getElementById('otpSentMsg').innerText = `A code sent to your email ID (${email})`;
+            document.getElementById('otpVerifyBox').style.display = 'block';
+            showToast("OTP sent to your email!", "success");
+        } catch (err) {
+            showToast("Could not send OTP. Check email sender config.", "error");
+        } finally {
+            btn.disabled = false; btn.innerText = "Resend OTP";
+        }
+    }
+
+    async function verifyAndSaveEmailOtp() {
+        const entered = (document.getElementById('emailOtpInput').value || "").trim();
+        if (!pendingEmailCode || Date.now() > pendingEmailExpiry) {
+            return showToast("OTP expired. Click Send OTP again.", "error");
+        }
+        if (entered !== pendingEmailCode) {
+            return showToast("Wrong OTP! Try again.", "error");
+        }
+
+        const btn = document.getElementById('verifyOtpBtn');
+        btn.disabled = true; btn.innerText = "Saving...";
+        try {
+            await db.collection("users").doc(currentLoggedInUser).set({
+                email: pendingEmailTarget,
+                emailVerified: true,
+                emailUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+
+            document.getElementById('userEmailDisplay').innerText = `Email: ${pendingEmailTarget}`;
+            const inlineBtn = document.getElementById('emailInlineBtn');
+            if (inlineBtn) inlineBtn.innerText = "Edit";
+
+            showToast("Email verified & added!", "success");
+            resetEmailSheetState();
+            closeEmailSheet();
+        } catch (err) {
+            showToast(err && err.message ? err.message : "Could not save email.", "error");
+        } finally {
+            btn.disabled = false; btn.innerText = "Confirm & Add Email";
+        }
+    }
+
+    async function triggerForgotPassword() {
         const selectedUser = document.getElementById('username').value;
-        if (selectedUser !== SYSTEM_ADMIN_USER) return showToast("Email reset is only for Admin.", "error");
-        auth.sendPasswordResetEmail(ADMIN_EMAIL)
-            .then(() => showToast(`Reset link sent to ${maskEmail(ADMIN_EMAIL)}!`, "success"))
-            .catch(err => showToast(err.message, "error"));
+        if (!selectedUser) return showToast("First select your name!", "error");
+
+        if (selectedUser === SYSTEM_ADMIN_USER) {
+            auth.sendPasswordResetEmail(ADMIN_EMAIL)
+                .then(() => showToast(`Reset link sent to ${maskEmail(ADMIN_EMAIL)}!`, "success"))
+                .catch(err => showToast(err.message, "error"));
+            return;
+        }
+
+        try {
+            const doc = await db.collection("users").doc(selectedUser).get();
+            const email = doc.exists && doc.data().email ? String(doc.data().email).trim() : "";
+            if (email) {
+                showToast(`Email verified (${maskEmail(email)}). Contact Admin to reset password.`, "info");
+            } else {
+                showToast("Email not set. Please contact Admin (Jaisal) to reset your password.", "info");
+            }
+        } catch (_) {
+            showToast("Please contact Admin (Jaisal) to reset your password.", "info");
+        }
     }
 
     function sendPushNotification(title, message) {
@@ -881,8 +824,7 @@
         const banner = document.getElementById('newYearBanner');
         if (!banner) return;
         const now = new Date();
-        const isJanWindow = now.getMonth() === 0 && now.getDate() >= 1 && now.getDate() <= 10;
-        banner.style.display = isJanWindow ? 'block' : 'none';
+        banner.style.display = (now.getMonth() === 0 && now.getDate() >= 1 && now.getDate() <= 10) ? 'block' : 'none';
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -893,10 +835,8 @@
             document.getElementById('themeToggleBtn').innerText = "🌙";
         }
         if ("Notification" in window && Notification.permission !== "granted") Notification.requestPermission();
-
         auth.onAuthStateChanged((fbUser) => {
-            const savedUser = localStorage.getItem("cj_active_user");
-            if (fbUser && savedUser === SYSTEM_ADMIN_USER && !dashboardInitialized) {
+            if (fbUser && localStorage.getItem("cj_active_user") === SYSTEM_ADMIN_USER && !dashboardInitialized) {
                 loginToDashboard(SYSTEM_ADMIN_USER);
             }
         });
@@ -910,6 +850,7 @@
         document.getElementById('userWelcome').innerText = user;
         document.getElementById('userAvatar').innerText = user.slice(0, 2).toUpperCase();
         document.getElementById('userPhone').innerText = userPhones[user] || '+91 00000 00000';
+        loadUserEmailProfile(user);
         toggleNewYearBanner();
         logUserActivity(user);
 
@@ -927,9 +868,8 @@
     function populateAdminMonthDropdown() {
         const monthDropdown = document.getElementById('adminTargetMonth');
         if (!monthDropdown) return;
-        const currentMonthId = new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "");
+        const currentMonthId = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' }).replace(" ", "");
         const prev = monthDropdown.value;
-
         db.collection("trackers").get().then(snapshot => {
             const trackerMap = {};
             snapshot.forEach(doc => { trackerMap[doc.id] = doc.data(); });
@@ -938,13 +878,12 @@
                 const paidList = (trackerMap[mId] && Array.isArray(trackerMap[mId].paid)) ? trackerMap[mId].paid : [];
                 return !allMembersList.every(m => paidList.includes(m));
             });
-
             if (candidateMonths.length === 0) {
                 monthDropdown.innerHTML = `<option value="">🎉 All months cleared</option>`;
                 document.getElementById('adminTargetUser').innerHTML = `<option value="">No pending members</option>`;
                 return;
             }
-            monthDropdown.innerHTML = candidateMonths.map(mId => `<option value="${mId}">${mId.replace("2026"," 2026").replace("2027"," 2027")}</option>`).join('');
+            monthDropdown.innerHTML = candidateMonths.map(mId => `<option value="${mId}">${formatMonthLabel(mId)}</option>`).join('');
             if (prev && candidateMonths.includes(prev)) monthDropdown.value = prev;
             else if (candidateMonths.includes(currentMonthId)) monthDropdown.value = currentMonthId;
             else monthDropdown.value = candidateMonths[0];
@@ -955,8 +894,7 @@
     function updateAdminPendingUsersForMonth() {
         const m = document.getElementById('adminTargetMonth').value;
         const dd = document.getElementById('adminTargetUser');
-        if (!dd) return;
-        if (!m) { dd.innerHTML = `<option value="">No pending members</option>`; return; }
+        if (!dd || !m) return;
         db.collection("trackers").doc(m).get().then(doc => {
             const paid = doc.exists ? (doc.data().paid || []) : [];
             const pending = allMembersList.filter(u => !paid.includes(u));
@@ -966,8 +904,7 @@
     }
 
     function toggleCustomDescInput() {
-        document.getElementById('customDescGroup').style.display =
-            document.getElementById('adminDescType').value === 'CUSTOM' ? 'block' : 'none';
+        document.getElementById('customDescGroup').style.display = document.getElementById('adminDescType').value === 'CUSTOM' ? 'block' : 'none';
     }
 
     function listenForPendingApprovals() {
@@ -982,7 +919,7 @@
                 sendPushNotification("CJ Fund: Payment Request", `${latest.username} submitted ₹${latest.amount}.`);
             }
             initialApprovalCount = snapshot.docs.length;
-            const monthOpts = orderedTimelineMonths.filter(m => m !== "July2026").map(mId => `<option value="${mId}">${mId.replace("2026"," 2026").replace("2027"," 2027")}</option>`).join('');
+            const monthOpts = orderedTimelineMonths.filter(m => m !== "July2026").map(mId => `<option value="${mId}">${formatMonthLabel(mId)}</option>`).join('');
             container.innerHTML = "";
             snapshot.forEach(doc => {
                 const data = doc.data();
@@ -1026,19 +963,11 @@
                 batch.commit().then(() => {
                     db.collection("dues").doc(app.username).set({ months: [] });
                     db.collection("metadata").doc("fundSummary").update({ totalBalance: firebase.firestore.FieldValue.increment(amt) });
-                    const labels = months.map(m => m.replace("2026"," 2026").replace("2027"," 2027")).join(' & ');
+                    const labels = months.map(m => formatMonthLabel(m)).join(' & ');
                     const splitAmt = Math.round(amt / months.length);
                     months.forEach((mId, idx) => {
                         const entryAmt = months.length === 1 ? amt : (idx === 0 ? splitAmt : amt - splitAmt);
-                        db.collection("transactions").add({
-                            date: new Date().toISOString().split('T')[0],
-                            name: app.username,
-                            desc: `Paid by app (For ${labels})`,
-                            targetMonth: mId,
-                            type: "Credit",
-                            status: "Paid",
-                            amount: entryAmt
-                        });
+                        db.collection("transactions").add({ date: new Date().toISOString().split('T')[0], name: app.username, desc: `Paid by app (For ${labels})`, targetMonth: mId, type: "Credit", status: "Paid", amount: entryAmt });
                     });
                     db.collection("approvals").doc(id).delete().then(() => {
                         isProcessingApproval = false; showToast(`Approved ₹${amt} for ${app.username}!`, "success");
@@ -1054,10 +983,9 @@
         const m = document.getElementById('adminTargetMonth').value;
         const descType = document.getElementById('adminDescType').value;
         if (!m || !u) return showToast("Select month and unpaid member!", "error");
-        const displayMonth = m.replace("2026"," 2026").replace("2027"," 2027");
+        const displayMonth = formatMonthLabel(m);
         let desc = descType === 'CUSTOM' ? document.getElementById('adminCustomDescInput').value.trim() : `${descType} (For ${displayMonth})`;
         if (!desc) return showToast("Enter custom note!", "error");
-
         db.collection("trackers").doc(m).get().then(doc => {
             const existingPaid = doc.exists ? (doc.data().paid || []) : [];
             if (existingPaid.includes(u)) return showToast(`${u} already paid!`, "info");
@@ -1065,15 +993,7 @@
             db.collection("trackers").doc(m).set({ paid, pending: allMembersList.filter(n => !paid.includes(n)) }, { merge: true }).then(() => {
                 db.collection("dues").doc(u).set({ months: [] });
                 db.collection("metadata").doc("fundSummary").update({ totalBalance: firebase.firestore.FieldValue.increment(MONTHLY_SUBSCRIPTION_AMOUNT) });
-                db.collection("transactions").add({
-                    date: new Date().toISOString().split('T')[0],
-                    name: u,
-                    desc,
-                    targetMonth: m,
-                    type: "Credit",
-                    status: "Paid",
-                    amount: MONTHLY_SUBSCRIPTION_AMOUNT
-                });
+                db.collection("transactions").add({ date: new Date().toISOString().split('T')[0], name: u, desc, targetMonth: m, type: "Credit", status: "Paid", amount: MONTHLY_SUBSCRIPTION_AMOUNT });
                 document.getElementById('adminCustomDescInput').value = "";
                 showToast(`Cleared ${displayMonth} for ${u}!`, "success");
                 loadAdminAnnualLedger(); populateAdminMonthDropdown();
@@ -1091,14 +1011,14 @@
             renderRecentTransactions(); filterByMonth();
             if (currentLoggedInUser === SYSTEM_ADMIN_USER) { loadAdminAnnualLedger(); populateAdminMonthDropdown(); }
         });
-        const currentMonthId = new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "");
+        const currentMonthId = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' }).replace(" ", "");
         db.collection("trackers").onSnapshot(snapshot => {
             const map = {}; snapshot.forEach(doc => { map[doc.id] = doc.data(); });
             const rawPaid = (map[currentMonthId] && Array.isArray(map[currentMonthId].paid)) ? map[currentMonthId].paid : [];
             const paidList = currentMonthId === "July2026" ? [...allMembersList] : allMembersList.filter(m => rawPaid.includes(m));
             const pendingList = allMembersList.filter(m => !paidList.includes(m));
             currentMonthTrackerData = { paid: paidList, pending: pendingList };
-            renderPaidPendingTrackers(paidList, pendingList);
+            renderPaidPendingTrackers(paidList);
             updatePaymentStatusPanel(currentLoggedInUser);
             if (currentLoggedInUser === SYSTEM_ADMIN_USER) { loadAdminAnnualLedger(); populateAdminMonthDropdown(); }
         });
@@ -1119,24 +1039,13 @@
         const total = allMembersList.length;
         const validPaid = allMembersList.filter(m => paid.includes(m));
         const validPending = allMembersList.filter(m => !validPaid.includes(m));
-
         document.getElementById('progressRatioText').innerText = `${validPaid.length}/${total}`;
         document.getElementById('paidCountText').innerText = `Paid ${validPaid.length}`;
         document.getElementById('pendingCountText').innerText = `Pending ${validPending.length}`;
-
-        const circumference = 201;
-        const offset = circumference - (validPaid.length / total) * circumference;
-        document.getElementById('progressRingCircle').style.strokeDashoffset = offset;
-
+        document.getElementById('progressRingCircle').style.strokeDashoffset = 201 - (validPaid.length / total) * 201;
         document.getElementById('homeMemberBadges').innerHTML = allMembersList.map(member => {
             const isPaid = validPaid.includes(member);
-            return `<div class="member-tile ${isPaid ? 'paid' : 'pending'}">
-                <div class="tile-dot">${member.slice(0,2).toUpperCase()}</div>
-                <div>
-                    <div class="tile-name">${member}</div>
-                    <div class="tile-state">${isPaid ? '✓ Paid' : '⏳ Pending'}</div>
-                </div>
-            </div>`;
+            return `<div class="member-tile ${isPaid ? 'paid' : 'pending'}"><div class="tile-dot">${member.slice(0,2).toUpperCase()}</div><div><div class="tile-name">${member}</div><div class="tile-state">${isPaid ? '✓ Paid' : '⏳ Pending'}</div></div></div>`;
         }).join('');
     }
 
@@ -1151,39 +1060,25 @@
         const dueText = document.getElementById('paymentDueAmountText');
         const amtInput = document.getElementById('userPayAmountInput');
         const payLabel = document.getElementById('payAmountLabel');
-
-        const dObj = new Date();
-        const thisMonth = dObj.toLocaleString('default', { month: 'long' });
+        const thisMonth = new Date().toLocaleString('en-US', { month: 'long' });
         document.getElementById('monthTrackerTitle').innerText = thisMonth;
         document.getElementById('currentMonthStatusTitle').innerText = `${thisMonth} Status`;
 
         db.collection("approvals").where("username", "==", user).get().then(snapshot => {
             const isPending = !snapshot.empty;
             const isPaid = currentMonthTrackerData.paid.includes(user);
-
             if (isPending) {
-                dot.className = "hero-dot review";
-                txt.innerText = isPaid ? "Advance Review" : `${thisMonth} Review`;
-                sub.innerText = "";
-                btn.style.display = "none"; rev.style.display = "inline-block";
-                qaBtn.className = "qa-btn"; qaLabel.innerText = "Review";
+                dot.className = "hero-dot review"; txt.innerText = isPaid ? "Advance Review" : `${thisMonth} Review`; sub.innerText = "";
+                btn.style.display = "none"; rev.style.display = "inline-block"; qaBtn.className = "qa-btn"; qaLabel.innerText = "Review";
             } else if (isPaid) {
-                dot.className = "hero-dot paid";
-                txt.innerText = `${thisMonth} Paid`;
-                sub.innerText = "• Next ready";
-                btn.innerText = "Pay Advance"; btn.className = "btn-pay-hero advance"; btn.style.display = "inline-block";
-                rev.style.display = "none";
-                qaBtn.className = "qa-btn pay-adv"; qaLabel.innerText = "Advance";
-                dueText.innerText = "Due: ₹0 (Advance)"; payLabel.innerText = "Advance Amount (₹)";
+                dot.className = "hero-dot paid"; txt.innerText = `${thisMonth} Paid`; sub.innerText = "• Next ready";
+                btn.innerText = "Pay Advance"; btn.className = "btn-pay-hero advance"; btn.style.display = "inline-block"; rev.style.display = "none";
+                qaBtn.className = "qa-btn pay-adv"; qaLabel.innerText = "Advance"; dueText.innerText = "Due: ₹0 (Advance)"; payLabel.innerText = "Advance Amount (₹)";
                 if (!amtInput.value) amtInput.value = 600;
             } else {
-                dot.className = "hero-dot due";
-                txt.innerText = `${thisMonth} Due`;
-                sub.innerText = "• ₹600";
-                btn.innerText = "Pay Due"; btn.className = "btn-pay-hero due"; btn.style.display = "inline-block";
-                rev.style.display = "none";
-                qaBtn.className = "qa-btn pay-due"; qaLabel.innerText = "Pay Due";
-                dueText.innerText = "Due: ₹600"; payLabel.innerText = "Amount (₹)";
+                dot.className = "hero-dot due"; txt.innerText = `${thisMonth} Due`; sub.innerText = "• ₹600";
+                btn.innerText = "Pay Due"; btn.className = "btn-pay-hero due"; btn.style.display = "inline-block"; rev.style.display = "none";
+                qaBtn.className = "qa-btn pay-due"; qaLabel.innerText = "Pay Due"; dueText.innerText = "Due: ₹600"; payLabel.innerText = "Amount (₹)";
                 if (!amtInput.value) amtInput.value = 600;
             }
         });
@@ -1212,7 +1107,7 @@
         if (!amt || amt <= 0) return showToast("Enter a valid amount!", "error");
         if (!file) return showToast("Attach payment screenshot!", "error");
         btn.disabled = true; btn.innerText = "Uploading...";
-        const currentMonthId = new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "");
+        const currentMonthId = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' }).replace(" ", "");
         compressImage(file, (base64) => {
             db.collection("approvals").add({ username: currentLoggedInUser, amount: amt, targetMonth: currentMonthId, screenshot: base64, timestamp: firebase.firestore.FieldValue.serverTimestamp() })
                 .then(() => { showToast("Proof submitted! ✅", "success"); document.getElementById('screenshotFile').value = ""; closePaymentSheet(); updatePaymentStatusPanel(currentLoggedInUser); })
@@ -1221,12 +1116,68 @@
         });
     }
 
+    function getUnlockedTimelineMonths() {
+        const now = new Date();
+        const currentId = now.toLocaleString('en-US', { month: 'long', year: 'numeric' }).replace(" ", "");
+        const idx = orderedTimelineMonths.indexOf(currentId);
+        return idx === -1 ? [...orderedTimelineMonths] : orderedTimelineMonths.slice(0, idx + 1);
+    }
+
+    function formatMonthLabel(monthId) {
+        return monthId.replace(/([A-Za-z]+)(\d{4})/, "$1 $2");
+    }
+
     function setupStatementFilters() {
-        document.getElementById('monthFilter').innerHTML = `
+        const filterEl = document.getElementById('monthFilter');
+        if (!filterEl) return;
+        filterEl.innerHTML = `
             <option value="last30" selected>Last 30 Days Statement</option>
             <option value="all">All Statements</option>
+            <option value="monthly">Monthly Statement</option>
             <option value="matrix_chart">📋 Monthly Collection Ledger</option>
-        ` + ["July 2026", "August 2026", "September 2026", "October 2026", "November 2026", "December 2026"].map(m => `<option value="${m}">${m}</option>`).join('');
+        `;
+        populateMonthlyDropdown();
+    }
+
+    function populateMonthlyDropdown() {
+        const monthSelect = document.getElementById('specificMonthSelect');
+        if (!monthSelect) return;
+        const unlocked = [...getUnlockedTimelineMonths()].reverse();
+        monthSelect.innerHTML = unlocked.map(mId => `<option value="${mId}">${formatMonthLabel(mId)}</option>`).join('');
+    }
+
+    function onStatementFilterChange() {
+        const s = document.getElementById('monthFilter').value;
+        const monthGroup = document.getElementById('monthlyDropdownGroup');
+        if (s === 'monthly') {
+            populateMonthlyDropdown();
+            if (monthGroup) monthGroup.style.display = 'block';
+            renderSelectedSpecificMonth();
+            return;
+        }
+        if (monthGroup) monthGroup.style.display = 'none';
+        filterByMonth();
+    }
+
+    function renderSelectedSpecificMonth() {
+        const monthSelect = document.getElementById('specificMonthSelect');
+        const mainTable = document.getElementById('statementTable');
+        const matrixWrap = document.getElementById('matrixStatementWrapper');
+        const title = document.getElementById('pdfReportTitle');
+        if (!monthSelect) return;
+        const selectedId = monthSelect.value;
+        const label = formatMonthLabel(selectedId);
+        if (mainTable) mainTable.style.display = 'table';
+        if (matrixWrap) matrixWrap.style.display = 'none';
+        if (title) title.innerText = `${label} Statement`;
+        const filtered = liveTransactionsList.filter(i => {
+            if (i.targetMonth === selectedId) return true;
+            if (!i.date) return false;
+            const dt = new Date(i.date + "T00:00:00");
+            const idFromDate = dt.toLocaleString('en-US', { month: 'long', year: 'numeric' }).replace(" ", "");
+            return idFromDate === selectedId;
+        });
+        renderTable(filtered);
     }
 
     function renderTable(data) {
@@ -1238,20 +1189,40 @@
 
     function filterByMonth() {
         const s = document.getElementById('monthFilter').value;
+        const monthGroup = document.getElementById('monthlyDropdownGroup');
         const mainTable = document.getElementById('statementTable');
         const matrixWrap = document.getElementById('matrixStatementWrapper');
         const title = document.getElementById('pdfReportTitle');
-        if (s === 'matrix_chart') { title.innerText = "Monthly Collection Ledger"; mainTable.style.display = 'none'; matrixWrap.style.display = 'block'; renderMatrixTable('matrixHeaderRow', 'matrixBodyRow', false); return; }
-        mainTable.style.display = 'table'; matrixWrap.style.display = 'none';
-        if (s === 'last30') { title.innerText = "Last 30 Days Transactions"; const d = new Date(); d.setDate(d.getDate() - 30); renderTable(liveTransactionsList.filter(i => i.date >= d.toISOString().split('T')[0])); }
-        else if (s === 'all') { title.innerText = "All Transactions"; renderTable(liveTransactionsList); }
-        else { title.innerText = `${s} Statement`; renderTable(liveTransactionsList.filter(i => { const dt = new Date(i.date); return (dt.toLocaleString('default', { month: 'long' }) + " " + dt.getFullYear()).toLowerCase() === s.toLowerCase(); })); }
+        if (s === 'monthly') {
+            if (monthGroup) monthGroup.style.display = 'block';
+            renderSelectedSpecificMonth();
+            return;
+        }
+        if (monthGroup) monthGroup.style.display = 'none';
+        if (s === 'matrix_chart') {
+            title.innerText = "Monthly Collection Ledger";
+            mainTable.style.display = 'none';
+            matrixWrap.style.display = 'block';
+            renderMatrixTable('matrixHeaderRow', 'matrixBodyRow', false);
+            return;
+        }
+        mainTable.style.display = 'table';
+        matrixWrap.style.display = 'none';
+        if (s === 'last30') {
+            title.innerText = "Last 30 Days Transactions";
+            const d = new Date(); d.setDate(d.getDate() - 30);
+            renderTable(liveTransactionsList.filter(i => i.date >= d.toISOString().split('T')[0]));
+        } else if (s === 'all') {
+            title.innerText = "All Transactions";
+            renderTable(liveTransactionsList);
+        }
     }
 
     function filterByCustomDate() {
         const f = document.getElementById('fromDate').value;
         const t = document.getElementById('toDate').value;
         if (!f || !t) return showToast("Select both dates!", "error");
+        document.getElementById('monthlyDropdownGroup').style.display = 'none';
         document.getElementById('statementTable').style.display = 'table';
         document.getElementById('matrixStatementWrapper').style.display = 'none';
         document.getElementById('pdfReportTitle').innerText = `Statement (${f.split('-').reverse().join('-')} to ${t.split('-').reverse().join('-')})`;
@@ -1263,12 +1234,11 @@
     function formatShortDate(isoDate) {
         if (!isoDate || typeof isoDate !== 'string') return '';
         const parts = isoDate.split('-');
-        if (parts.length !== 3) return '';
-        return `${parts[2]}/${parts[1]}`;
+        return parts.length === 3 ? `${parts[2]}/${parts[1]}` : '';
     }
 
     function findTransactionForMemberMonth(member, monthId) {
-        const monthLabel = monthId.replace('2026', ' 2026').replace('2027', ' 2027').toLowerCase();
+        const monthLabel = formatMonthLabel(monthId).toLowerCase();
         const matches = liveTransactionsList.filter(t => {
             if (t.type !== 'Credit' || t.name !== member) return false;
             if (t.targetMonth === monthId) return true;
@@ -1285,7 +1255,7 @@
             const trackerData = {}; snapshot.forEach(doc => { trackerData[doc.id] = doc.data(); });
             let displayMonths = orderedTimelineMonths;
             if (!showAllMonths) {
-                let maxIdx = Math.max(0, orderedTimelineMonths.indexOf(new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "")));
+                let maxIdx = Math.max(0, orderedTimelineMonths.indexOf(new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' }).replace(" ", "")));
                 orderedTimelineMonths.forEach((m, i) => { if (trackerData[m] && trackerData[m].paid && trackerData[m].paid.length > 0 && i > maxIdx) maxIdx = i; });
                 displayMonths = orderedTimelineMonths.slice(0, maxIdx + 1);
             }
@@ -1298,9 +1268,8 @@
                     const info = trackerData[mId] || { paid: [] };
                     const isPaid = (mId === "July2026") || (info.paid && info.paid.includes(member));
                     if (isPaid) {
-                        if (mId === "July2026") {
-                            row += `<td class="paid-cell" style="background:#ECFDF5 !important; color:#059669 !important; font-weight:700;">✓ Paid</td>`;
-                        } else {
+                        if (mId === "July2026") row += `<td class="paid-cell" style="background:#ECFDF5 !important; color:#059669 !important; font-weight:700;">✓ Paid</td>`;
+                        else {
                             const txn = findTransactionForMemberMonth(member, mId);
                             const amt = txn && txn.amount ? txn.amount : MONTHLY_SUBSCRIPTION_AMOUNT;
                             const shortDate = txn && txn.date ? `(${formatShortDate(txn.date)})` : '';
@@ -1308,9 +1277,7 @@
                             hasPay[mId] = true;
                             row += `<td class="paid-cell" style="background:#ECFDF5 !important; color:#059669 !important; font-weight:700; line-height:1.25;">✓ Paid<br><span style="font-size:10px; font-weight:700; color:#059669;">₹${amt}</span>${shortDate ? `<br><span style="font-size:9.5px; color:#047857; font-weight:600;">${shortDate}</span>` : ''}</td>`;
                         }
-                    } else {
-                        row += `<td style="background:#FEF2F2; color:#DC2626; font-weight:600;">Pending</td>`;
-                    }
+                    } else row += `<td style="background:#FEF2F2; color:#DC2626; font-weight:600;">Pending</td>`;
                 });
                 return row + `</tr>`;
             }).join('');
@@ -1319,10 +1286,7 @@
             let running = 400;
             displayMonths.forEach(mId => {
                 if (mId === "July2026") totalRow += `<td style="background:#FEF3C7 !important; color:#92400E !important;">₹400</td>`;
-                else {
-                    running += monthlySum[mId];
-                    totalRow += `<td style="background:#FEF3C7 !important; color:#92400E !important;">${hasPay[mId] ? '₹' + running.toLocaleString('en-IN') : ''}</td>`;
-                }
+                else { running += monthlySum[mId]; totalRow += `<td style="background:#FEF3C7 !important; color:#92400E !important;">${hasPay[mId] ? '₹' + running.toLocaleString('en-IN') : ''}</td>`; }
             });
             document.getElementById(bodyId).innerHTML = tbodyHTML + totalRow + `</tr>`;
         });
@@ -1332,10 +1296,8 @@
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
         const isMatrix = document.getElementById('monthFilter').value === 'matrix_chart';
-        doc.setFontSize(16); doc.setTextColor(2, 44, 34);
-        doc.text("CJ FUND OFFICIAL REPORT", 14, 15);
-        doc.setFontSize(10); doc.setTextColor(100);
-        doc.text(document.getElementById('pdfReportTitle').innerText, 14, 22);
+        doc.setFontSize(16); doc.setTextColor(2, 44, 34); doc.text("CJ FUND OFFICIAL REPORT", 14, 15);
+        doc.setFontSize(10); doc.setTextColor(100); doc.text(document.getElementById('pdfReportTitle').innerText, 14, 22);
         doc.autoTable({ html: isMatrix ? '#matrixStatementTable' : '#statementTable', startY: 28, theme: isMatrix ? 'grid' : 'striped', styles: { fontSize: isMatrix ? 7.5 : 9 }, headStyles: { fillColor: [2, 44, 34], textColor: [253, 230, 138] } });
         const blobUrl = URL.createObjectURL(doc.output('blob'));
         const a = document.createElement('a'); a.href = blobUrl; a.download = isMatrix ? 'CJ_Fund_Monthly_Collection_Ledger.pdf' : 'CJ_Fund_Statement.pdf'; a.click();
@@ -1344,7 +1306,13 @@
         setTimeout(() => { toast.style.display = 'none'; }, 6000);
     }
 
-    function logout() { dashboardInitialized = false; localStorage.clear(); auth.signOut().finally(() => location.reload()); }
+    function logout() {
+        dashboardInitialized = false;
+        const theme = localStorage.getItem("cj_theme_emerald");
+        localStorage.removeItem("cj_active_user");
+        if (theme) localStorage.setItem("cj_theme_emerald", theme);
+        auth.signOut().finally(() => location.reload());
+    }
 
     let deferredPrompt;
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').style.display = 'block'; });
