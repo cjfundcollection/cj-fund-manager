@@ -468,8 +468,8 @@
         </div>
 
         <div class="input-group" id="emailGroup" style="display:none;">
-            <label for="userEmail">Email ID (One-Time Setup)</label>
-            <input type="email" id="userEmail" placeholder="Enter your personal email address">
+            <label for="userEmail">Email ID (Admin Only)</label>
+            <input type="email" id="userEmail" placeholder="Enter admin email address">
         </div>
 
         <div class="input-group">
@@ -483,7 +483,7 @@
         </div>
 
         <button class="btn-primary" id="loginSubmitBtn" onclick="handleLoginAndAuth()">Login</button>
-        <a class="forgot-link" onclick="triggerDirectEmailPasswordReset()">Forgot Password? Reset via Email</a>
+        <a class="forgot-link" id="forgotAdminLink" style="display:none;" onclick="triggerDirectEmailPasswordReset()">Forgot Password? Reset via Email</a>
     </div>
 </div>
 
@@ -508,6 +508,11 @@
     </header>
 
     <section class="tab-view active" id="tabHome">
+        <div id="newYearBanner" style="display:none; margin-bottom:12px; border-radius:20px; overflow:hidden; border:1px solid rgba(212,175,55,0.45); box-shadow:0 12px 24px rgba(0,0,0,0.28); position:relative;">
+            <img src="./newyear-2027.png" alt="Happy New Year 2027 - CJ Fund App" style="width:100%; max-height:220px; object-fit:cover; display:block;">
+            <button onclick="document.getElementById('newYearBanner').style.display='none'" style="position:absolute; top:8px; right:8px; background:rgba(11,13,16,0.72); color:#FDE68A; border:none; border-radius:99px; width:28px; height:28px; font-weight:800; cursor:pointer;">✕</button>
+        </div>
+
         <div class="hero-box-emerald">
             <div class="member-hero-top">
                 <div class="member-hero-left">
@@ -743,7 +748,6 @@
     let currentMonthTrackerData = { paid: [], pending: [...allMembersList] };
     let initialApprovalCount = null;
     let isProcessingApproval = false;
-    let cachedUserEmail = "";
     let dashboardInitialized = false;
 
     function maskEmail(email) {
@@ -784,29 +788,12 @@
     function openPaymentSheet() { document.getElementById('paymentSheet').classList.add('open'); }
     function closePaymentSheet() { document.getElementById('paymentSheet').classList.remove('open'); }
 
-    async function fetchMemberEmail(selectedUser) {
-        if (selectedUser === SYSTEM_ADMIN_USER) return ADMIN_EMAIL;
-        if (!selectedUser) return "";
-        try {
-            const doc = await db.collection("users").doc(selectedUser).get();
-            if (doc.exists && doc.data().email) return String(doc.data().email).trim();
-            return "";
-        } catch (err) { return ""; }
-    }
-
-    async function onUserSelectionChange() {
+    function onUserSelectionChange() {
         const selectedUser = document.getElementById('username').value;
-        const emailGroup = document.getElementById('emailGroup');
-        const confirmGroup = document.getElementById('confirmPasswordGroup');
-        cachedUserEmail = "";
-
-        if (!selectedUser || selectedUser === SYSTEM_ADMIN_USER) {
-            cachedUserEmail = selectedUser === SYSTEM_ADMIN_USER ? ADMIN_EMAIL : "";
-            emailGroup.style.display = "none"; confirmGroup.style.display = "none"; return;
-        }
-        const email = await fetchMemberEmail(selectedUser);
-        if (email) { cachedUserEmail = email; emailGroup.style.display = "none"; confirmGroup.style.display = "none"; }
-        else { emailGroup.style.display = "block"; confirmGroup.style.display = "block"; }
+        const isAdmin = selectedUser === SYSTEM_ADMIN_USER;
+        document.getElementById('emailGroup').style.display = "none";
+        document.getElementById('confirmPasswordGroup').style.display = "none";
+        document.getElementById('forgotAdminLink').style.display = isAdmin ? "inline-block" : "none";
     }
 
     async function handleLoginAndAuth() {
@@ -819,42 +806,29 @@
             if (selectedUser === SYSTEM_ADMIN_USER) {
                 await auth.signInWithEmailAndPassword(ADMIN_EMAIL, pass);
                 localStorage.setItem("cj_active_user", selectedUser);
-                loginToDashboard(selectedUser); return;
+                loginToDashboard(selectedUser);
+                return;
             }
-            const emailFromDb = cachedUserEmail || await fetchMemberEmail(selectedUser);
-            if (emailFromDb) {
-                cachedUserEmail = emailFromDb;
-                await auth.signInWithEmailAndPassword(emailFromDb, pass);
-                localStorage.setItem("cj_active_user", selectedUser);
-                loginToDashboard(selectedUser); return;
-            }
-            const email = document.getElementById('userEmail').value.trim();
-            const confirmPass = document.getElementById('confirmPassword').value.trim();
-            if (!email) {
-                document.getElementById('emailGroup').style.display = "block";
-                document.getElementById('confirmPasswordGroup').style.display = "block";
-                return showToast("Enter your Email ID for one-time setup!", "error");
-            }
-            if (pass.length < 6) return showToast("Password must be at least 6 characters!", "error");
-            if (pass !== confirmPass) return showToast("Passwords do not match!", "error");
 
-            try { await auth.createUserWithEmailAndPassword(email, pass); }
-            catch (e) {
-                if (e.code === 'auth/email-already-in-use') await auth.signInWithEmailAndPassword(email, pass);
-                else throw e;
+            const doc = await db.collection("users").doc(selectedUser).get();
+            if (!doc.exists || !doc.data().password) {
+                return showToast("User password record not found. Contact Admin.", "error");
             }
-            await db.collection("users").doc(selectedUser).set({ email }, { merge: true }).catch(() => {});
+            if (String(doc.data().password).trim() !== pass) {
+                return showToast("Wrong password!", "error");
+            }
+
             localStorage.setItem("cj_active_user", selectedUser);
-            showToast("Account secured successfully! ✅", "success");
             loginToDashboard(selectedUser);
         } catch (err) {
             const code = err && err.code ? err.code : "";
             let msg = "Login failed. Check credentials.";
-            if (code === "auth/wrong-password" || code === "auth/invalid-credential") msg = "Wrong password or email.";
-            else if (code === "auth/operation-not-allowed") msg = "Enable Email/Password in Firebase Auth.";
+            if (code === "auth/wrong-password" || code === "auth/invalid-credential") msg = "Wrong admin password.";
             else if (err && err.message) msg = err.message;
             showToast(msg, "error");
-        } finally { setLoginLoading(false, "Login"); }
+        } finally {
+            setLoginLoading(false, "Login");
+        }
     }
 
     async function updatePassword() {
@@ -870,21 +844,11 @@
         } catch (err) { showToast(err.message, "error"); }
     }
 
-    async function triggerDirectEmailPasswordReset() {
+    function triggerDirectEmailPasswordReset() {
         const selectedUser = document.getElementById('username').value;
-        if (!selectedUser) return showToast("Choose your name first!", "error");
-        if (selectedUser === SYSTEM_ADMIN_USER) return sendResetLink(ADMIN_EMAIL);
-        const email = cachedUserEmail || await fetchMemberEmail(selectedUser);
-        if (email) sendResetLink(email);
-        else {
-            const promptEmail = prompt(`No email linked for ${selectedUser}. Enter registered Email ID:`);
-            if (promptEmail && promptEmail.trim()) sendResetLink(promptEmail.trim());
-        }
-    }
-
-    function sendResetLink(email) {
-        auth.sendPasswordResetEmail(email)
-            .then(() => showToast(`Reset link sent to ${maskEmail(email)}!`, "success"))
+        if (selectedUser !== SYSTEM_ADMIN_USER) return showToast("Email reset is only for Admin.", "error");
+        auth.sendPasswordResetEmail(ADMIN_EMAIL)
+            .then(() => showToast(`Reset link sent to ${maskEmail(ADMIN_EMAIL)}!`, "success"))
             .catch(err => showToast(err.message, "error"));
     }
 
@@ -913,8 +877,17 @@
         }, { merge: true }).catch(() => {});
     }
 
+    function toggleNewYearBanner() {
+        const banner = document.getElementById('newYearBanner');
+        if (!banner) return;
+        const now = new Date();
+        const isJanWindow = now.getMonth() === 0 && now.getDate() >= 1 && now.getDate() <= 10;
+        banner.style.display = isJanWindow ? 'block' : 'none';
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
         setupStatementFilters();
+        toggleNewYearBanner();
         if (localStorage.getItem("cj_theme_emerald") === "light") {
             document.body.classList.add('light-mode');
             document.getElementById('themeToggleBtn').innerText = "🌙";
@@ -923,10 +896,8 @@
 
         auth.onAuthStateChanged((fbUser) => {
             const savedUser = localStorage.getItem("cj_active_user");
-            if (fbUser && savedUser && !dashboardInitialized) {
-                const user = (fbUser.email && fbUser.email.toLowerCase() === ADMIN_EMAIL) ? SYSTEM_ADMIN_USER : savedUser;
-                localStorage.setItem("cj_active_user", user);
-                loginToDashboard(user);
+            if (fbUser && savedUser === SYSTEM_ADMIN_USER && !dashboardInitialized) {
+                loginToDashboard(SYSTEM_ADMIN_USER);
             }
         });
     });
@@ -939,6 +910,7 @@
         document.getElementById('userWelcome').innerText = user;
         document.getElementById('userAvatar').innerText = user.slice(0, 2).toUpperCase();
         document.getElementById('userPhone').innerText = userPhones[user] || '+91 00000 00000';
+        toggleNewYearBanner();
         logUserActivity(user);
 
         if (user === SYSTEM_ADMIN_USER) {
