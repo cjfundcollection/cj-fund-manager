@@ -683,13 +683,6 @@
         </div>
 
         <div class="section-card">
-            <div class="section-head"><h3>Remove Transaction</h3></div>
-            <div id="adminTxnManageList">
-                <p style="font-size:12px; color:var(--text-secondary); margin:0;">Loading...</p>
-            </div>
-        </div>
-
-        <div class="section-card">
             <div class="section-head"><h3>Annual Collection Ledger</h3></div>
             <div class="table-scroll">
                 <table id="adminLedgerTable" style="min-width:750px;">
@@ -1200,69 +1193,6 @@
         });
     }
 
-    function renderAdminTransactionsList() {
-        const container = document.getElementById('adminTxnManageList');
-        if (!container || currentLoggedInUser !== SYSTEM_ADMIN_USER) return;
-
-        const creditTxns = liveTransactionsList.filter(t => t.type === 'Credit').slice(0, 15);
-        if (creditTxns.length === 0) {
-            container.innerHTML = `<p style="font-size:12px; color:var(--text-secondary); margin:0;">No credit transactions.</p>`;
-            return;
-        }
-
-        container.innerHTML = creditTxns.map(txn => {
-            const dateLabel = txn.date ? txn.date.split('-').reverse().join('-') : '';
-            const monthLabel = txn.targetMonth ? ` • ${txn.targetMonth}` : '';
-            return `
-            <div class="txn-item" style="gap:10px;">
-                <div style="min-width:0;">
-                    <p class="txn-name">${txn.name} — ₹${txn.amount}</p>
-                    <p class="txn-meta">${txn.desc || ''}${monthLabel} • ${dateLabel}</p>
-                </div>
-                <button onclick="adminRemoveTransaction('${txn.id}')" style="background:#DC2626; color:#fff; border:none; border-radius:10px; padding:7px 11px; font-size:11px; font-weight:800; cursor:pointer; flex-shrink:0;">
-                    Remove
-                </button>
-            </div>`;
-        }).join('');
-    }
-
-    async function adminRemoveTransaction(txnId) {
-        if (currentLoggedInUser !== SYSTEM_ADMIN_USER || !txnId) return;
-        const txn = liveTransactionsList.find(t => t.id === txnId);
-        if (!txn) return showToast("Transaction not found!", "error");
-
-        const ok = confirm(`Remove ₹${txn.amount} entry for ${txn.name}? Balance and tracker will also revert.`);
-        if (!ok) return;
-
-        try {
-            const amt = Number(txn.amount) || 0;
-            await db.collection("transactions").doc(txnId).delete();
-
-            if (amt > 0) {
-                await db.collection("metadata").doc("fundSummary").update({
-                    totalBalance: firebase.firestore.FieldValue.increment(-amt)
-                });
-            }
-
-            if (txn.targetMonth && txn.targetMonth !== "July2026" && txn.name) {
-                const trackerRef = db.collection("trackers").doc(txn.targetMonth);
-                const doc = await trackerRef.get();
-                if (doc.exists) {
-                    const data = doc.data();
-                    const paid = (data.paid || []).filter(n => n !== txn.name);
-                    const pending = allMembersList.filter(n => !paid.includes(n));
-                    await trackerRef.set({ paid, pending }, { merge: true });
-                }
-            }
-
-            showToast(`Removed ₹${amt} for ${txn.name} & reverted balance!`, "success");
-            loadAdminAnnualLedger();
-            populateAdminMonthDropdown();
-        } catch (err) {
-            showToast(err.message || "Remove failed.", "error");
-        }
-    }
-
     function fetchLiveDatabaseContent(user) {
         db.collection("metadata").doc("fundSummary").onSnapshot(doc => {
             const bal = doc.exists ? doc.data().totalBalance : 2800;
@@ -1274,7 +1204,6 @@
             renderRecentTransactions();
             filterByMonth();
             if (currentLoggedInUser === SYSTEM_ADMIN_USER) {
-                renderAdminTransactionsList();
                 loadAdminAnnualLedger();
                 populateAdminMonthDropdown();
             }
