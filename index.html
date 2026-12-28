@@ -204,6 +204,21 @@
         }
         .profile-name { margin: 0; font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: #FFFFFF; }
         .profile-phone { font-size: 12px; color: rgba(255, 255, 255, 0.78); margin-top: 2px; }
+        .profile-email-row { font-size: 12px; color: rgba(255, 255, 255, 0.84); margin-top: 4px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+        .email-action-btn {
+            background: none; border: none; color: #FDE68A;
+            font-weight: 800; text-decoration: underline; cursor: pointer;
+            padding: 0; font-size: 11px; font-family: inherit;
+        }
+        .email-editor-box {
+            display: none; margin-top: 8px; gap: 6px; align-items: center;
+            position: relative; z-index: 1;
+        }
+        .email-editor-box input {
+            flex: 1; padding: 7px 10px; border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(11,13,16,0.45); color: #fff; font-size: 12px; outline: none;
+        }
         .admin-pill {
             background: rgba(212, 175, 55, 0.22); color: #FDE68A;
             border: 1px solid rgba(212, 175, 55, 0.5);
@@ -467,11 +482,6 @@
             </select>
         </div>
 
-        <div class="input-group" id="emailGroup" style="display:none;">
-            <label for="userEmail">Email ID (Admin Only)</label>
-            <input type="email" id="userEmail" placeholder="Enter admin email address">
-        </div>
-
         <div class="input-group">
             <label for="password">Password</label>
             <input type="password" id="password" placeholder="Enter your password">
@@ -523,9 +533,20 @@
                             <span id="adminBadge" class="admin-pill" style="display:none;">ADMIN</span>
                         </h2>
                         <div class="profile-phone" id="userPhone">+91 00000 00000</div>
+                        <div class="profile-email-row" id="userEmailRow">
+                            <span id="userEmailDisplay">Checking email...</span>
+                            <button id="addEmailBtn" class="email-action-btn" style="display:none;" onclick="toggleEmailEditor(true)">Add Email (Optional)</button>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <div class="email-editor-box" id="emailEditorBox">
+                <input type="email" id="profileEmailInput" placeholder="Enter email (optional)">
+                <button onclick="saveUserEmailFromProfile()" style="padding:7px 12px; border-radius:10px; border:none; background:#D4AF37; color:#0B0D10; font-weight:800; font-size:11px; cursor:pointer;">Save</button>
+                <button onclick="toggleEmailEditor(false)" style="padding:7px 9px; border-radius:10px; border:none; background:rgba(255,255,255,0.16); color:#fff; font-weight:700; font-size:11px; cursor:pointer;">✕</button>
+            </div>
+
             <div class="member-hero-footer">
                 <div class="hero-status-line">
                     <span class="hero-dot due" id="statusSignal"></span>
@@ -736,6 +757,8 @@
     const db = firebase.firestore();
     const auth = firebase.auth();
 
+    const GAS_SMS_URL = "https://script.google.com/macros/s/AKfycbzw7Jhs9QoSQaPTIniCMWuHqLsUUHP-1zeex1rup94quwyMMp4KBVdYAabsWTqwafx9/exec";
+
     const userPhones = {
         "Jaisal": "+91 96337 13902", "Hasain": "+91 95629 62147", "Shamsu": "+91 90374 99954",
         "Sameer": "+91 96330 66667", "Ismail": "+91 95620 66667", "Haris": "+91 98950 76221",
@@ -751,11 +774,33 @@
     ];
 
     let currentLoggedInUser = "";
+    let currentUserEmail = "";
     let liveTransactionsList = [];
     let currentMonthTrackerData = { paid: [], pending: [...allMembersList] };
     let initialApprovalCount = null;
     let isProcessingApproval = false;
     let dashboardInitialized = false;
+
+    async function sendThanksSms({ username, month, amount, advanceMonth = "" }) {
+        const phone = userPhones[username] || "";
+        if (!GAS_SMS_URL || !phone) return;
+        try {
+            await fetch(GAS_SMS_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({
+                    phone: String(phone),
+                    name: String(username || "Member"),
+                    month: String(month || ""),
+                    amount: Number(amount || MONTHLY_SUBSCRIPTION_AMOUNT),
+                    advanceMonth: String(advanceMonth || "")
+                })
+            });
+        } catch (err) {
+            console.warn("SMS request failed:", err);
+        }
+    }
 
     function maskEmail(email) {
         if (!email || !email.includes('@')) return "";
@@ -798,7 +843,6 @@
     function onUserSelectionChange() {
         const selectedUser = document.getElementById('username').value;
         const isAdmin = selectedUser === SYSTEM_ADMIN_USER;
-        document.getElementById('emailGroup').style.display = "none";
         document.getElementById('confirmPasswordGroup').style.display = "none";
         document.getElementById('forgotAdminLink').style.display = isAdmin ? "inline-block" : "none";
     }
@@ -835,6 +879,61 @@
             showToast(msg, "error");
         } finally {
             setLoginLoading(false, "Login");
+        }
+    }
+
+    function toggleEmailEditor(open) {
+        const box = document.getElementById('emailEditorBox');
+        const input = document.getElementById('profileEmailInput');
+        if (!box) return;
+        box.style.display = open ? 'flex' : 'none';
+        if (open && input) {
+            input.value = currentUserEmail || "";
+            input.focus();
+        }
+    }
+
+    async function loadAndRenderUserEmail(user) {
+        const displayEl = document.getElementById('userEmailDisplay');
+        const addBtn = document.getElementById('addEmailBtn');
+        if (!displayEl || !addBtn) return;
+
+        try {
+            const doc = await db.collection("users").doc(user).get();
+            const savedEmail = (doc.exists && doc.data().email) ? String(doc.data().email).trim() : "";
+            currentUserEmail = savedEmail || (user === SYSTEM_ADMIN_USER ? ADMIN_EMAIL : "");
+
+            if (currentUserEmail) {
+                displayEl.innerText = `✉️ ${currentUserEmail}`;
+                addBtn.innerText = "Edit";
+                addBtn.style.display = "inline";
+            } else {
+                displayEl.innerText = "";
+                addBtn.innerText = "Add Email (Optional)";
+                addBtn.style.display = "inline";
+            }
+        } catch (_) {
+            displayEl.innerText = "";
+            addBtn.innerText = "Add Email (Optional)";
+            addBtn.style.display = "inline";
+        }
+    }
+
+    async function saveUserEmailFromProfile() {
+        const input = document.getElementById('profileEmailInput');
+        const email = (input && input.value ? input.value : "").trim();
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return showToast("Enter a valid email address!", "error");
+        }
+
+        try {
+            await db.collection("users").doc(currentLoggedInUser).set({ email }, { merge: true });
+            currentUserEmail = email;
+            toggleEmailEditor(false);
+            await loadAndRenderUserEmail(currentLoggedInUser);
+            showToast(email ? "Email saved!" : "Email cleared!", "success");
+        } catch (err) {
+            showToast(err.message || "Failed to save email.", "error");
         }
     }
 
@@ -917,6 +1016,7 @@
         document.getElementById('userWelcome').innerText = user;
         document.getElementById('userAvatar').innerText = user.slice(0, 2).toUpperCase();
         document.getElementById('userPhone').innerText = userPhones[user] || '+91 00000 00000';
+        loadAndRenderUserEmail(user);
         toggleNewYearBanner();
         logUserActivity(user);
 
@@ -1049,6 +1149,12 @@
                     });
                     db.collection("approvals").doc(id).delete().then(() => {
                         isProcessingApproval = false;
+                        sendThanksSms({
+                            username: app.username,
+                            month: m1.replace("2026"," 2026").replace("2027"," 2027"),
+                            amount: amt,
+                            advanceMonth: m2 ? m2.replace("2026"," 2026").replace("2027"," 2027") : ""
+                        });
                         showToast(`Approved ₹${amt} for ${app.username}!`, "success");
                         loadAdminAnnualLedger(); populateAdminMonthDropdown();
                     });
@@ -1083,6 +1189,11 @@
                     amount: MONTHLY_SUBSCRIPTION_AMOUNT
                 });
                 document.getElementById('adminCustomDescInput').value = "";
+                sendThanksSms({
+                    username: u,
+                    month: displayMonth,
+                    amount: MONTHLY_SUBSCRIPTION_AMOUNT
+                });
                 showToast(`Cleared ${displayMonth} for ${u}!`, "success");
                 loadAdminAnnualLedger(); populateAdminMonthDropdown();
             });
