@@ -662,6 +662,13 @@
         </div>
 
         <div class="section-card">
+            <div class="section-head"><h3>Remove Transaction</h3></div>
+            <div id="adminTxnManageList">
+                <p style="font-size:12px; color:var(--text-secondary); margin:0;">Loading...</p>
+            </div>
+        </div>
+
+        <div class="section-card">
             <div class="section-head"><h3>Annual Collection Ledger</h3></div>
             <div class="table-scroll">
                 <table id="adminLedgerTable" style="min-width:750px;">
@@ -729,9 +736,6 @@
     const db = firebase.firestore();
     const auth = firebase.auth();
 
-    // Google Apps Script Web App URL for automatic Fast2SMS Thanks notifications
-    const GAS_SMS_URL = "https://script.google.com/macros/s/AKfycbzw7Jhs9QoSQaPTIniCMWuHqLsUUHP-1zeex1rup94quwyMMp4KBVdYAabsWTqwafx9/exec";
-
     const userPhones = {
         "Jaisal": "+91 96337 13902", "Hasain": "+91 95629 62147", "Shamsu": "+91 90374 99954",
         "Sameer": "+91 96330 66667", "Ismail": "+91 95620 66667", "Haris": "+91 98950 76221",
@@ -752,31 +756,6 @@
     let initialApprovalCount = null;
     let isProcessingApproval = false;
     let dashboardInitialized = false;
-
-    function formatShortMonth(mId) {
-        if (!mId) return "";
-        return mId.replace(/202\d$/, "").slice(0, 3);
-    }
-
-    function sendThanksSms(memberName, monthLabel, amount = 600, advMonth = "") {
-        if (!GAS_SMS_URL) return;
-        const rawPhone = (userPhones[memberName] || "").replace(/\D/g, "").slice(-10);
-        if (rawPhone.length !== 10) return;
-
-        fetch(GAS_SMS_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-                phone: rawPhone,
-                name: memberName,
-                month: monthLabel,
-                amount: amount,
-                advMonth: advMonth
-            })
-        })
-        .then(() => showToast(`Thanks SMS sent to ${memberName}!`, "success"))
-        .catch(() => showToast("SMS send failed.", "error"));
-    }
 
     function maskEmail(email) {
         if (!email || !email.includes('@')) return "";
@@ -1070,9 +1049,6 @@
                     });
                     db.collection("approvals").doc(id).delete().then(() => {
                         isProcessingApproval = false;
-                        const smsMonth = formatShortMonth(months[0]);
-                        const smsAdvMonth = months.length > 1 ? formatShortMonth(months[1]) : "";
-                        sendThanksSms(app.username, smsMonth, amt, smsAdvMonth);
                         showToast(`Approved ₹${amt} for ${app.username}!`, "success");
                         loadAdminAnnualLedger(); populateAdminMonthDropdown();
                     });
@@ -1107,11 +1083,73 @@
                     amount: MONTHLY_SUBSCRIPTION_AMOUNT
                 });
                 document.getElementById('adminCustomDescInput').value = "";
-                sendThanksSms(u, formatShortMonth(m), MONTHLY_SUBSCRIPTION_AMOUNT, "");
                 showToast(`Cleared ${displayMonth} for ${u}!`, "success");
                 loadAdminAnnualLedger(); populateAdminMonthDropdown();
             });
         });
+    }
+
+    function renderAdminTransactionsList() {
+        const container = document.getElementById('adminTxnManageList');
+        if (!container || currentLoggedInUser !== SYSTEM_ADMIN_USER) return;
+
+        const creditTxns = liveTransactionsList.filter(t => t.type === 'Credit').slice(0, 15);
+        if (creditTxns.length === 0) {
+            container.innerHTML = `<p style="font-size:12px; color:var(--text-secondary); margin:0;">No credit transactions.</p>`;
+            return;
+        }
+
+        container.innerHTML = creditTxns.map(txn => {
+            const dateLabel = txn.date ? txn.date.split('-').reverse().join('-') : '';
+            const monthLabel = txn.targetMonth ? ` • ${txn.targetMonth}` : '';
+            return `
+            <div class="txn-item" style="gap:10px;">
+                <div style="min-width:0;">
+                    <p class="txn-name">${txn.name} — ₹${txn.amount}</p>
+                    <p class="txn-meta">${txn.desc || ''}${monthLabel} • ${dateLabel}</p>
+                </div>
+                <button onclick="adminRemoveTransaction('${txn.id}')" style="background:#DC2626; color:#fff; border:none; border-radius:10px; padding:7px 11px; font-size:11px; font-weight:800; cursor:pointer; flex-shrink:0;">
+                    Remove
+                </button>
+            </div>`;
+        }).join('');
+    }
+
+    async function adminRemoveTransaction(txnId) {
+        if (currentLoggedInUser !== SYSTEM_ADMIN_USER || !txnId) return;
+        const txn = liveTransactionsList.find(t => t.id === txnId);
+        if (!txn) return showToast("Transaction not found!", "error");
+
+        const ok = confirm(`Remove ₹${txn.amount} entry for ${txn.name}? Balance and tracker will also revert.`);
+        if (!ok) return;
+
+        try {
+            const amt = Number(txn.amount) || 0;
+            await db.collection("transactions").doc(txnId).delete();
+
+            if (amt > 0) {
+                await db.collection("metadata").doc("fundSummary").update({
+                    totalBalance: firebase.firestore.FieldValue.increment(-amt)
+                });
+            }
+
+            if (txn.targetMonth && txn.targetMonth !== "July2026" && txn.name) {
+                const trackerRef = db.collection("trackers").doc(txn.targetMonth);
+                const doc = await trackerRef.get();
+                if (doc.exists) {
+                    const data = doc.data();
+                    const paid = (data.paid || []).filter(n => n !== txn.name);
+                    const pending = allMembersList.filter(n => !paid.includes(n));
+                    await trackerRef.set({ paid, pending }, { merge: true });
+                }
+            }
+
+            showToast(`Removed ₹${amt} for ${txn.name} & reverted balance!`, "success");
+            loadAdminAnnualLedger();
+            populateAdminMonthDropdown();
+        } catch (err) {
+            showToast(err.message || "Remove failed.", "error");
+        }
     }
 
     function fetchLiveDatabaseContent(user) {
@@ -1120,9 +1158,15 @@
             document.getElementById('totalBalanceView').innerText = `₹${Number(bal).toLocaleString('en-IN')}`;
         });
         db.collection("transactions").orderBy("date", "desc").onSnapshot(snap => {
-            liveTransactionsList = []; snap.forEach(doc => liveTransactionsList.push(doc.data()));
-            renderRecentTransactions(); filterByMonth();
-            if (currentLoggedInUser === SYSTEM_ADMIN_USER) { loadAdminAnnualLedger(); populateAdminMonthDropdown(); }
+            liveTransactionsList = [];
+            snap.forEach(doc => liveTransactionsList.push({ id: doc.id, ...doc.data() }));
+            renderRecentTransactions();
+            filterByMonth();
+            if (currentLoggedInUser === SYSTEM_ADMIN_USER) {
+                renderAdminTransactionsList();
+                loadAdminAnnualLedger();
+                populateAdminMonthDropdown();
+            }
         });
         const currentMonthId = new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "");
         db.collection("trackers").onSnapshot(snapshot => {
