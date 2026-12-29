@@ -619,18 +619,30 @@
     <section class="tab-view" id="tabStatement">
         <div class="section-card">
             <div class="section-head"><h3>Fund Statement</h3></div>
+
             <div class="input-group">
-                <label for="monthFilter">Select Month / Filter</label>
-                <select id="monthFilter" onchange="filterByMonth()"></select>
+                <label for="monthFilter">Select Statement Type</label>
+                <select id="monthFilter" onchange="onStatementFilterTypeChange()"></select>
             </div>
-            <div class="filter-row">
-                <div class="input-group"><label for="fromDate">From</label><input type="date" id="fromDate"></div>
-                <div class="input-group"><label for="toDate">To</label><input type="date" id="toDate"></div>
+
+            <div class="input-group" id="specificMonthGroup" style="display:none;">
+                <label for="specificMonthSelect">Select Month</label>
+                <select id="specificMonthSelect" onchange="filterByMonth()"></select>
             </div>
+
+            <div id="customDateGroup" style="display:none;">
+                <div class="filter-row">
+                    <div class="input-group"><label for="fromDate">From</label><input type="date" id="fromDate"></div>
+                    <div class="input-group"><label for="toDate">To</label><input type="date" id="toDate"></div>
+                </div>
+                <button class="btn-secondary" style="margin-bottom:14px;" onclick="filterByCustomDate()">Apply Date Filter</button>
+            </div>
+
             <div style="display:flex; gap:10px; margin-bottom:14px;">
-                <button class="btn-secondary" style="flex:1;" onclick="filterByCustomDate()">Apply</button>
                 <button class="btn-primary" style="flex:1;" onclick="downloadPDFStatement()">📥 PDF</button>
+                <button class="btn-secondary" style="flex:1;" id="emailStatementBtn" onclick="emailCurrentStatement()">📧 Email</button>
             </div>
+
             <div id="printableStatementArea" class="table-scroll">
                 <h4 id="pdfReportTitle" style="margin:4px 0 10px; color:#111827; text-align:center; font-size:13px;">Last 30 Days Transactions</h4>
                 <table id="statementTable">
@@ -1222,7 +1234,11 @@
             updatePaymentStatusPanel(currentLoggedInUser);
             if (currentLoggedInUser === SYSTEM_ADMIN_USER) { loadAdminAnnualLedger(); populateAdminMonthDropdown(); }
         });
-        db.collection("approvals").onSnapshot(() => updatePaymentStatusPanel(currentLoggedInUser));
+
+        // Admin-ന് മാത്രം approvals listener (permission-denied error ഒഴിവാക്കാൻ)
+        if (user === SYSTEM_ADMIN_USER) {
+            db.collection("approvals").onSnapshot(() => updatePaymentStatusPanel(currentLoggedInUser));
+        }
     }
 
     function renderRecentTransactions() {
@@ -1260,7 +1276,7 @@
         }).join('');
     }
 
-    function updatePaymentStatusPanel(user) {
+    function applyPaymentStatusUI(user, isPending) {
         const dot = document.getElementById('statusSignal');
         const txt = document.getElementById('statusText');
         const sub = document.getElementById('statusSubText');
@@ -1277,36 +1293,43 @@
         document.getElementById('monthTrackerTitle').innerText = thisMonth;
         document.getElementById('currentMonthStatusTitle').innerText = `${thisMonth} Status`;
 
-        db.collection("approvals").where("username", "==", user).get().then(snapshot => {
-            const isPending = !snapshot.empty;
-            const isPaid = currentMonthTrackerData.paid.includes(user);
+        const isPaid = currentMonthTrackerData.paid.includes(user);
 
-            if (isPending) {
-                dot.className = "hero-dot review";
-                txt.innerText = isPaid ? "Advance Review" : `${thisMonth} Review`;
-                sub.innerText = "";
-                btn.style.display = "none"; rev.style.display = "inline-block";
-                qaBtn.className = "qa-btn"; qaLabel.innerText = "Review";
-            } else if (isPaid) {
-                dot.className = "hero-dot paid";
-                txt.innerText = `${thisMonth} Paid`;
-                sub.innerText = "";
-                btn.innerText = "Pay Advance"; btn.className = "btn-pay-hero advance"; btn.style.display = "inline-block";
-                rev.style.display = "none";
-                qaBtn.className = "qa-btn pay-adv"; qaLabel.innerText = "Advance";
-                dueText.innerText = "Due: ₹0 (Advance)"; payLabel.innerText = "Advance Amount (₹)";
-                if (!amtInput.value) amtInput.value = 600;
-            } else {
-                dot.className = "hero-dot due";
-                txt.innerText = `${thisMonth} Due`;
-                sub.innerText = "• ₹600";
-                btn.innerText = "Pay Due"; btn.className = "btn-pay-hero due"; btn.style.display = "inline-block";
-                rev.style.display = "none";
-                qaBtn.className = "qa-btn pay-due"; qaLabel.innerText = "Pay Due";
-                dueText.innerText = "Due: ₹600"; payLabel.innerText = "Amount (₹)";
-                if (!amtInput.value) amtInput.value = 600;
-            }
-        });
+        if (isPending) {
+            dot.className = "hero-dot review";
+            txt.innerText = isPaid ? "Advance Review" : `${thisMonth} Review`;
+            sub.innerText = "";
+            btn.style.display = "none"; rev.style.display = "inline-block";
+            qaBtn.className = "qa-btn"; qaLabel.innerText = "Review";
+        } else if (isPaid) {
+            dot.className = "hero-dot paid";
+            txt.innerText = `${thisMonth} Paid`;
+            sub.innerText = "";
+            btn.innerText = "Pay Advance"; btn.className = "btn-pay-hero advance"; btn.style.display = "inline-block";
+            rev.style.display = "none";
+            qaBtn.className = "qa-btn pay-adv"; qaLabel.innerText = "Advance";
+            dueText.innerText = "Due: ₹0 (Advance)"; payLabel.innerText = "Advance Amount (₹)";
+            if (!amtInput.value) amtInput.value = 600;
+        } else {
+            dot.className = "hero-dot due";
+            txt.innerText = `${thisMonth} Due`;
+            sub.innerText = "• ₹600";
+            btn.innerText = "Pay Due"; btn.className = "btn-pay-hero due"; btn.style.display = "inline-block";
+            rev.style.display = "none";
+            qaBtn.className = "qa-btn pay-due"; qaLabel.innerText = "Pay Due";
+            dueText.innerText = "Due: ₹600"; payLabel.innerText = "Amount (₹)";
+            if (!amtInput.value) amtInput.value = 600;
+        }
+    }
+
+    function updatePaymentStatusPanel(user) {
+        if (user !== SYSTEM_ADMIN_USER) {
+            applyPaymentStatusUI(user, false);
+            return;
+        }
+        db.collection("approvals").where("username", "==", user).get()
+            .then(snapshot => applyPaymentStatusUI(user, !snapshot.empty))
+            .catch(() => applyPaymentStatusUI(user, false));
     }
 
     function compressImage(file, callback) {
@@ -1343,10 +1366,28 @@
 
     function setupStatementFilters() {
         document.getElementById('monthFilter').innerHTML = `
-            <option value="last30" selected>Last 30 Days Statement</option>
-            <option value="all">All Statements</option>
-            <option value="matrix_chart">📋 Monthly Collection Ledger</option>
-        ` + ["July 2026", "August 2026", "September 2026", "October 2026", "November 2026", "December 2026"].map(m => `<option value="${m}">${m}</option>`).join('');
+            <option value="last30" selected>Last 30 Days</option>
+            <option value="matrix_chart">📋 Monthly Ledger</option>
+            <option value="monthly_statement">📅 Monthly Statement</option>
+            <option value="custom_date">🗓️ Date Filter</option>
+        `;
+
+        const availableMonths = [
+            "July 2026", "August 2026", "September 2026",
+            "October 2026", "November 2026", "December 2026"
+        ];
+        document.getElementById('specificMonthSelect').innerHTML = availableMonths
+            .map(m => `<option value="${m}">${m}</option>`)
+            .join('');
+    }
+
+    function onStatementFilterTypeChange() {
+        const type = document.getElementById('monthFilter').value;
+        document.getElementById('specificMonthGroup').style.display = (type === 'monthly_statement') ? 'block' : 'none';
+        document.getElementById('customDateGroup').style.display = (type === 'custom_date') ? 'block' : 'none';
+        if (type !== 'custom_date') {
+            filterByMonth();
+        }
     }
 
     function renderTable(data) {
@@ -1361,11 +1402,35 @@
         const mainTable = document.getElementById('statementTable');
         const matrixWrap = document.getElementById('matrixStatementWrapper');
         const title = document.getElementById('pdfReportTitle');
-        if (s === 'matrix_chart') { title.innerText = "Monthly Collection Ledger"; mainTable.style.display = 'none'; matrixWrap.style.display = 'block'; renderMatrixTable('matrixHeaderRow', 'matrixBodyRow', false); return; }
-        mainTable.style.display = 'table'; matrixWrap.style.display = 'none';
-        if (s === 'last30') { title.innerText = "Last 30 Days Transactions"; const d = new Date(); d.setDate(d.getDate() - 30); renderTable(liveTransactionsList.filter(i => i.date >= d.toISOString().split('T')[0])); }
-        else if (s === 'all') { title.innerText = "All Transactions"; renderTable(liveTransactionsList); }
-        else { title.innerText = `${s} Statement`; renderTable(liveTransactionsList.filter(i => { const dt = new Date(i.date); return (dt.toLocaleString('default', { month: 'long' }) + " " + dt.getFullYear()).toLowerCase() === s.toLowerCase(); })); }
+
+        if (s === 'matrix_chart') {
+            title.innerText = "Monthly Collection Ledger";
+            mainTable.style.display = 'none';
+            matrixWrap.style.display = 'block';
+            renderMatrixTable('matrixHeaderRow', 'matrixBodyRow', false);
+            return;
+        }
+
+        mainTable.style.display = 'table';
+        matrixWrap.style.display = 'none';
+
+        if (s === 'last30') {
+            title.innerText = "Last 30 Days Transactions";
+            const d = new Date();
+            d.setDate(d.getDate() - 30);
+            renderTable(liveTransactionsList.filter(i => i.date >= d.toISOString().split('T')[0]));
+        } else if (s === 'monthly_statement') {
+            const selectedMonth = document.getElementById('specificMonthSelect').value;
+            title.innerText = `${selectedMonth} Statement`;
+            renderTable(liveTransactionsList.filter(i => {
+                const dt = new Date(i.date);
+                return (dt.toLocaleString('default', { month: 'long' }) + " " + dt.getFullYear()).toLowerCase() === selectedMonth.toLowerCase();
+            }));
+        } else if (s === 'custom_date') {
+            const f = document.getElementById('fromDate').value;
+            const t = document.getElementById('toDate').value;
+            if (f && t) filterByCustomDate();
+        }
     }
 
     function filterByCustomDate() {
@@ -1376,6 +1441,47 @@
         document.getElementById('matrixStatementWrapper').style.display = 'none';
         document.getElementById('pdfReportTitle').innerText = `Statement (${f.split('-').reverse().join('-')} to ${t.split('-').reverse().join('-')})`;
         renderTable(liveTransactionsList.filter(i => i.date >= f && i.date <= t));
+    }
+
+    async function emailCurrentStatement() {
+        const btn = document.getElementById('emailStatementBtn');
+        const email = (currentUserEmail || "").trim();
+        if (!email) {
+            return showToast("ആദ്യം Home പേജിൽ നിങ്ങളുടെ Email ID ചേർക്കുക!", "error");
+        }
+
+        const isMatrix = document.getElementById('monthFilter').value === 'matrix_chart';
+        const title = document.getElementById('pdfReportTitle').innerText;
+        const tableEl = document.getElementById(isMatrix ? 'matrixStatementTable' : 'statementTable');
+        const htmlTable = tableEl ? tableEl.outerHTML : "<p>No data</p>";
+
+        btn.disabled = true;
+        btn.innerText = "Sending...";
+
+        try {
+            const metaDoc = await db.collection("metadata").doc("fundSummary").get();
+            const balance = metaDoc.exists ? (metaDoc.data().totalBalance || 0) : 0;
+
+            await fetch(GAS_SMS_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({
+                    action: "send_statement_email",
+                    to: email,
+                    name: currentLoggedInUser || "Member",
+                    title: title,
+                    balance: balance,
+                    htmlTable: htmlTable
+                })
+            });
+            showToast(`Statement sent to ${email}!`, "success");
+        } catch (err) {
+            showToast("Failed to send statement email.", "error");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "📧 Email";
+        }
     }
 
     function loadAdminAnnualLedger() { renderMatrixTable('ledgerHeader', 'ledgerBody', true); }
