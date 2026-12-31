@@ -874,6 +874,41 @@
 
     const GAS_SMS_URL = "https://script.google.com/macros/s/AKfycbzw7Jhs9QoSQaPTIniCMWuHqLsUUHP-1zeex1rup94quwyMMp4KBVdYAabsWTqwafx9/exec";
 
+    // IST Timezone Helpers (Asia/Kolkata)
+    const IST_TZ = "Asia/Kolkata";
+
+    function getTodayIST(dateObj = new Date()) {
+        return new Intl.DateTimeFormat("en-CA", {
+            timeZone: IST_TZ,
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }).format(dateObj);
+    }
+
+    function getCurrentMonthIdIST() {
+        const parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: IST_TZ,
+            month: "long",
+            year: "numeric"
+        }).formatToParts(new Date());
+        const month = parts.find(p => p.type === "month").value;
+        const year = parts.find(p => p.type === "year").value;
+        return `${month}${year}`;
+    }
+
+    function getCurrentMonthNameIST() {
+        return new Intl.DateTimeFormat("en-US", {
+            timeZone: IST_TZ,
+            month: "long"
+        }).format(new Date());
+    }
+
+    function getDateDaysAgoIST(days) {
+        const d = new Date(Date.now() - days * 86400000);
+        return getTodayIST(d);
+    }
+
     const userPhones = {
         "Jaisal": "+91 96337 13902", "Hasain": "+91 95629 62147", "Shamsu": "+91 90374 99954",
         "Sameer": "+91 96330 66667", "Ismail": "+91 95620 66667", "Haris": "+91 98950 76221",
@@ -984,15 +1019,6 @@
             }
 
             localStorage.setItem("cj_active_user", selectedUser);
-
-            if (pass === "1234") {
-                currentLoggedInUser = selectedUser;
-                document.getElementById('loginPage').style.display = 'none';
-                document.getElementById('appContent').style.display = 'none';
-                document.getElementById('passwordChangePage').style.display = 'block';
-                return;
-            }
-
             loginToDashboard(selectedUser);
         } catch (err) {
             const code = err && err.code ? err.code : "";
@@ -1106,7 +1132,7 @@
         if (!user) return;
         db.collection("user_logs").doc(user).set({
             username: user, lastSeen: firebase.firestore.FieldValue.serverTimestamp(),
-            lastSeenFormatted: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+            lastSeenFormatted: new Date().toLocaleString('en-IN', { timeZone: IST_TZ })
         }, { merge: true }).catch(() => {});
     }
 
@@ -1123,12 +1149,8 @@
             banner.style.display = 'none';
             return;
         }
-        const now = new Date();
-        const isJan1To10_2027 =
-            now.getFullYear() === 2027 &&
-            now.getMonth() === 0 &&
-            now.getDate() >= 1 &&
-            now.getDate() <= 10;
+        const todayIST = getTodayIST();
+        const isJan1To10_2027 = todayIST >= "2027-01-01" && todayIST <= "2027-01-10";
         banner.style.display = isJan1To10_2027 ? 'block' : 'none';
     }
 
@@ -1175,7 +1197,7 @@
     function populateAdminMonthDropdown() {
         const monthDropdown = document.getElementById('adminTargetMonth');
         if (!monthDropdown) return;
-        const currentMonthId = new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "");
+        const currentMonthId = getCurrentMonthIdIST();
         const prev = monthDropdown.value;
 
         db.collection("trackers").get().then(snapshot => {
@@ -1279,7 +1301,7 @@
                     months.forEach((mId, idx) => {
                         const entryAmt = months.length === 1 ? amt : (idx === 0 ? splitAmt : amt - splitAmt);
                         db.collection("transactions").add({
-                            date: new Date().toISOString().split('T')[0],
+                            date: getTodayIST(),
                             name: app.username,
                             desc: `Paid by app (For ${labels})`,
                             targetMonth: mId,
@@ -1321,7 +1343,7 @@
                 db.collection("dues").doc(u).set({ months: [] });
                 db.collection("metadata").doc("fundSummary").update({ totalBalance: firebase.firestore.FieldValue.increment(MONTHLY_SUBSCRIPTION_AMOUNT) });
                 db.collection("transactions").add({
-                    date: new Date().toISOString().split('T')[0],
+                    date: getTodayIST(),
                     name: u,
                     desc,
                     targetMonth: m,
@@ -1356,7 +1378,7 @@
                 populateAdminMonthDropdown();
             }
         });
-        const currentMonthId = new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "");
+        const currentMonthId = getCurrentMonthIdIST();
         db.collection("trackers").onSnapshot(snapshot => {
             const map = {}; snapshot.forEach(doc => { map[doc.id] = doc.data(); });
             const rawPaid = (map[currentMonthId] && Array.isArray(map[currentMonthId].paid)) ? map[currentMonthId].paid : [];
@@ -1420,8 +1442,7 @@
         const amtInput = document.getElementById('userPayAmountInput');
         const payLabel = document.getElementById('payAmountLabel');
 
-        const dObj = new Date();
-        const thisMonth = dObj.toLocaleString('default', { month: 'long' });
+        const thisMonth = getCurrentMonthNameIST();
         document.getElementById('monthTrackerTitle').innerText = thisMonth;
         document.getElementById('currentMonthStatusTitle').innerText = `${thisMonth} Status`;
 
@@ -1487,7 +1508,7 @@
         if (!amt || amt <= 0) return showToast("Enter a valid amount!", "error");
         if (!file) return showToast("Attach payment screenshot!", "error");
         btn.disabled = true; btn.innerText = "Uploading...";
-        const currentMonthId = new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "");
+        const currentMonthId = getCurrentMonthIdIST();
         compressImage(file, (base64) => {
             db.collection("approvals").add({ username: currentLoggedInUser, amount: amt, targetMonth: currentMonthId, screenshot: base64, timestamp: firebase.firestore.FieldValue.serverTimestamp() })
                 .then(() => { showToast("Proof submitted! ✅", "success"); document.getElementById('screenshotFile').value = ""; closePaymentSheet(); updatePaymentStatusPanel(currentLoggedInUser); })
@@ -1506,7 +1527,9 @@
 
         const availableMonths = [
             "July 2026", "August 2026", "September 2026",
-            "October 2026", "November 2026", "December 2026"
+            "October 2026", "November 2026", "December 2026",
+            "January 2027", "February 2027", "March 2027",
+            "April 2027", "May 2027", "June 2027"
         ];
         document.getElementById('specificMonthSelect').innerHTML = availableMonths
             .map(m => `<option value="${m}">${m}</option>`)
@@ -1548,15 +1571,15 @@
 
         if (s === 'last30') {
             title.innerText = "Last 30 Days Transactions";
-            const d = new Date();
-            d.setDate(d.getDate() - 30);
-            renderTable(liveTransactionsList.filter(i => i.date >= d.toISOString().split('T')[0]));
+            const cutoff = getDateDaysAgoIST(30);
+            renderTable(liveTransactionsList.filter(i => i.date >= cutoff));
         } else if (s === 'monthly_statement') {
             const selectedMonth = document.getElementById('specificMonthSelect').value;
             title.innerText = `${selectedMonth} Statement`;
             renderTable(liveTransactionsList.filter(i => {
-                const dt = new Date(i.date);
-                return (dt.toLocaleString('default', { month: 'long' }) + " " + dt.getFullYear()).toLowerCase() === selectedMonth.toLowerCase();
+                const dt = new Date(i.date + "T00:00:00+05:30");
+                const label = new Intl.DateTimeFormat("en-US", { timeZone: IST_TZ, month: "long", year: "numeric" }).format(dt);
+                return label.toLowerCase() === selectedMonth.toLowerCase();
             }));
         } else if (s === 'custom_date') {
             const f = document.getElementById('fromDate').value;
@@ -1643,7 +1666,7 @@
             const trackerData = {}; snapshot.forEach(doc => { trackerData[doc.id] = doc.data(); });
             let displayMonths = orderedTimelineMonths;
             if (!showAllMonths) {
-                let maxIdx = Math.max(0, orderedTimelineMonths.indexOf(new Date().toLocaleString('default', { month: 'long', year: 'numeric' }).replace(" ", "")));
+                let maxIdx = Math.max(0, orderedTimelineMonths.indexOf(getCurrentMonthIdIST()));
                 orderedTimelineMonths.forEach((m, i) => { if (trackerData[m] && trackerData[m].paid && trackerData[m].paid.length > 0 && i > maxIdx) maxIdx = i; });
                 displayMonths = orderedTimelineMonths.slice(0, maxIdx + 1);
             }
