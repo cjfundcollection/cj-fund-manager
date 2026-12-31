@@ -984,6 +984,15 @@
             }
 
             localStorage.setItem("cj_active_user", selectedUser);
+
+            if (pass === "1234") {
+                currentLoggedInUser = selectedUser;
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('appContent').style.display = 'none';
+                document.getElementById('passwordChangePage').style.display = 'block';
+                return;
+            }
+
             loginToDashboard(selectedUser);
         } catch (err) {
             const code = err && err.code ? err.code : "";
